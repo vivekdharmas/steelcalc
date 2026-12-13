@@ -1,0 +1,3524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SteelCalc Pro — AISC 360-22 Structural Steel Member Designer</title>
+  <meta name="description" content="Interactive structural engineering tool for designing steel columns, beams, beam-columns, and tension members across W, WT, C, L, HSS, Pipe, Plate, S, 2L, and built-up welded I-girder sections per AISC 360-22." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27%3E%3Crect width=%2724%27 height=%2724%27 rx=%275%27 fill=%27%230f172a%27/%3E%3Cpath d=%27M4 4H20V7H13.8V17H20V20H4V17H10.2V7H4V4Z%27 fill=%27%2338bdf8%27/%3E%3C/svg%3E" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <meta name="theme-color" content="#0f172a" />
+  <style>
+    /* Standalone Offline Theme Palettes (Light & Dark) */
+    [data-theme="dark"] {
+      --background: #0b1120;
+      --content: #0f172a;
+      --card: #131c31;
+      --sidebar: #111827;
+      --border: #263449;
+      --card-border: #263449;
+      --foreground: #f1f5f9;
+      --muted-foreground: #94a3b8;
+      --placeholder: #64748b;
+      --primary: #38bdf8;
+      --primary-foreground: #082f49;
+      --secondary: #1e293b;
+      --secondary-foreground: #e2e8f0;
+      --accent: #1e293b;
+      --link: #38bdf8;
+      --success: #22c55e;
+      --warning: #f59e0b;
+      --error: #ef4444;
+      --chart-1: #38bdf8;
+      --chart-2: #fb923c;
+      --chart-3: #22c55e;
+      --chart-4: #eab308;
+      color-scheme: dark;
+    }
+    [data-theme="light"] {
+      --background: #f8fafc;
+      --content: #ffffff;
+      --card: #ffffff;
+      --sidebar: #f1f5f9;
+      --border: #cbd5e1;
+      --card-border: #cbd5e1;
+      --foreground: #0f172a;
+      --muted-foreground: #475569;
+      --placeholder: #94a3b8;
+      --primary: #0284c7;
+      --primary-foreground: #ffffff;
+      --secondary: #e2e8f0;
+      --secondary-foreground: #0f172a;
+      --accent: #f1f5f9;
+      --link: #0284c7;
+      --success: #16a34a;
+      --warning: #d97706;
+      --error: #dc2626;
+      --chart-1: #0284c7;
+      --chart-2: #ea580c;
+      --chart-3: #16a34a;
+      --chart-4: #ca8a04;
+      color-scheme: light;
+    }
+
+    /* Base & Typography */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 14px;
+      line-height: 1.45;
+      background: var(--background);
+      color: var(--foreground);
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3, p { margin: 0; }
+    button, input, select { font-family: inherit; color: inherit; }
+    table { border-collapse: collapse; }
+    .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .antialiased { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+    .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .whitespace-nowrap { white-space: nowrap; }
+    .select-none { user-select: none; }
+    .uppercase { text-transform: uppercase; }
+    .tracking-tight { letter-spacing: -0.02em; }
+    .tracking-wide { letter-spacing: 0.025em; }
+    .tracking-wider { letter-spacing: 0.05em; }
+    .leading-none { line-height: 1; }
+    .leading-tight { line-height: 1.25; }
+    .leading-snug { line-height: 1.375; }
+
+    /* Font sizes & weights */
+    .text-xs { font-size: 12px; line-height: 1.35; }
+    .text-sm { font-size: 13px; line-height: 1.4; }
+    .text-base { font-size: 15px; line-height: 1.45; }
+    .text-lg { font-size: 17px; line-height: 1.35; }
+    .text-2xl { font-size: 24px; line-height: 1.15; }
+    .font-normal { font-weight: 400; }
+    .font-medium { font-weight: 500; }
+    .font-semibold { font-weight: 600; }
+    .font-bold { font-weight: 700; }
+    .text-left { text-align: left; }
+    .text-center { text-align: center; }
+    .text-right { text-align: right; }
+
+    /* Colors & Borders */
+    .bg-\[var\(--background\)\] { background-color: var(--background); }
+    .bg-\[var\(--card\)\] { background-color: var(--card); }
+    .text-\[var\(--foreground\)\] { color: var(--foreground); }
+    .text-\[var\(--muted-foreground\)\] { color: var(--muted-foreground); }
+    .accent-\[var\(--primary\)\] { accent-color: var(--primary); }
+    .border { border: 1px solid var(--border); }
+    .border-0 { border: 0 !important; }
+    .border-b { border-bottom: 1px solid var(--border); }
+    .border-t { border-top: 1px solid var(--border); }
+    .border-\[var\(--border\)\] { border-color: var(--border); }
+    .rounded-sm { border-radius: 3px; }
+    .rounded { border-radius: 6px; }
+    .rounded-md { border-radius: 6px; }
+    .rounded-lg { border-radius: 8px; }
+    .rounded-xl { border-radius: 12px; }
+    .shadow-lg { box-shadow: 0 10px 25px rgba(0,0,0,0.22); }
+    .shadow-xl { box-shadow: 0 20px 45px rgba(0,0,0,0.35); }
+    .opacity-75 { opacity: 0.75; }
+    .opacity-80 { opacity: 0.80; }
+    .opacity-90 { opacity: 0.90; }
+
+    /* Display, Flex & Grid */
+    .hidden { display: none !important; }
+    .block { display: block; }
+    .inline-block { display: inline-block; }
+    .inline-flex { display: inline-flex; }
+    .flex { display: flex; }
+    .flex-col { flex-direction: column; }
+    .flex-wrap { flex-wrap: wrap; }
+    .flex-1 { flex: 1 1 0%; }
+    .shrink-0 { flex-shrink: 0; }
+    .items-center { align-items: center; }
+    .items-start { align-items: flex-start; }
+    .items-end { align-items: flex-end; }
+    .justify-between { justify-content: space-between; }
+    .justify-center { justify-content: center; }
+    .self-center { align-self: center; }
+    .grid { display: grid; }
+    .grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+    /* Sizing & Positioning */
+    .min-h-screen { min-height: 100vh; }
+    .min-h-\[250px\] { min-height: 250px; }
+    .min-w-0 { min-width: 0; }
+    .min-w-\[520px\] { min-width: 520px; }
+    .w-full { width: 100%; }
+    .w-9 { width: 36px; }
+    .h-9 { height: 36px; }
+    .w-2\.5 { width: 10px; }
+    .h-2\.5 { height: 10px; }
+    .h-auto { height: auto; }
+    .max-w-\[1440px\] { max-width: 1440px; }
+    .max-w-\[340px\] { max-width: 340px; }
+    .max-w-2xl { max-width: 672px; }
+    .max-h-\[85vh\] { max-height: 85vh; }
+    .mx-auto { margin-left: auto; margin-right: auto; }
+    .fixed { position: fixed; }
+    .inset-0 { top: 0; right: 0; bottom: 0; left: 0; }
+    .bottom-4 { bottom: 16px; }
+    .right-4 { right: 16px; }
+    .z-50 { z-index: 50; }
+    .overflow-hidden { overflow: hidden; }
+    .overflow-x-auto { overflow-x: auto; }
+    .overflow-y-auto { overflow-y: auto; }
+    .cursor-pointer { cursor: pointer; }
+
+    /* Spacing */
+    .gap-1 { gap: 4px; }
+    .gap-1\.5 { gap: 6px; }
+    .gap-2 { gap: 8px; }
+    .gap-2\.5 { gap: 10px; }
+    .gap-3 { gap: 12px; }
+    .gap-4 { gap: 16px; }
+    .p-0\.5 { padding: 2px; }
+    .p-2 { padding: 8px; }
+    .p-2\.5 { padding: 10px; }
+    .p-3 { padding: 12px; }
+    .p-3\.5 { padding: 14px; }
+    .p-4 { padding: 16px; }
+    .px-1\.5 { padding-left: 6px; padding-right: 6px; }
+    .px-2 { padding-left: 8px; padding-right: 8px; }
+    .px-2\.5 { padding-left: 10px; padding-right: 10px; }
+    .px-3 { padding-left: 12px; padding-right: 12px; }
+    .px-3\.5 { padding-left: 14px; padding-right: 14px; }
+    .px-4 { padding-left: 16px; padding-right: 16px; }
+    .py-0\.5 { padding-top: 2px; padding-bottom: 2px; }
+    .py-1 { padding-top: 4px; padding-bottom: 4px; }
+    .py-2 { padding-top: 8px; padding-bottom: 8px; }
+    .py-3 { padding-top: 12px; padding-bottom: 12px; }
+    .py-6 { padding-top: 24px; padding-bottom: 24px; }
+    .pt-1 { padding-top: 4px; }
+    .pt-2 { padding-top: 8px; }
+    .pt-3 { padding-top: 12px; }
+    .pt-3\.5 { padding-top: 14px; }
+    .pb-1 { padding-bottom: 4px; }
+    .pb-1\.5 { padding-bottom: 6px; }
+    .pb-3 { padding-bottom: 12px; }
+    .mb-1 { margin-bottom: 4px; }
+    .mb-2 { margin-bottom: 8px; }
+    .mt-0\.5 { margin-top: 2px; }
+    .mt-1 { margin-top: 4px; }
+    .mt-3\.5 { margin-top: 14px; }
+    .mr-1 { margin-right: 4px; }
+    .ml-1\.5 { margin-left: 6px; }
+    .space-y-1\.5 > * + * { margin-top: 6px; }
+    .space-y-2 > * + * { margin-top: 8px; }
+    .space-y-2\.5 > * + * { margin-top: 10px; }
+    .space-y-3 > * + * { margin-top: 12px; }
+    .space-y-4 > * + * { margin-top: 16px; }
+
+    /* Responsive Breakpoints */
+    @media (min-width: 640px) {
+      .sm\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .sm\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .sm\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .sm\:px-5 { padding-left: 20px; padding-right: 20px; }
+      .sm\:py-4 { padding-top: 16px; padding-bottom: 16px; }
+      .sm\:text-sm { font-size: 13px; }
+      .sm\:text-base { font-size: 15px; }
+      .sm\:text-lg { font-size: 18px; }
+    }
+    @media (min-width: 768px) {
+      .md\:grid-cols-12 { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+      .md\:col-span-5 { grid-column: span 5 / span 5; }
+      .md\:col-span-7 { grid-column: span 7 / span 7; }
+    }
+    @media (min-width: 1024px) {
+      .lg\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .lg\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .lg\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .lg\:grid-cols-12 { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+      .lg\:col-span-4 { grid-column: span 4 / span 4; }
+      .lg\:col-span-8 { grid-column: span 8 / span 8; }
+    }
+    @media (min-width: 1280px) {
+      .xl\:grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+      .xl\:grid-cols-12 { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+      .xl\:col-span-4 { grid-column: span 4 / span 4; }
+      .xl\:col-span-8 { grid-column: span 8 / span 8; }
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-size: 14px;
+      line-height: 1.45;
+    }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .eng-input {
+      background: var(--background);
+      color: var(--foreground);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 6px 9px;
+      font-size: 13px;
+      width: 100%;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .eng-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px color-mix(in srgb, var(--primary) 22%, transparent);
+    }
+    .eng-select {
+      background: var(--background);
+      color: var(--foreground);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 6px 8px;
+      font-size: 13px;
+      width: 100%;
+    }
+    .eng-select:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+    .pill-btn {
+      border: 1px solid var(--border);
+      background: var(--background);
+      color: var(--muted-foreground);
+      border-radius: 6px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+    .pill-btn:hover {
+      border-color: var(--primary);
+      color: var(--foreground);
+    }
+    .pill-btn.active {
+      background: var(--primary);
+      color: var(--primary-foreground);
+      border-color: var(--primary);
+    }
+    .shape-chip {
+      border: 1px solid var(--border);
+      background: var(--background);
+      color: var(--foreground);
+      border-radius: 8px;
+      padding: 6px 8px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      transition: all 0.15s ease;
+      min-width: 66px;
+    }
+    .shape-chip:hover {
+      border-color: var(--primary);
+      background: color-mix(in srgb, var(--primary) 6%, var(--card));
+    }
+    .shape-chip.active {
+      border-color: var(--primary);
+      background: color-mix(in srgb, var(--primary) 14%, var(--card));
+      color: var(--foreground);
+      box-shadow: inset 0 0 0 1px var(--primary);
+    }
+    .tab-btn {
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--muted-foreground);
+      border-bottom: 2px solid transparent;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+      background: transparent;
+      border-top: 0;
+      border-left: 0;
+      border-right: 0;
+    }
+    .tab-btn:hover { color: var(--foreground); }
+    .tab-btn.active {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+    .dcr-track {
+      height: 8px;
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--border) 65%, transparent);
+      overflow: hidden;
+    }
+    .dcr-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+    .badge-pass {
+      background: color-mix(in srgb, var(--success) 16%, transparent);
+      color: var(--success);
+      border: 1px solid color-mix(in srgb, var(--success) 40%, transparent);
+    }
+    .badge-warn {
+      background: color-mix(in srgb, var(--warning) 16%, transparent);
+      color: var(--warning);
+      border: 1px solid color-mix(in srgb, var(--warning) 40%, transparent);
+    }
+    .badge-fail {
+      background: color-mix(in srgb, var(--error) 16%, transparent);
+      color: var(--error);
+      border: 1px solid color-mix(in srgb, var(--error) 40%, transparent);
+    }
+    .badge-neutral {
+      background: color-mix(in srgb, var(--muted-foreground) 12%, transparent);
+      color: var(--muted-foreground);
+      border: 1px solid var(--border);
+    }
+    .calc-table th {
+      text-align: left;
+      font-weight: 600;
+      font-size: 12px;
+      color: var(--muted-foreground);
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .calc-table td {
+      padding: 8px 10px;
+      font-size: 13px;
+      border-bottom: 1px solid color-mix(in srgb, var(--border) 55%, transparent);
+      vertical-align: top;
+    }
+    .scrollbar-thin::-webkit-scrollbar { height: 6px; width: 6px; }
+    .scrollbar-thin::-webkit-scrollbar-thumb {
+      background: var(--border);
+      border-radius: 999px;
+    }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #fff !important; color: #111 !important; }
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased min-h-screen">
+  <div id="app" class="max-w-[1440px] mx-auto px-3 sm:px-5 py-3 sm:py-4 space-y-4">
+
+    <!-- Top Header Bar -->
+    <header class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-[var(--border)]">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-9 h-9 rounded-lg flex items-center justify-center shrink-0 border border-[var(--border)] bg-[var(--card)]">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M4 4H20V7H13.8V17H20V20H4V17H10.2V7H4V4Z" fill="var(--primary)"/>
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-base sm:text-lg font-semibold tracking-tight leading-tight truncate">SteelCalc Pro — AISC 360-22 Member Designer</h1>
+          <p class="text-xs text-[var(--muted-foreground)] truncate">Beams, Columns, Beam-Columns &amp; Tension Members · 10 Structural Shape Families</p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2 no-print">
+        <!-- Method Toggle -->
+        <div class="inline-flex rounded-lg border border-[var(--border)] p-0.5 bg-[var(--card)]" role="group" aria-label="Design Method">
+          <button id="btn-lrfd" class="pill-btn border-0 active" onclick="setMethod('LRFD')">LRFD</button>
+          <button id="btn-asd" class="pill-btn border-0" onclick="setMethod('ASD')">ASD</button>
+        </div>
+        <!-- Unit System Toggle -->
+        <div class="inline-flex rounded-lg border border-[var(--border)] p-0.5 bg-[var(--card)]" role="group" aria-label="Unit System">
+          <button id="btn-us" class="pill-btn border-0 active" onclick="setUnits('US')">US (in, kip)</button>
+          <button id="btn-si" class="pill-btn border-0" onclick="setUnits('SI')">SI (mm, kN)</button>
+        </div>
+        <!-- Quick Actions -->
+        <button id="btn-optimize" onclick="openOptimizer()" class="pill-btn flex items-center gap-1.5" style="border-color: var(--primary); color: var(--primary);">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v4m0 12v4M4.93 4.93l2.83 2.83m8.48 8.48l2.83 2.83M2 12h4m12 0h4M4.93 19.07l2.83-2.83m8.48-8.48l2.83-2.83"/></svg>
+          Auto-Size
+        </button>
+        <button id="btn-theme" onclick="toggleTheme()" class="pill-btn" title="Toggle Light/Dark theme">Light / Dark</button>
+        <button id="btn-copy-report" onclick="copyReport()" class="pill-btn">Copy Report</button>
+      </div>
+    </header>
+
+    <!-- Member Type & Shape Family Strip -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-3 no-print">
+      <!-- Member Mode Selector -->
+      <div class="lg:col-span-4 bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 flex flex-col justify-between gap-2">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">1. Member Component</span>
+          <span id="code-ref-badge" class="text-xs font-mono text-[var(--muted-foreground)]">AISC Ch. F, G</span>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-2 gap-1.5" id="member-mode-group">
+          <button class="pill-btn active text-left flex items-center justify-between" data-mode="beam" onclick="setMemberMode('beam')">
+            <span>Beam</span><span class="text-xs opacity-75">Flexure</span>
+          </button>
+          <button class="pill-btn text-left flex items-center justify-between" data-mode="column" onclick="setMemberMode('column')">
+            <span>Column</span><span class="text-xs opacity-75">Axial</span>
+          </button>
+          <button class="pill-btn text-left flex items-center justify-between" data-mode="beam-column" onclick="setMemberMode('beam-column')">
+            <span>Beam-Col</span><span class="text-xs opacity-75">P + M</span>
+          </button>
+          <button class="pill-btn text-left flex items-center justify-between" data-mode="tension" onclick="setMemberMode('tension')">
+            <span>Tension</span><span class="text-xs opacity-75">Tie / Rod</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Shape Family Selector -->
+      <div class="lg:col-span-8 bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 space-y-2">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">2. Cross-Section Shape</span>
+          <span id="shape-family-subtitle" class="text-xs text-[var(--muted-foreground)]">Wide-Flange I-Section (W-Shape)</span>
+        </div>
+        <div id="shape-strip" class="flex gap-1.5 overflow-x-auto pb-1 scrollbar-thin"></div>
+      </div>
+    </section>
+
+    <!-- Main Split Workspace: Inputs (Left) | Results & Visuals (Right) -->
+    <main class="grid grid-cols-1 xl:grid-cols-12 gap-4 items-start">
+
+      <!-- LEFT COLUMN: Engineering Inputs -->
+      <aside class="xl:col-span-4 space-y-3 no-print">
+
+        <!-- Section & Material Card -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="text-sm font-semibold">Section &amp; Material</h2>
+            <label class="flex items-center gap-1.5 text-xs text-[var(--muted-foreground)] cursor-pointer select-none">
+              <input id="chk-custom-dim" type="checkbox" class="accent-[var(--primary)]" onchange="toggleCustomDims(this.checked)" />
+              Custom dimensions
+            </label>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-1 gap-2">
+            <div>
+              <label for="sel-section" class="block text-xs text-[var(--muted-foreground)] mb-1">Standard Section</label>
+              <select id="sel-section" class="eng-select font-mono" onchange="onSelectPreset(this.value)"></select>
+            </div>
+            <div>
+              <label for="sel-grade" class="block text-xs text-[var(--muted-foreground)] mb-1">Steel Grade (ASTM)</label>
+              <select id="sel-grade" class="eng-select" onchange="onSelectGrade(this.value)"></select>
+            </div>
+          </div>
+
+          <!-- Material Fy, Fu, E -->
+          <div class="grid grid-cols-3 gap-2">
+            <div>
+              <label for="inp-fy" class="block text-xs text-[var(--muted-foreground)] mb-1">F<sub>y</sub> (<span class="u-stress">ksi</span>)</label>
+              <input id="inp-fy" type="number" step="any" class="eng-input font-mono tabular-nums" oninput="onMaterialInput()" />
+            </div>
+            <div>
+              <label for="inp-fu" class="block text-xs text-[var(--muted-foreground)] mb-1">F<sub>u</sub> (<span class="u-stress">ksi</span>)</label>
+              <input id="inp-fu" type="number" step="any" class="eng-input font-mono tabular-nums" oninput="onMaterialInput()" />
+            </div>
+            <div>
+              <label for="inp-e" class="block text-xs text-[var(--muted-foreground)] mb-1">E (<span class="u-stress">ksi</span>)</label>
+              <input id="inp-e" type="number" step="any" class="eng-input font-mono tabular-nums" oninput="onMaterialInput()" />
+            </div>
+          </div>
+
+          <!-- Dynamic Geometry Dimension Inputs -->
+          <div id="dim-inputs-wrap" class="pt-2 border-t border-[var(--border)] space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-medium text-[var(--muted-foreground)]">Section Geometry (<span class="u-len-sm">in</span>)</span>
+              <span id="dim-mode-badge" class="text-xs px-1.5 py-0.5 rounded badge-neutral">AISC Catalog</span>
+            </div>
+            <div id="dim-inputs-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2"></div>
+            <!-- Shape-specific orientation toggle (e.g. WT/2L stem compression vs tension, HSS ERW vs SAW) -->
+            <div id="shape-extra-opts" class="hidden pt-1"></div>
+          </div>
+        </div>
+
+        <!-- Member Geometry & Bracing Card -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 space-y-3">
+          <div class="flex items-center justify-between">
+            <h2 class="text-sm font-semibold">Span, Bracing &amp; Effective Length</h2>
+            <span class="text-xs text-[var(--muted-foreground)]">Length in <span class="u-len-lg">ft</span></span>
+          </div>
+
+          <!-- Beam / Span Bracing -->
+          <div id="bracing-beam-block" class="space-y-2.5">
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label for="inp-span" class="block text-xs text-[var(--muted-foreground)] mb-1">Member Span L (<span class="u-len-lg">ft</span>)</label>
+                <input id="inp-span" type="number" step="any" min="0.5" class="eng-input font-mono tabular-nums" oninput="recalc()" />
+              </div>
+              <div>
+                <label for="inp-lb" class="block text-xs text-[var(--muted-foreground)] mb-1">Unbraced L<sub>b</sub> (<span class="u-len-lg">ft</span>)</label>
+                <input id="inp-lb" type="number" step="any" min="0" class="eng-input font-mono tabular-nums" oninput="recalc()" />
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-2 items-end">
+              <div>
+                <label for="inp-cb" class="block text-xs text-[var(--muted-foreground)] mb-1">LTB Factor C<sub>b</sub></label>
+                <input id="inp-cb" type="number" step="0.01" min="1.0" max="3.0" class="eng-input font-mono tabular-nums" oninput="onManualCb()" />
+              </div>
+              <label class="flex items-center gap-1.5 text-xs text-[var(--muted-foreground)] pb-1.5 cursor-pointer select-none">
+                <input id="chk-auto-cb" type="checkbox" checked class="accent-[var(--primary)] shrink-0" onchange="recalc()" />
+                <span>Auto C<sub>b</sub> (Span Load)</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Column Effective Lengths -->
+          <div id="bracing-col-block" class="space-y-2.5 hidden">
+            <div class="flex flex-wrap gap-1">
+              <span class="text-xs text-[var(--muted-foreground)] mr-1 self-center">K Preset:</span>
+              <button class="pill-btn py-1 px-2" onclick="applyKPreset(1.0)">Pin-Pin (1.0)</button>
+              <button class="pill-btn py-1 px-2" onclick="applyKPreset(0.8)">Fix-Pin (0.8)</button>
+              <button class="pill-btn py-1 px-2" onclick="applyKPreset(0.65)">Fix-Fix (0.65)</button>
+              <button class="pill-btn py-1 px-2" onclick="applyKPreset(2.1)">Cantilever (2.1)</button>
+            </div>
+            <div class="grid grid-cols-3 gap-2">
+              <div>
+                <label for="inp-lx" class="block text-xs text-[var(--muted-foreground)] mb-1">L<sub>x</sub> (<span class="u-len-lg">ft</span>)</label>
+                <input id="inp-lx" type="number" step="any" min="0.5" class="eng-input font-mono tabular-nums" oninput="recalc()" />
+              </div>
+              <div>
+                <label for="inp-ly" class="block text-xs text-[var(--muted-foreground)] mb-1">L<sub>y</sub> (<span class="u-len-lg">ft</span>)</label>
+                <input id="inp-ly" type="number" step="any" min="0.5" class="eng-input font-mono tabular-nums" oninput="recalc()" />
+              </div>
+              <div>
+                <label for="inp-lz" class="block text-xs text-[var(--muted-foreground)] mb-1">L<sub>z</sub> (<span class="u-len-lg">ft</span>)</label>
+                <input id="inp-lz" type="number" step="any" min="0.5" class="eng-input font-mono tabular-nums" oninput="recalc()" />
+              </div>
+              <div>
+                <label for="inp-kx" class="block text-xs text-[var(--muted-foreground)] mb-1">K<sub>x</sub></label>
+                <input id="inp-kx" type="number" step="0.05" min="0.5" max="4" class="eng-input font-mono tabular-nums" oninput="recalc()" />
+              </div>
+              <div>
+                <label for="inp-ky" class="block text-xs text-[var(--muted-foreground)] mb-1">K<sub>y</sub></label>
+                <input id="inp-ky" type="number" step="0.05" min="0.5" max="4" class="eng-input font-mono tabular-nums" oninput="recalc()" />
+              </div>
+              <div>
+                <label for="inp-kz" class="block text-xs text-[var(--muted-foreground)] mb-1">K<sub>z</sub></label>
+                <input id="inp-kz" type="number" step="0.05" min="0.5" max="4" class="eng-input font-mono tabular-nums" oninput="recalc()" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Tension Length & Net Section Inputs -->
+          <div id="bracing-tension-block" class="space-y-2.5 hidden">
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label for="inp-lt" class="block text-xs text-[var(--muted-foreground)] mb-1">Member Length L (<span class="u-len-lg">ft</span>)</label>
+                <input id="inp-lt" type="number" step="any" min="0.5" class="eng-input font-mono tabular-nums" oninput="recalc()" />
+              </div>
+              <div>
+                <label for="inp-ulag" class="block text-xs text-[var(--muted-foreground)] mb-1">Shear Lag Factor U</label>
+                <input id="inp-ulag" type="number" step="0.05" min="0.4" max="1.0" class="eng-input font-mono tabular-nums" oninput="recalc()" />
+              </div>
+            </div>
+            <div class="grid grid-cols-3 gap-2">
+              <div>
+                <label for="inp-nholes" class="block text-xs text-[var(--muted-foreground)] mb-1">Bolt Holes n</label>
+                <input id="inp-nholes" type="number" step="1" min="0" max="12" class="eng-input font-mono tabular-nums" oninput="recalc()" />
+              </div>
+              <div>
+                <label for="inp-dhole" class="block text-xs text-[var(--muted-foreground)] mb-1">Hole Ø (<span class="u-len-sm">in</span>)</label>
+                <input id="inp-dhole" type="number" step="any" min="0" class="eng-input font-mono tabular-nums" oninput="recalc()" />
+              </div>
+              <div>
+                <label for="inp-thole" class="block text-xs text-[var(--muted-foreground)] mb-1">Plate t (<span class="u-len-sm">in</span>)</label>
+                <input id="inp-thole" type="number" step="any" min="0" class="eng-input font-mono tabular-nums" placeholder="Auto" oninput="recalc()" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Applied Loads Card -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="text-sm font-semibold">Applied Loads (<span id="load-method-lbl">Factored LRFD</span>)</h2>
+            <div id="beam-load-mode-toggle" class="inline-flex rounded-md border border-[var(--border)] p-0.5 bg-[var(--background)]">
+              <button id="btn-load-span" class="pill-btn border-0 py-0.5 px-2 active" onclick="setLoadInputMode('span')">Span Loads</button>
+              <button id="btn-load-direct" class="pill-btn border-0 py-0.5 px-2" onclick="setLoadInputMode('direct')">Direct Forces</button>
+            </div>
+          </div>
+
+          <!-- Span Load Analysis Inputs (for Beam & Beam-Column) -->
+          <div id="loads-span-block" class="space-y-2.5">
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label for="sel-support" class="block text-xs text-[var(--muted-foreground)] mb-1">Support Condition</label>
+                <select id="sel-support" class="eng-select" onchange="recalc()">
+                  <option value="simply">Simply Supported</option>
+                  <option value="cantilever">Cantilever (Fixed-Free)</option>
+                  <option value="fixed">Fixed-Fixed</option>
+                  <option value="propped">Propped Cantilever</option>
+                </select>
+              </div>
+              <div>
+                <label for="sel-defl-limit" class="block text-xs text-[var(--muted-foreground)] mb-1">Live Deflection Limit</label>
+                <select id="sel-defl-limit" class="eng-select" onchange="recalc()">
+                  <option value="360">L / 360 (Floor Live)</option>
+                  <option value="240">L / 240 (Roof / Total)</option>
+                  <option value="480">L / 480 (Strict / Masonry)</option>
+                  <option value="180">L / 180 (Roof Non-Plaster)</option>
+                </select>
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label for="inp-wd" class="block text-xs text-[var(--muted-foreground)] mb-1">Dead Uniform w<sub>D</sub> (<span class="u-dist">kip/ft</span>)</label>
+                <input id="inp-wd" type="number" step="any" min="0" class="eng-input font-mono tabular-nums" oninput="recalc()" />
+              </div>
+              <div>
+                <label for="inp-wl" class="block text-xs text-[var(--muted-foreground)] mb-1">Live Uniform w<sub>L</sub> (<span class="u-dist">kip/ft</span>)</label>
+                <input id="inp-wl" type="number" step="any" min="0" class="eng-input font-mono tabular-nums" oninput="recalc()" />
+              </div>
+              <div>
+                <label for="inp-pd" class="block text-xs text-[var(--muted-foreground)] mb-1">Point Dead P<sub>D</sub> (<span class="u-force">kip</span>)</label>
+                <input id="inp-pd" type="number" step="any" min="0" class="eng-input font-mono tabular-nums" oninput="recalc()" />
+              </div>
+              <div>
+                <label for="inp-pl" class="block text-xs text-[var(--muted-foreground)] mb-1">Point Live P<sub>L</sub> (<span class="u-force">kip</span>)</label>
+                <input id="inp-pl" type="number" step="any" min="0" class="eng-input font-mono tabular-nums" oninput="recalc()" />
+              </div>
+            </div>
+            <label class="flex items-center gap-1.5 text-xs text-[var(--muted-foreground)] cursor-pointer select-none">
+              <input id="chk-selfwt" type="checkbox" checked class="accent-[var(--primary)] shrink-0" onchange="recalc()" />
+              <span>Include member self-weight in Dead Load (w<sub>D</sub>)</span>
+            </label>
+          </div>
+
+          <!-- Direct Forces Inputs -->
+          <div id="loads-direct-block" class="space-y-2.5 hidden">
+            <div class="grid grid-cols-2 gap-2">
+              <div id="wrap-mux">
+                <label for="inp-mux" class="block text-xs text-[var(--muted-foreground)] mb-1"><span class="u-req-m">M<sub>ux</sub></span> (<span class="u-moment">kip-ft</span>)</label>
+                <input id="inp-mux" type="number" step="any" min="0" class="eng-input font-mono tabular-nums" oninput="recalc()" />
+              </div>
+              <div id="wrap-muy">
+                <label for="inp-muy" class="block text-xs text-[var(--muted-foreground)] mb-1"><span class="u-req-my">M<sub>uy</sub></span> (<span class="u-moment">kip-ft</span>)</label>
+                <input id="inp-muy" type="number" step="any" min="0" class="eng-input font-mono tabular-nums" oninput="recalc()" />
+              </div>
+              <div id="wrap-vuy">
+                <label for="inp-vuy" class="block text-xs text-[var(--muted-foreground)] mb-1"><span class="u-req-v">V<sub>uy</sub></span> Major Shear (<span class="u-force">kip</span>)</label>
+                <input id="inp-vuy" type="number" step="any" min="0" class="eng-input font-mono tabular-nums" oninput="recalc()" />
+              </div>
+              <div id="wrap-vux">
+                <label for="inp-vux" class="block text-xs text-[var(--muted-foreground)] mb-1"><span class="u-req-vx">V<sub>ux</sub></span> Minor Shear (<span class="u-force">kip</span>)</label>
+                <input id="inp-vux" type="number" step="any" min="0" class="eng-input font-mono tabular-nums" oninput="recalc()" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Axial Load Inputs (Column, Beam-Column, Tension) -->
+          <div id="loads-axial-block" class="pt-2 border-t border-[var(--border)] space-y-2.5 hidden">
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label for="inp-pu" class="block text-xs text-[var(--muted-foreground)] mb-1"><span id="lbl-axial-force">Axial P<sub>u</sub></span> (<span class="u-force">kip</span>)</label>
+                <input id="inp-pu" type="number" step="any" min="0" class="eng-input font-mono tabular-nums" oninput="recalc()" />
+              </div>
+              <div id="wrap-axial-sense" class="hidden">
+                <label for="sel-axial-sense" class="block text-xs text-[var(--muted-foreground)] mb-1">Axial Sense</label>
+                <select id="sel-axial-sense" class="eng-select" onchange="recalc()">
+                  <option value="compression">Compression</option>
+                  <option value="tension">Tension</option>
+                </select>
+              </div>
+            </div>
+            <div id="wrap-b1-opt" class="hidden flex items-center justify-between gap-2 text-xs">
+              <label class="flex items-center gap-1.5 text-[var(--muted-foreground)] cursor-pointer select-none">
+                <input id="chk-b1" type="checkbox" checked class="accent-[var(--primary)] shrink-0" onchange="recalc()" />
+                <span>Apply P-δ Amplification (B<sub>1</sub>, C<sub>m</sub>=1.0)</span>
+              </label>
+              <span id="b1-readout" class="font-mono text-[var(--foreground)]">B1 = 1.00</span>
+            </div>
+          </div>
+
+          <!-- Minor-axis moment add-on when in Beam-Column + Span Loads -->
+          <div id="loads-minor-addon" class="pt-2 border-t border-[var(--border)] grid grid-cols-2 gap-2 hidden">
+            <div>
+              <label for="inp-muy-span" class="block text-xs text-[var(--muted-foreground)] mb-1">Minor Axis <span class="u-req-my">M<sub>uy</sub></span> (<span class="u-moment">kip-ft</span>)</label>
+              <input id="inp-muy-span" type="number" step="any" min="0" class="eng-input font-mono tabular-nums" oninput="recalc()" />
+            </div>
+            <div>
+              <label for="inp-vux-span" class="block text-xs text-[var(--muted-foreground)] mb-1">Minor Shear <span class="u-req-vx">V<sub>ux</sub></span> (<span class="u-force">kip</span>)</label>
+              <input id="inp-vux-span" type="number" step="any" min="0" class="eng-input font-mono tabular-nums" oninput="recalc()" />
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- RIGHT COLUMN: Summary Banner, Visuals & Calculation Breakdown -->
+      <section class="xl:col-span-8 space-y-4 min-w-0">
+
+        <!-- Executive Status Banner -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="min-w-0">
+              <div class="flex flex-wrap items-center gap-2">
+                <span id="res-section-title" class="text-lg font-bold font-mono tracking-tight">W18x50</span>
+                <span id="res-grade-pill" class="text-xs px-2 py-0.5 rounded-md badge-neutral font-mono">A992 (Fy=50 ksi)</span>
+                <span id="res-compact-pill" class="text-xs px-2 py-0.5 rounded-md badge-pass">Compact</span>
+              </div>
+              <p id="res-subtitle" class="text-xs text-[var(--muted-foreground)] mt-1">Governing check: Major-Axis Flexure (LTB Zone 2 · AISC F2-2)</p>
+            </div>
+
+            <div class="flex items-center gap-3 shrink-0">
+              <div class="text-right">
+                <div class="text-xs text-[var(--muted-foreground)]">Governing DCR</div>
+                <div id="res-max-dcr" class="text-2xl font-bold font-mono tabular-nums leading-none mt-0.5">0.72</div>
+              </div>
+              <div id="res-status-badge" class="px-3.5 py-2 rounded-lg text-sm font-bold tracking-wide badge-pass">PASS</div>
+            </div>
+          </div>
+
+          <!-- KPI Strip -->
+          <div id="kpi-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mt-3.5 pt-3.5 border-t border-[var(--border)]"></div>
+        </div>
+
+        <!-- Tabs Bar -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl overflow-hidden">
+          <div class="flex overflow-x-auto border-b border-[var(--border)] px-2 scrollbar-thin no-print" role="tablist">
+            <button class="tab-btn active" data-tab="overview" onclick="setTab('overview')">Design Checks &amp; Section</button>
+            <button class="tab-btn" data-tab="diagrams" onclick="setTab('diagrams')">Force &amp; Capacity Curves</button>
+            <button class="tab-btn" data-tab="properties" onclick="setTab('properties')">Section Properties</button>
+            <button class="tab-btn" data-tab="report" onclick="setTab('report')">Calculation Sheet</button>
+          </div>
+
+          <!-- TAB 1: Overview (Cross-Section SVG + Limit State Gauges) -->
+          <div id="tab-overview" class="p-4 space-y-4">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-start">
+              <!-- Cross-Section Visualizer -->
+              <div class="md:col-span-5 border border-[var(--border)] rounded-lg p-3 bg-[var(--background)] space-y-2">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">Cross-Section Geometry</span>
+                  <span id="svg-wt-label" class="text-xs font-mono text-[var(--muted-foreground)]">50.0 lb/ft</span>
+                </div>
+                <div id="section-svg-container" class="w-full flex items-center justify-center min-h-[250px]"></div>
+                <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--muted-foreground)] pt-1 border-t border-[var(--border)]">
+                  <span id="svg-axis-note">X-X Major · Y-Y Minor</span>
+                  <span class="flex items-center gap-2">
+                    <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm inline-block" style="background: var(--chart-1);"></span>Steel</span>
+                    <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm inline-block" style="background: var(--error); opacity:0.65;"></span>Comp.</span>
+                  </span>
+                </div>
+              </div>
+
+              <!-- Limit State Utilization Bars -->
+              <div class="md:col-span-7 space-y-3">
+                <div class="flex items-center justify-between">
+                  <h3 class="text-sm font-semibold">AISC 360-22 Limit State Checks</h3>
+                  <span id="phi-omega-note" class="text-xs font-mono text-[var(--muted-foreground)]">LRFD (φR<sub>n</sub> ≥ R<sub>u</sub>)</span>
+                </div>
+                <div id="checks-list" class="space-y-2.5"></div>
+              </div>
+            </div>
+
+            <!-- Local Buckling Slenderness Strip -->
+            <div class="border border-[var(--border)] rounded-lg p-3 bg-[var(--background)]">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <span class="text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">Local Buckling Classification (AISC Table B4.1a / B4.1b)</span>
+                <span id="slenderness-overall-note" class="text-xs text-[var(--muted-foreground)]">All elements compact &amp; non-slender</span>
+              </div>
+              <div id="slenderness-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2"></div>
+            </div>
+          </div>
+
+          <!-- TAB 2: Diagrams (V/M/Deflection + Column Buckling Curve + P-M Interaction) -->
+          <div id="tab-diagrams" class="p-4 space-y-4 hidden">
+            <div id="diagram-beam-wrap" class="space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h3 class="text-sm font-semibold">Shear (V), Bending Moment (M) &amp; Service Deflection (Δ)</h3>
+                  <p id="diagram-beam-sub" class="text-xs text-[var(--muted-foreground)]">Move cursor across diagram to inspect values along span</p>
+                </div>
+                <div id="diagram-hover-readout" class="text-xs font-mono px-2.5 py-1 rounded border border-[var(--border)] bg-[var(--background)] tabular-nums">Hover diagram for x readout</div>
+              </div>
+              <div id="beam-diagrams-svg" class="w-full overflow-x-auto border border-[var(--border)] rounded-lg p-2 bg-[var(--background)]"></div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+              <!-- Column Buckling Curve -->
+              <div class="border border-[var(--border)] rounded-lg p-3 bg-[var(--background)] space-y-2">
+                <div class="flex items-center justify-between">
+                  <h3 class="text-sm font-semibold">Column Buckling Curve (AISC E3)</h3>
+                  <span id="buckling-curve-tag" class="text-xs font-mono text-[var(--muted-foreground)]">F<sub>cr</sub> vs KL/r</span>
+                </div>
+                <div id="buckling-svg" class="w-full"></div>
+              </div>
+
+              <!-- P-M Interaction Curve OR LTB Curve -->
+              <div class="border border-[var(--border)] rounded-lg p-3 bg-[var(--background)] space-y-2">
+                <div class="flex items-center justify-between">
+                  <h3 id="second-chart-title" class="text-sm font-semibold">Flexural LTB Capacity vs. L<sub>b</sub> (AISC F2)</h3>
+                  <span id="second-chart-tag" class="text-xs font-mono text-[var(--muted-foreground)]">M<sub>c</sub> vs L<sub>b</sub></span>
+                </div>
+                <div id="second-chart-svg" class="w-full"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 3: Full Section Properties Table -->
+          <div id="tab-properties" class="p-4 space-y-3 hidden">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-sm font-semibold">Geometric &amp; Structural Section Properties</h3>
+              <span id="prop-source-note" class="text-xs text-[var(--muted-foreground)]">Values shown in selected unit system</span>
+            </div>
+            <div id="props-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2.5"></div>
+          </div>
+
+          <!-- TAB 4: Step-by-Step Calculation Sheet -->
+          <div id="tab-report" class="p-4 space-y-3 hidden">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h3 class="text-sm font-semibold">Detailed AISC 360-22 Calculation Sheet</h3>
+                <p class="text-xs text-[var(--muted-foreground)]">Full intermediate parameters, governing equations, and code references</p>
+              </div>
+              <div class="flex gap-2 no-print">
+                <button onclick="copyReport()" class="pill-btn">Copy Text Report</button>
+                <button onclick="window.print()" class="pill-btn">Print / PDF</button>
+              </div>
+            </div>
+            <div class="overflow-x-auto border border-[var(--border)] rounded-lg">
+              <table class="w-full calc-table" id="calc-sheet-table">
+                <thead>
+                  <tr>
+                    <th>Limit State / Step</th>
+                    <th>AISC Ref.</th>
+                    <th>Parameters &amp; Formula</th>
+                    <th class="text-right">Value / Result</th>
+                  </tr>
+                </thead>
+                <tbody id="calc-sheet-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Auto-Size Optimizer Modal -->
+    <div id="optimizer-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4" style="background: rgba(0,0,0,0.55);">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl max-w-2xl w-full max-h-[85vh] flex flex-col overflow-hidden shadow-xl">
+        <div class="flex items-center justify-between p-4 border-b border-[var(--border)]">
+          <div>
+            <h3 class="text-base font-semibold">Auto-Size — Lightest Passing Sections</h3>
+            <p id="opt-subtitle" class="text-xs text-[var(--muted-foreground)]">Ranked by unit weight for current loads, lengths, and steel grade</p>
+          </div>
+          <button onclick="closeOptimizer()" class="pill-btn">Close</button>
+        </div>
+        <div class="px-4 pt-3 flex flex-wrap items-center gap-2 border-b border-[var(--border)] pb-3">
+          <button id="opt-scope-cur" class="pill-btn active" onclick="renderOptimizer('current')">Current Shape Family</button>
+          <button id="opt-scope-all" class="pill-btn" onclick="renderOptimizer('all')">All 10 Shape Families</button>
+        </div>
+        <div class="overflow-y-auto p-4 flex-1">
+          <table class="w-full calc-table">
+            <thead>
+              <tr>
+                <th>Section</th>
+                <th>Family</th>
+                <th class="text-right">Weight</th>
+                <th class="text-right">Max DCR</th>
+                <th>Governing</th>
+                <th class="text-right">Action</th>
+              </tr>
+            </thead>
+            <tbody id="opt-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-4 right-4 z-50 hidden px-3.5 py-2 rounded-lg text-xs font-medium shadow-lg border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)]"></div>
+  </div>
+
+<script>
+// ============================================================================
+// 1. CONSTANTS, UNITS, STEEL GRADES & AISC 360-22 CATALOG DATABASE
+// ============================================================================
+const STEEL_DENSITY_LB_IN3 = 0.2836; // 490 lb/ft^3 -> 490/1728 = 0.28356 lb/in^3
+
+const STEEL_GRADES = [
+  { id: 'A992', name: 'ASTM A992 (W, WT)', Fy: 50, Fu: 65, E: 29000 },
+  { id: 'A36', name: 'ASTM A36 (C, L, PL, S)', Fy: 36, Fu: 58, E: 29000 },
+  { id: 'A572-50', name: 'ASTM A572 Gr. 50', Fy: 50, Fu: 65, E: 29000 },
+  { id: 'A500-C-R', name: 'ASTM A500 Gr. C (Rect HSS)', Fy: 50, Fu: 62, E: 29000 },
+  { id: 'A500-C-O', name: 'ASTM A500 Gr. C (Round HSS)', Fy: 46, Fu: 62, E: 29000 },
+  { id: 'A500-B-R', name: 'ASTM A500 Gr. B (Rect HSS)', Fy: 46, Fu: 58, E: 29000 },
+  { id: 'A1085', name: 'ASTM A1085 (HSS)', Fy: 50, Fu: 65, E: 29000 },
+  { id: 'A53-B', name: 'ASTM A53 Gr. B (Pipe)', Fy: 35, Fu: 60, E: 29000 },
+  { id: 'A514', name: 'ASTM A514 (High-Strength PL)', Fy: 100, Fu: 110, E: 29000 },
+  { id: 'CUSTOM', name: 'Custom Material', Fy: 50, Fu: 65, E: 29000 }
+];
+
+const SHAPE_FAMILIES = [
+  { id: 'W', label: 'W-Shape', full: 'Wide-Flange I-Section (W-Shape)', defaultGrade: 'A992',
+    dims: [
+      { key: 'd', label: 'Depth d' }, { key: 'bf', label: 'Flange b_f' },
+      { key: 'tf', label: 'Flange t_f' }, { key: 'tw', label: 'Web t_w' },
+      { key: 'k', label: 'Fillet k_des' }
+    ]},
+  { id: 'WT', label: 'WT Tee', full: 'Structural Tee Cut from W (WT-Shape)', defaultGrade: 'A992',
+    dims: [
+      { key: 'd', label: 'Depth d' }, { key: 'bf', label: 'Flange b_f' },
+      { key: 'tf', label: 'Flange t_f' }, { key: 'tw', label: 'Stem t_w' }
+    ]},
+  { id: 'C', label: 'C / MC', full: 'American Standard & Misc. Channel (C / MC)', defaultGrade: 'A36',
+    dims: [
+      { key: 'd', label: 'Depth d' }, { key: 'bf', label: 'Flange b_f' },
+      { key: 'tf', label: 'Flange t_f' }, { key: 'tw', label: 'Web t_w' }
+    ]},
+  { id: 'L', label: 'L Angle', full: 'Single Angle — Equal & Unequal Leg (L-Shape)', defaultGrade: 'A36',
+    dims: [
+      { key: 'd', label: 'Vert Leg d' }, { key: 'b', label: 'Horiz Leg b' },
+      { key: 't', label: 'Thickness t' }
+    ]},
+  { id: 'HSS_RECT', label: 'HSS Rect', full: 'Rectangular & Square Hollow Structural Section', defaultGrade: 'A500-C-R',
+    dims: [
+      { key: 'H', label: 'Depth H' }, { key: 'B', label: 'Width B' },
+      { key: 'tnom', label: 'Nom. Wall t' }
+    ]},
+  { id: 'HSS_ROUND', label: 'HSS / Pipe', full: 'Round Hollow Structural Section & Steel Pipe', defaultGrade: 'A500-C-O',
+    dims: [
+      { key: 'D', label: 'Outer Dia D' }, { key: 'tnom', label: 'Nom. Wall t' }
+    ]},
+  { id: 'PLATE', label: 'Plate / Bar', full: 'Solid Rectangular Steel Plate / Flat Bar (PL)', defaultGrade: 'A36',
+    dims: [
+      { key: 'h', label: 'Depth h (Major)' }, { key: 'b', label: 'Thickness b' }
+    ]},
+  { id: 'S', label: 'S-Beam', full: 'American Standard I-Beam (S-Shape)', defaultGrade: 'A36',
+    dims: [
+      { key: 'd', label: 'Depth d' }, { key: 'bf', label: 'Flange b_f' },
+      { key: 'tf', label: 'Avg t_f' }, { key: 'tw', label: 'Web t_w' },
+      { key: 'k', label: 'Fillet k_des' }
+    ]},
+  { id: '2L', label: '2L Double', full: 'Double Angle Back-to-Back (2L-Shape)', defaultGrade: 'A36',
+    dims: [
+      { key: 'd', label: 'Vert Leg d' }, { key: 'b', label: 'Horiz Leg b' },
+      { key: 't', label: 'Thickness t' }, { key: 'gap', label: 'Gap s' }
+    ]},
+  { id: 'PG', label: 'Plate Girder', full: 'Built-Up Welded I-Girder (Sym / Unsym)', defaultGrade: 'A572-50',
+    dims: [
+      { key: 'hw', label: 'Web Clear h_w' }, { key: 'tw', label: 'Web t_w' },
+      { key: 'bft', label: 'Top Flg b_ft' }, { key: 'tft', label: 'Top Flg t_ft' },
+      { key: 'bfb', label: 'Bot Flg b_fb' }, { key: 'tfb', label: 'Bot Flg t_fb' }
+    ]}
+];
+
+// Authentic AISC 16th Ed. Catalog Data (US Customary: inches, in^2, in^3, in^4, in^6, lb/ft)
+const CATALOG = {
+  W: [
+    { name: 'W8x18',  wt: 18,  d: 8.14, bf: 5.25, tf: 0.330, tw: 0.230, k: 0.630, A: 5.26, Ix: 61.9, Sx: 15.2, Zx: 17.0, rx: 3.43, Iy: 7.97, Sy: 3.04, Zy: 4.66, ry: 1.23, J: 0.172, Cw: 122, rts: 1.43, ho: 7.81 },
+    { name: 'W8x31',  wt: 31,  d: 8.00, bf: 8.00, tf: 0.435, tw: 0.285, k: 0.831, A: 9.13, Ix: 110, Sx: 27.5, Zx: 30.4, rx: 3.47, Iy: 37.1, Sy: 9.27, Zy: 14.1, ry: 2.02, J: 0.536, Cw: 530, rts: 2.25, ho: 7.57 },
+    { name: 'W10x22', wt: 22,  d: 10.2, bf: 5.75, tf: 0.360, tw: 0.240, k: 0.660, A: 6.49, Ix: 118, Sx: 23.2, Zx: 26.0, rx: 4.27, Iy: 11.4, Sy: 3.97, Zy: 6.10, ry: 1.33, J: 0.239, Cw: 275, rts: 1.55, ho: 9.84 },
+    { name: 'W10x33', wt: 33,  d: 9.73, bf: 7.96, tf: 0.435, tw: 0.290, k: 0.935, A: 9.71, Ix: 171, Sx: 35.0, Zx: 38.8, rx: 4.19, Iy: 36.6, Sy: 9.20, Zy: 14.0, ry: 1.94, J: 0.583, Cw: 791, rts: 2.20, ho: 9.30 },
+    { name: 'W10x49', wt: 49,  d: 10.0, bf: 10.0, tf: 0.560, tw: 0.340, k: 1.06,  A: 14.4, Ix: 272, Sx: 54.6, Zx: 60.4, rx: 4.35, Iy: 93.4, Sy: 18.7, Zy: 28.3, ry: 2.54, J: 1.39, Cw: 2070, rts: 2.82, ho: 9.44 },
+    { name: 'W12x26', wt: 26,  d: 12.2, bf: 6.49, tf: 0.380, tw: 0.230, k: 0.680, A: 7.65, Ix: 204, Sx: 33.4, Zx: 37.2, rx: 5.17, Iy: 17.3, Sy: 5.34, Zy: 8.17, ry: 1.51, J: 0.300, Cw: 607, rts: 1.75, ho: 11.8 },
+    { name: 'W12x40', wt: 40,  d: 11.9, bf: 8.01, tf: 0.515, tw: 0.295, k: 1.02,  A: 11.7, Ix: 307, Sx: 51.5, Zx: 57.0, rx: 5.13, Iy: 44.1, Sy: 11.0, Zy: 16.8, ry: 1.94, J: 0.906, Cw: 1440, rts: 2.21, ho: 11.4 },
+    { name: 'W12x50', wt: 50,  d: 12.2, bf: 8.08, tf: 0.640, tw: 0.370, k: 1.14,  A: 14.6, Ix: 391, Sx: 64.2, Zx: 71.9, rx: 5.18, Iy: 56.3, Sy: 13.9, Zy: 21.3, ry: 1.96, J: 1.71, Cw: 1880, rts: 2.25, ho: 11.6 },
+    { name: 'W12x65', wt: 65,  d: 12.1, bf: 12.0, tf: 0.605, tw: 0.390, k: 1.20,  A: 19.1, Ix: 533, Sx: 87.9, Zx: 96.8, rx: 5.28, Iy: 174,  Sy: 29.1, Zy: 44.1, ry: 3.02, J: 2.18, Cw: 5780, rts: 3.37, ho: 11.5 },
+    { name: 'W14x30', wt: 30,  d: 13.8, bf: 6.73, tf: 0.385, tw: 0.270, k: 0.785, A: 8.85, Ix: 291, Sx: 42.0, Zx: 47.3, rx: 5.73, Iy: 19.6, Sy: 5.82, Zy: 8.99, ry: 1.49, J: 0.380, Cw: 887, rts: 1.77, ho: 13.4 },
+    { name: 'W14x68', wt: 68,  d: 14.0, bf: 10.0, tf: 0.720, tw: 0.415, k: 1.32,  A: 20.0, Ix: 722, Sx: 103,  Zx: 115,  rx: 6.01, Iy: 121,  Sy: 24.2, Zy: 36.9, ry: 2.46, J: 3.01, Cw: 5380, rts: 2.80, ho: 13.3 },
+    { name: 'W14x90', wt: 90,  d: 14.0, bf: 14.5, tf: 0.710, tw: 0.440, k: 1.31,  A: 26.5, Ix: 999, Sx: 143,  Zx: 157,  rx: 6.14, Iy: 362,  Sy: 49.9, Zy: 75.6, ry: 3.70, J: 4.06, Cw: 16000, rts: 4.11, ho: 13.3 },
+    { name: 'W14x132',wt: 132, d: 14.7, bf: 14.7, tf: 1.03,  tw: 0.645, k: 1.63,  A: 38.8, Ix: 1530, Sx: 209, Zx: 234,  rx: 6.28, Iy: 548,  Sy: 74.5, Zy: 113,  ry: 3.76, J: 12.3, Cw: 25500, rts: 4.23, ho: 13.7 },
+    { name: 'W16x31', wt: 31,  d: 15.9, bf: 5.53, tf: 0.440, tw: 0.275, k: 0.842, A: 9.13, Ix: 375, Sx: 47.2, Zx: 54.0, rx: 6.41, Iy: 12.4, Sy: 4.49, Zy: 7.03, ry: 1.17, J: 0.461, Cw: 739, rts: 1.42, ho: 15.5 },
+    { name: 'W16x40', wt: 40,  d: 16.0, bf: 7.00, tf: 0.505, tw: 0.305, k: 0.905, A: 11.8, Ix: 518, Sx: 64.7, Zx: 73.0, rx: 6.63, Iy: 28.9, Sy: 8.25, Zy: 12.7, ry: 1.57, J: 0.794, Cw: 1730, rts: 1.86, ho: 15.5 },
+    { name: 'W18x35', wt: 35,  d: 17.7, bf: 6.00, tf: 0.425, tw: 0.300, k: 0.827, A: 10.3, Ix: 510, Sx: 57.6, Zx: 66.5, rx: 7.04, Iy: 15.3, Sy: 5.12, Zy: 8.06, ry: 1.22, J: 0.506, Cw: 1140, rts: 1.51, ho: 17.3 },
+    { name: 'W18x50', wt: 50,  d: 18.0, bf: 7.50, tf: 0.570, tw: 0.355, k: 0.972, A: 14.7, Ix: 800, Sx: 88.9, Zx: 101,  rx: 7.38, Iy: 40.1, Sy: 10.7, Zy: 16.6, ry: 1.65, J: 1.24, Cw: 3040, rts: 1.98, ho: 17.4 },
+    { name: 'W18x76', wt: 76,  d: 18.2, bf: 11.0, tf: 0.680, tw: 0.425, k: 1.08,  A: 22.3, Ix: 1330, Sx: 146, Zx: 163,  rx: 7.73, Iy: 152,  Sy: 27.6, Zy: 42.2, ry: 2.61, J: 2.83, Cw: 11700, rts: 2.99, ho: 17.5 },
+    { name: 'W21x44', wt: 44,  d: 20.7, bf: 6.50, tf: 0.450, tw: 0.350, k: 0.950, A: 13.0, Ix: 843, Sx: 81.6, Zx: 95.4, rx: 8.06, Iy: 20.7, Sy: 6.37, Zy: 10.2, ry: 1.26, J: 0.770, Cw: 2110, rts: 1.60, ho: 20.3 },
+    { name: 'W21x62', wt: 62,  d: 21.0, bf: 8.24, tf: 0.615, tw: 0.400, k: 1.12,  A: 18.3, Ix: 1330, Sx: 127, Zx: 144,  rx: 8.54, Iy: 57.5, Sy: 14.0, Zy: 21.7, ry: 1.77, J: 1.83, Cw: 5960, rts: 2.15, ho: 20.4 },
+    { name: 'W24x55', wt: 55,  d: 23.6, bf: 7.01, tf: 0.505, tw: 0.395, k: 1.01,  A: 16.2, Ix: 1350, Sx: 114, Zx: 134,  rx: 9.11, Iy: 29.1, Sy: 8.30, Zy: 13.3, ry: 1.34, J: 1.18, Cw: 3870, rts: 1.73, ho: 23.1 },
+    { name: 'W24x76', wt: 76,  d: 23.9, bf: 8.99, tf: 0.680, tw: 0.440, k: 1.18,  A: 22.4, Ix: 2100, Sx: 176, Zx: 200,  rx: 9.69, Iy: 82.5, Sy: 18.4, Zy: 28.6, ry: 1.92, J: 2.68, Cw: 11100, rts: 2.34, ho: 23.2 },
+    { name: 'W27x84', wt: 84,  d: 26.7, bf: 10.0, tf: 0.640, tw: 0.460, k: 1.24,  A: 24.8, Ix: 2850, Sx: 213, Zx: 244,  rx: 10.7, Iy: 106,  Sy: 21.2, Zy: 33.2, ry: 2.07, J: 2.81, Cw: 17900, rts: 2.57, ho: 26.1 },
+    { name: 'W30x99', wt: 99,  d: 29.7, bf: 10.5, tf: 0.670, tw: 0.520, k: 1.32,  A: 29.1, Ix: 3990, Sx: 269, Zx: 312,  rx: 11.7, Iy: 128,  Sy: 24.5, Zy: 38.6, ry: 2.10, J: 3.77, Cw: 26900, rts: 2.66, ho: 29.0 },
+    { name: 'W36x150',wt: 150, d: 35.9, bf: 12.0, tf: 0.940, tw: 0.625, k: 1.69,  A: 44.2, Ix: 9040, Sx: 504, Zx: 581,  rx: 14.3, Iy: 270,  Sy: 45.1, Zy: 70.9, ry: 2.47, J: 10.1, Cw: 82200, rts: 3.12, ho: 35.0 }
+  ],
+  WT: [
+    { name: 'WT5x11',   d: 5.09, bf: 5.75, tf: 0.360, tw: 0.240 },
+    { name: 'WT6x15',   d: 6.17, bf: 6.52, tf: 0.440, tw: 0.260 },
+    { name: 'WT6x20',   d: 5.97, bf: 8.01, tf: 0.515, tw: 0.295 },
+    { name: 'WT7x24',   d: 6.90, bf: 8.03, tf: 0.595, tw: 0.340 },
+    { name: 'WT8x20',   d: 8.00, bf: 7.00, tf: 0.505, tw: 0.305 },
+    { name: 'WT9x25',   d: 9.00, bf: 7.50, tf: 0.570, tw: 0.355 },
+    { name: 'WT10.5x31',d: 10.5, bf: 8.24, tf: 0.615, tw: 0.400 },
+    { name: 'WT12x42',  d: 12.1, bf: 9.02, tf: 0.770, tw: 0.470 }
+  ],
+  C: [
+    { name: 'C6x8.2',   d: 6.00,  bf: 1.92, tf: 0.343, tw: 0.200 },
+    { name: 'C8x11.5',  d: 8.00,  bf: 2.26, tf: 0.390, tw: 0.220 },
+    { name: 'C10x15.3', d: 10.0,  bf: 2.60, tf: 0.436, tw: 0.240 },
+    { name: 'C12x20.7', d: 12.0,  bf: 2.94, tf: 0.501, tw: 0.282 },
+    { name: 'C15x33.9', d: 15.0,  bf: 3.40, tf: 0.650, tw: 0.400 },
+    { name: 'MC10x22',  d: 10.0,  bf: 3.32, tf: 0.575, tw: 0.290 },
+    { name: 'MC12x31',  d: 12.0,  bf: 3.67, tf: 0.700, tw: 0.370 },
+    { name: 'MC18x42.7',d: 18.0,  bf: 3.95, tf: 0.625, tw: 0.450 }
+  ],
+  L: [
+    { name: 'L3x3x1/4',  d: 3.0, b: 3.0, t: 0.250 },
+    { name: 'L4x4x3/8',  d: 4.0, b: 4.0, t: 0.375 },
+    { name: 'L5x5x3/8',  d: 5.0, b: 5.0, t: 0.375 },
+    { name: 'L6x6x1/2',  d: 6.0, b: 6.0, t: 0.500 },
+    { name: 'L4x3x3/8',  d: 4.0, b: 3.0, t: 0.375 },
+    { name: 'L5x3.5x3/8',d: 5.0, b: 3.5, t: 0.375 },
+    { name: 'L6x4x1/2',  d: 6.0, b: 4.0, t: 0.500 },
+    { name: 'L8x4x1/2',  d: 8.0, b: 4.0, t: 0.500 },
+    { name: 'L8x6x3/4',  d: 8.0, b: 6.0, t: 0.750 }
+  ],
+  HSS_RECT: [
+    { name: 'HSS4x4x1/4',  H: 4.0,  B: 4.0,  tnom: 0.250 },
+    { name: 'HSS5x5x3/8',  H: 5.0,  B: 5.0,  tnom: 0.375 },
+    { name: 'HSS6x6x3/8',  H: 6.0,  B: 6.0,  tnom: 0.375 },
+    { name: 'HSS8x8x3/8',  H: 8.0,  B: 8.0,  tnom: 0.375 },
+    { name: 'HSS8x8x1/2',  H: 8.0,  B: 8.0,  tnom: 0.500 },
+    { name: 'HSS10x10x1/2',H: 10.0, B: 10.0, tnom: 0.500 },
+    { name: 'HSS8x4x3/8',  H: 8.0,  B: 4.0,  tnom: 0.375 },
+    { name: 'HSS10x6x3/8', H: 10.0, B: 6.0,  tnom: 0.375 },
+    { name: 'HSS12x6x1/2', H: 12.0, B: 6.0,  tnom: 0.500 },
+    { name: 'HSS12x8x1/2', H: 12.0, B: 8.0,  tnom: 0.500 },
+    { name: 'HSS16x8x1/2', H: 16.0, B: 8.0,  tnom: 0.500 }
+  ],
+  HSS_ROUND: [
+    { name: 'HSS4.500x0.250', D: 4.500, tnom: 0.250 },
+    { name: 'HSS6.625x0.250', D: 6.625, tnom: 0.250 },
+    { name: 'HSS6.625x0.375', D: 6.625, tnom: 0.375 },
+    { name: 'HSS8.625x0.375', D: 8.625, tnom: 0.375 },
+    { name: 'HSS8.625x0.500', D: 8.625, tnom: 0.500 },
+    { name: 'HSS10.750x0.500',D: 10.750,tnom: 0.500 },
+    { name: 'HSS12.750x0.500',D: 12.750,tnom: 0.500 },
+    { name: 'Pipe 4 Std',     D: 4.500, tnom: 0.237 },
+    { name: 'Pipe 6 Std',     D: 6.625, tnom: 0.280 },
+    { name: 'Pipe 8 XS',      D: 8.625, tnom: 0.500 }
+  ],
+  PLATE: [
+    { name: 'PL 1/2x6',  h: 6.0,  b: 0.500 },
+    { name: 'PL 3/4x8',  h: 8.0,  b: 0.750 },
+    { name: 'PL 1x10',   h: 10.0, b: 1.000 },
+    { name: 'PL 1x12',   h: 12.0, b: 1.000 },
+    { name: 'PL 1.25x14',h: 14.0, b: 1.250 },
+    { name: 'PL 1.5x16', h: 16.0, b: 1.500 },
+    { name: 'PL 2x18',   h: 18.0, b: 2.000 }
+  ],
+  S: [
+    { name: 'S6x12.5',  d: 6.0,  bf: 3.33, tf: 0.359, tw: 0.232, k: 0.813 },
+    { name: 'S8x18.4',  d: 8.0,  bf: 4.00, tf: 0.425, tw: 0.271, k: 0.906 },
+    { name: 'S10x25.4', d: 10.0, bf: 4.66, tf: 0.491, tw: 0.311, k: 1.00  },
+    { name: 'S12x35',   d: 12.0, bf: 5.08, tf: 0.544, tw: 0.428, k: 1.13  },
+    { name: 'S15x42.9', d: 15.0, bf: 5.50, tf: 0.622, tw: 0.411, k: 1.25  },
+    { name: 'S18x54.7', d: 18.0, bf: 6.00, tf: 0.691, tw: 0.461, k: 1.38  },
+    { name: 'S20x75',   d: 20.0, bf: 6.39, tf: 0.795, tw: 0.635, k: 1.56  }
+  ],
+  '2L': [
+    { name: '2L3x3x1/4 (3/8 gap)',   d: 3.0, b: 3.0, t: 0.250, gap: 0.375 },
+    { name: '2L4x4x3/8 (3/8 gap)',   d: 4.0, b: 4.0, t: 0.375, gap: 0.375 },
+    { name: '2L5x3.5x3/8 LLBB',      d: 5.0, b: 3.5, t: 0.375, gap: 0.375 },
+    { name: '2L6x4x1/2 LLBB',        d: 6.0, b: 4.0, t: 0.500, gap: 0.375 },
+    { name: '2L6x6x1/2 (3/8 gap)',   d: 6.0, b: 6.0, t: 0.500, gap: 0.375 },
+    { name: '2L8x4x1/2 LLBB',        d: 8.0, b: 4.0, t: 0.500, gap: 0.375 }
+  ],
+  PG: [
+    { name: 'PG 24x10 (3/8w, 3/4f)', hw: 22.5, tw: 0.375, bft: 10.0, tft: 0.75, bfb: 10.0, tfb: 0.75 },
+    { name: 'PG 30x12 (3/8w, 1f)',   hw: 28.0, tw: 0.375, bft: 12.0, tft: 1.00, bfb: 12.0, tfb: 1.00 },
+    { name: 'PG 36x14 (7/16w, 1.25f)',hw: 33.5,tw: 0.4375,bft: 14.0, tft: 1.25, bfb: 14.0, tfb: 1.25 },
+    { name: 'PG 42x16 Unsym',        hw: 39.5, tw: 0.4375,bft: 16.0, tft: 1.25, bfb: 12.0, tfb: 1.00 },
+    { name: 'PG 48x18 (1/2w, 1.5f)', hw: 45.0, tw: 0.500, bft: 18.0, tft: 1.50, bfb: 18.0, tfb: 1.50 }
+  ]
+};
+
+// ============================================================================
+// 2. APPLICATION STATE (Internal calculation units are ALWAYS US Customary:
+//    inches, kips, ksi, kip-in. UI converts smoothly on display/input.)
+// ============================================================================
+const STATE = {
+  method: 'LRFD',      // 'LRFD' | 'ASD'
+  units: 'US',         // 'US' | 'SI'
+  memberMode: 'beam',  // 'beam' | 'column' | 'beam-column' | 'tension'
+  loadInputMode: 'span', // 'span' | 'direct'
+  shapeFamily: 'W',
+  presetIndex: 16,     // W18x50 default
+  customDims: false,
+  dims: {},
+  gradeId: 'A992',
+  Fy: 50,
+  Fu: 65,
+  E: 29000,
+  // Extra shape-specific options
+  stemCompression: false, // for WT / 2L: false = flange in comp, true = stem in comp
+  hssUse093: true,        // ERW design wall thickness = 0.93 * tnom (false for A1085/SAW)
+  // Lengths (stored in ft)
+  spanFt: 24,
+  LbFt: 8,
+  Cb: 1.0,
+  autoCb: true,
+  LxFt: 14, LyFt: 14, LzFt: 14,
+  Kx: 1.0, Ky: 1.0, Kz: 1.0,
+  LtFt: 16,
+  Ulag: 0.85,
+  nHoles: 2,
+  dHoleIn: 0.875,
+  tHoleIn: 0,
+  // Loads (US: kip/ft, kip, kip-ft)
+  support: 'simply',
+  deflLimit: 360,
+  wD: 0.80,
+  wL: 1.20,
+  PD: 0,
+  PL: 8.0,
+  includeSelfWt: true,
+  MuxFt: 220,
+  MuyFt: 0,
+  Vuy: 40,
+  Vux: 0,
+  Pu: 180,
+  axialSense: 'compression',
+  useB1: true,
+  activeTab: 'overview',
+  lastResult: null
+};
+
+// Unit conversion helpers (US <-> SI)
+const CONV = {
+  inToMm: 25.4,
+  ftToM: 0.3048,
+  kipToKN: 4.4482216,
+  ksiToMPa: 6.894757,
+  kipFtToKNm: 1.3558179,
+  kipPerFtToKNPerM: 14.593903,
+  lbFtToKgM: 1.4881639
+};
+
+function uFactor(kind) {
+  if (STATE.units === 'US') return 1;
+  switch (kind) {
+    case 'lenSm': return CONV.inToMm;
+    case 'lenLg': return CONV.ftToM;
+    case 'force': return CONV.kipToKN;
+    case 'stress': return CONV.ksiToMPa;
+    case 'momentFt': return CONV.kipFtToKNm;
+    case 'dist': return CONV.kipPerFtToKNPerM;
+    case 'area': return CONV.inToMm ** 2;
+    case 'S': return CONV.inToMm ** 3;
+    case 'I': return CONV.inToMm ** 4;
+    case 'Cw': return CONV.inToMm ** 6;
+    case 'wt': return CONV.lbFtToKgM;
+    default: return 1;
+  }
+}
+
+function uLabel(kind) {
+  const si = STATE.units === 'SI';
+  switch (kind) {
+    case 'lenSm': return si ? 'mm' : 'in';
+    case 'lenLg': return si ? 'm' : 'ft';
+    case 'force': return si ? 'kN' : 'kip';
+    case 'stress': return si ? 'MPa' : 'ksi';
+    case 'momentFt': return si ? 'kN·m' : 'kip-ft';
+    case 'dist': return si ? 'kN/m' : 'kip/ft';
+    case 'area': return si ? 'mm²' : 'in²';
+    case 'S': return si ? '×10³ mm³' : 'in³';
+    case 'I': return si ? '×10⁶ mm⁴' : 'in⁴';
+    case 'Cw': return si ? '×10⁹ mm⁶' : 'in⁶';
+    case 'wt': return si ? 'kg/m' : 'lb/ft';
+    default: return '';
+  }
+}
+
+function fmt(val, dec = 2) {
+  if (!Number.isFinite(val)) return '—';
+  if (Math.abs(val) >= 10000) return val.toLocaleString('en-US', { maximumFractionDigits: 0 });
+  if (Math.abs(val) >= 1000) return val.toLocaleString('en-US', { maximumFractionDigits: 1 });
+  return val.toFixed(dec);
+}
+
+function fmtDisp(usVal, kind, dec = 2) {
+  let v = usVal * uFactor(kind);
+  if (STATE.units === 'SI') {
+    if (kind === 'S') v /= 1e3;
+    if (kind === 'I') v /= 1e6;
+    if (kind === 'Cw') v /= 1e9;
+  }
+  return fmt(v, dec);
+}
+
+// ============================================================================
+// 3. EXACT SECTION PROPERTY ENGINE (All 10 Structural Steel Shape Families)
+// ============================================================================
+function computeSectionProperties(family, dims, presetOverride = null, opts = {}) {
+  const p = {
+    family,
+    dims: { ...dims },
+    isCatalogExact: false,
+    A: 0, wt: 0,
+    Ix: 0, Iy: 0, Sx: 0, SxTop: 0, SxBot: 0, Sy: 0, Zx: 0, Zy: 0,
+    rx: 0, ry: 0, rz: 0, rw: 0,
+    J: 0, Cw: 0, rts: 0, ho: 0,
+    xo: 0, yo: 0, ro: 0, H_ft: 1.0,
+    ybar: 0, xbar: 0, // centroid from top (ybar) and left (xbar)
+    dTot: 0, bTot: 0,
+    tDes: 0, // design wall thickness for HSS
+    symType: 'doubly', // 'doubly' | 'singly-y' | 'singly-x' | 'unsym'
+    alphaRad: 0 // principal axis angle for single angles
+  };
+
+  if (family === 'W' || family === 'S') {
+    const d = Math.max(0.5, +dims.d || 12);
+    const bf = Math.max(0.5, +dims.bf || 6);
+    const tf = Math.min(d / 2.2, Math.max(0.05, +dims.tf || 0.5));
+    const tw = Math.min(bf, Math.max(0.05, +dims.tw || 0.3));
+    const k = Math.max(tf, +dims.k || tf * 1.6);
+    const hw = Math.max(0.1, d - 2 * tf);
+
+    if (presetOverride && presetOverride.A && !opts.forceGeometric) {
+      Object.assign(p, {
+        isCatalogExact: true,
+        A: presetOverride.A,
+        wt: presetOverride.wt || presetOverride.A * 3.4,
+        Ix: presetOverride.Ix, Iy: presetOverride.Iy,
+        Sx: presetOverride.Sx, SxTop: presetOverride.Sx, SxBot: presetOverride.Sx,
+        Sy: presetOverride.Sy, Zx: presetOverride.Zx, Zy: presetOverride.Zy,
+        rx: presetOverride.rx, ry: presetOverride.ry,
+        J: presetOverride.J, Cw: presetOverride.Cw,
+        rts: presetOverride.rts, ho: presetOverride.ho,
+        ybar: d / 2, xbar: bf / 2, dTot: d, bTot: bf,
+        hClear: Math.max(0.1, d - 2 * k),
+        symType: 'doubly'
+      });
+    } else {
+      const A = 2 * bf * tf + hw * tw;
+      const Ix = (bf * d ** 3 - (bf - tw) * hw ** 3) / 12;
+      const Iy = (2 * tf * bf ** 3 + hw * tw ** 3) / 12;
+      const Sx = Ix / (d / 2);
+      const Sy = Iy / (bf / 2);
+      const Zx = bf * tf * (d - tf) + tw * (hw ** 2) / 4;
+      const Zy = 0.5 * tf * bf ** 2 + 0.25 * hw * tw ** 2;
+      const rx = Math.sqrt(Ix / A);
+      const ry = Math.sqrt(Iy / A);
+      const J = (2 * bf * tf ** 3 + (d - tf) * tw ** 3) / 3;
+      const ho = d - tf;
+      const Cw = (Iy * ho ** 2) / 4;
+      const rts = Math.sqrt(Math.sqrt(Iy * Cw) / Sx);
+      Object.assign(p, {
+        A, wt: A * 3.403, Ix, Iy, Sx, SxTop: Sx, SxBot: Sx, Sy, Zx, Zy,
+        rx, ry, J, Cw, rts, ho, ybar: d / 2, xbar: bf / 2, dTot: d, bTot: bf,
+        hClear: Math.max(0.1, d - 2 * k), symType: 'doubly'
+      });
+    }
+    p.ro = Math.sqrt(p.rx ** 2 + p.ry ** 2);
+  }
+  else if (family === 'WT') {
+    const d = Math.max(0.5, +dims.d || 8);
+    const bf = Math.max(0.5, +dims.bf || 7);
+    const tf = Math.min(d * 0.6, Math.max(0.05, +dims.tf || 0.5));
+    const tw = Math.min(bf, Math.max(0.05, +dims.tw || 0.3));
+    const hs = Math.max(0.1, d - tf);
+    const Af = bf * tf;
+    const Aw = hs * tw;
+    const A = Af + Aw;
+    const ybar = (Af * (tf / 2) + Aw * (tf + hs / 2)) / A; // from top of flange
+    const Ix = (bf * tf ** 3) / 12 + Af * (ybar - tf / 2) ** 2 + (tw * hs ** 3) / 12 + Aw * (tf + hs / 2 - ybar) ** 2;
+    const Iy = (tf * bf ** 3 + hs * tw ** 3) / 12;
+    const SxTop = Ix / ybar;
+    const SxBot = Ix / (d - ybar);
+    const Sx = Math.min(SxTop, SxBot);
+    const Sy = Iy / (bf / 2);
+    // Plastic neutral axis from top
+    let yp, Zx;
+    if (Af >= A / 2) {
+      yp = (A / 2) / bf;
+      Zx = bf * yp * (yp / 2) + bf * (tf - yp) * ((tf - yp) / 2) + Aw * (tf + hs / 2 - yp);
+    } else {
+      yp = tf + (A / 2 - Af) / tw;
+      Zx = Af * (yp - tf / 2) + tw * (yp - tf) ** 2 / 2 + tw * (d - yp) ** 2 / 2;
+    }
+    const Zy = 0.25 * tf * bf ** 2 + 0.25 * hs * tw ** 2;
+    const rx = Math.sqrt(Ix / A);
+    const ry = Math.sqrt(Iy / A);
+    const J = (bf * tf ** 3 + (d - tf / 2) * tw ** 3) / 3;
+    const Cw = (bf ** 3 * tf ** 3) / 144 + (d ** 3 * tw ** 3) / 36;
+    const yo = ybar - tf / 2; // shear center at flange-web intersection (y = tf/2)
+    const ro = Math.sqrt(rx ** 2 + ry ** 2 + yo ** 2);
+    const H_ft = 1 - (yo ** 2) / (ro ** 2);
+    Object.assign(p, {
+      A, wt: A * 3.403, Ix, Iy, Sx, SxTop, SxBot, Sy, Zx, Zy,
+      rx, ry, J, Cw, rts: ry, ho: d - tf / 2,
+      ybar, xbar: bf / 2, yo, xo: 0, ro, H_ft, dTot: d, bTot: bf,
+      hClear: hs, symType: 'singly-y'
+    });
+  }
+  else if (family === 'C') {
+    const d = Math.max(1.0, +dims.d || 10);
+    const bf = Math.max(0.5, +dims.bf || 2.6);
+    const tf = Math.min(d / 2.5, Math.max(0.05, +dims.tf || 0.44));
+    const tw = Math.min(bf * 0.8, Math.max(0.05, +dims.tw || 0.24));
+    const hw = Math.max(0.1, d - 2 * tf);
+    const A = 2 * bf * tf + hw * tw;
+    const xbar = (2 * bf * tf * (bf / 2) + hw * tw * (tw / 2)) / A; // from back of web
+    const Ix = (bf * d ** 3 - (bf - tw) * hw ** 3) / 12;
+    const Iy = 2 * ((tf * bf ** 3) / 12 + bf * tf * (bf / 2 - xbar) ** 2) + (hw * tw ** 3) / 12 + hw * tw * (xbar - tw / 2) ** 2;
+    const Sx = Ix / (d / 2);
+    const Sy = Iy / Math.max(xbar, bf - xbar);
+    const Zx = bf * tf * (d - tf) + tw * (hw ** 2) / 4;
+    // Plastic NA about Y
+    let xp, Zy;
+    const Aweb = d * tw;
+    if (Aweb >= A / 2) {
+      xp = (A / 2) / d;
+      Zy = d * xp * (xp / 2) + d * (tw - xp) * ((tw - xp) / 2) + 2 * (bf - tw) * tf * (tw + (bf - tw) / 2 - xp);
+    } else {
+      xp = tw + (A / 2 - Aweb) / (2 * tf);
+      Zy = Aweb * (xp - tw / 2) + 2 * tf * (xp - tw) ** 2 / 2 + 2 * tf * (bf - xp) ** 2 / 2;
+    }
+    const rx = Math.sqrt(Ix / A);
+    const ry = Math.sqrt(Iy / A);
+    const J = (2 * bf * tf ** 3 + (d - tf) * tw ** 3) / 3;
+    const ho = d - tf;
+    const bo = bf - tw / 2;
+    // Shear center distance eo outside web centerline
+    const eo = (3 * bo ** 2 * tf) / (6 * bo * tf + ho * tw);
+    const xo = xbar - tw / 2 + eo; // distance from shear center to centroid along X
+    const Cw = (tf * bo ** 3 * ho ** 2 / 12) * ((3 * bo * tf + 2 * ho * tw) / (6 * bo * tf + ho * tw));
+    const rts = Math.sqrt(Math.sqrt(Iy * Cw) / Sx);
+    const ro = Math.sqrt(rx ** 2 + ry ** 2 + xo ** 2);
+    const H_ft = 1 - (xo ** 2) / (ro ** 2);
+    Object.assign(p, {
+      A, wt: A * 3.403, Ix, Iy, Sx, SxTop: Sx, SxBot: Sx, Sy, Zx, Zy,
+      rx, ry, J, Cw, rts, ho, ybar: d / 2, xbar, xo, yo: 0, ro, H_ft,
+      dTot: d, bTot: bf, hClear: hw, symType: 'singly-x'
+    });
+  }
+  else if (family === 'L') {
+    const d = Math.max(0.5, +dims.d || 4); // vertical leg
+    const b = Math.max(0.5, +dims.b || 4); // horizontal leg
+    const t = Math.min(Math.min(d, b) * 0.48, Math.max(0.06, +dims.t || 0.375));
+    const A1 = d * t;
+    const A2 = (b - t) * t;
+    const A = A1 + A2;
+    // Centroid from bottom-left heel (y_bot upward, x_left rightward)
+    const xbar = (A1 * (t / 2) + A2 * (t + (b - t) / 2)) / A;
+    const yBot = (A1 * (d / 2) + A2 * (t / 2)) / A;
+    const ybar = d - yBot; // from top
+    const Ix = (t * d ** 3) / 12 + A1 * (d / 2 - yBot) ** 2 + ((b - t) * t ** 3) / 12 + A2 * (yBot - t / 2) ** 2;
+    const Iy = (d * t ** 3) / 12 + A1 * (xbar - t / 2) ** 2 + (t * (b - t) ** 3) / 12 + A2 * (t + (b - t) / 2 - xbar) ** 2;
+    const Ixy = A1 * (t / 2 - xbar) * (d / 2 - yBot) + A2 * (t + (b - t) / 2 - xbar) * (t / 2 - yBot);
+    // Principal moments of inertia Iw (major) and Iz (minor)
+    const Iavg = 0.5 * (Ix + Iy);
+    const R = Math.sqrt((0.5 * (Ix - Iy)) ** 2 + Ixy ** 2);
+    const Iw = Iavg + R;
+    const Iz = Math.max(1e-6, Iavg - R);
+    const alphaRad = 0.5 * Math.atan2(-2 * Ixy, Ix - Iy);
+    const rx = Math.sqrt(Ix / A);
+    const ry = Math.sqrt(Iy / A);
+    const rw = Math.sqrt(Iw / A);
+    const rz = Math.sqrt(Iz / A);
+    const SxTop = Ix / ybar;
+    const SxBot = Ix / yBot;
+    const Sx = Math.min(SxTop, SxBot);
+    const Sy = Iy / Math.max(xbar, b - xbar);
+    // Plastic modulus Zx about geometric X
+    let ypBot, Zx;
+    if (b * t >= A / 2) {
+      ypBot = (A / 2) / b;
+      Zx = b * ypBot ** 2 / 2 + b * (t - ypBot) ** 2 / 2 + t * (d - t) * (t + (d - t) / 2 - ypBot);
+    } else {
+      ypBot = t + (A / 2 - b * t) / t;
+      Zx = b * t * (ypBot - t / 2) + t * (ypBot - t) ** 2 / 2 + t * (d - ypBot) ** 2 / 2;
+    }
+    let xpL, Zy;
+    if (d * t >= A / 2) {
+      xpL = (A / 2) / d;
+      Zy = d * xpL ** 2 / 2 + d * (t - xpL) ** 2 / 2 + t * (b - t) * (t + (b - t) / 2 - xpL);
+    } else {
+      xpL = t + (A / 2 - d * t) / t;
+      Zy = d * t * (xpL - t / 2) + t * (xpL - t) ** 2 / 2 + t * (b - xpL) ** 2 / 2;
+    }
+    const J = ((d + b - t) * t ** 3) / 3;
+    const Cw = ((d ** 3 + b ** 3) * t ** 3) / 36;
+    const xo = xbar - t / 2;
+    const yo = yBot - t / 2;
+    const ro = Math.sqrt(rw ** 2 + rz ** 2 + xo ** 2 + yo ** 2);
+    const H_ft = 1 - (xo ** 2 + yo ** 2) / (ro ** 2);
+    Object.assign(p, {
+      A, wt: A * 3.403, Ix, Iy, Iw, Iz, Sx, SxTop, SxBot, Sy, Zx, Zy,
+      rx, ry, rw, rz, J, Cw, rts: rz, ho: d, ybar, xbar, yBot, xo, yo, ro, H_ft,
+      dTot: d, bTot: b, alphaRad, symType: 'unsym'
+    });
+  }
+  else if (family === 'HSS_RECT') {
+    const H = Math.max(1.0, +dims.H || 8);
+    const B = Math.max(1.0, +dims.B || 8);
+    const tnom = Math.min(Math.min(H, B) * 0.4, Math.max(0.06, +dims.tnom || 0.375));
+    const t = opts.hssUse093 === false ? tnom : 0.93 * tnom;
+    // Rounded corners per AISC (Ro = 2t, Ri = t)
+    const Ro = 2 * t;
+    const Ri = t;
+    const flatH = Math.max(0.1, H - 2 * Ro);
+    const flatB = Math.max(0.1, B - 2 * Ro);
+    const A = 2 * t * (H + B - 2 * t) - (4 - Math.PI) * (Ro ** 2 - Ri ** 2);
+    // Exact Ix with rounded corners (AISC approximation very close to manual)
+    const IxRect = (B * H ** 3 - (B - 2 * t) * (H - 2 * t) ** 3) / 12;
+    const IyRect = (H * B ** 3 - (H - 2 * t) * (B - 2 * t) ** 3) / 12;
+    // Corner reduction correction factor
+    const cRedX = 4 * (1 - Math.PI / 4) * (Ro ** 2 * (H / 2 - Ro * 0.446) ** 2 - Ri ** 2 * (H / 2 - t - Ri * 0.446) ** 2);
+    const cRedY = 4 * (1 - Math.PI / 4) * (Ro ** 2 * (B / 2 - Ro * 0.446) ** 2 - Ri ** 2 * (B / 2 - t - Ri * 0.446) ** 2);
+    const Ix = Math.max(IxRect * 0.75, IxRect - cRedX);
+    const Iy = Math.max(IyRect * 0.75, IyRect - cRedY);
+    const Sx = Ix / (H / 2);
+    const Sy = Iy / (B / 2);
+    const Zx = (B * H ** 2) / 4 - ((B - 2 * t) * (H - 2 * t) ** 2) / 4 - 0.5 * (4 - Math.PI) * (Ro ** 2 - Ri ** 2) * (H - 1.5 * Ro);
+    const Zy = (H * B ** 2) / 4 - ((H - 2 * t) * (B - 2 * t) ** 2) / 4 - 0.5 * (4 - Math.PI) * (Ro ** 2 - Ri ** 2) * (B - 1.5 * Ro);
+    const rx = Math.sqrt(Ix / A);
+    const ry = Math.sqrt(Iy / A);
+    const Ap = (H - t) * (B - t) - (4 - Math.PI) * (1.5 * t) ** 2;
+    const perim = 2 * (H - t + B - t) - 2 * (4 - Math.PI) * (1.5 * t);
+    const J = (4 * Ap ** 2 * t) / perim;
+    const Cw = 0; // closed thin-walled tube
+    const ro = Math.sqrt(rx ** 2 + ry ** 2);
+    Object.assign(p, {
+      A, wt: A * 3.403, Ix, Iy, Sx, SxTop: Sx, SxBot: Sx, Sy, Zx, Zy,
+      rx, ry, J, Cw, rts: ry, ho: H - t, ybar: H / 2, xbar: B / 2, ro,
+      dTot: H, bTot: B, tDes: t, flatH: Math.max(0.1, H - 3 * t), flatB: Math.max(0.1, B - 3 * t),
+      symType: 'doubly'
+    });
+  }
+  else if (family === 'HSS_ROUND') {
+    const D = Math.max(0.5, +dims.D || 8.625);
+    const tnom = Math.min(D * 0.45, Math.max(0.05, +dims.tnom || 0.375));
+    const t = opts.hssUse093 === false ? tnom : 0.93 * tnom;
+    const Di = Math.max(0.01, D - 2 * t);
+    const A = (Math.PI / 4) * (D ** 2 - Di ** 2);
+    const Ix = (Math.PI / 64) * (D ** 4 - Di ** 4);
+    const Iy = Ix;
+    const Sx = Ix / (D / 2);
+    const Sy = Sx;
+    const Zx = (D ** 3 - Di ** 3) / 6;
+    const Zy = Zx;
+    const rx = Math.sqrt(Ix / A);
+    const ry = rx;
+    const J = 2 * Ix;
+    const ro = Math.sqrt(2) * rx;
+    Object.assign(p, {
+      A, wt: A * 3.403, Ix, Iy, Sx, SxTop: Sx, SxBot: Sx, Sy, Zx, Zy,
+      rx, ry, J, Cw: 0, rts: rx, ho: D - t, ybar: D / 2, xbar: D / 2, ro,
+      dTot: D, bTot: D, tDes: t, symType: 'doubly'
+    });
+  }
+  else if (family === 'PLATE') {
+    const h = Math.max(0.25, +dims.h || 10);
+    const b = Math.max(0.125, +dims.b || 1);
+    const A = h * b;
+    const Ix = (b * h ** 3) / 12;
+    const Iy = (h * b ** 3) / 12;
+    const Sx = (b * h ** 2) / 6;
+    const Sy = (h * b ** 2) / 6;
+    const Zx = (b * h ** 2) / 4;
+    const Zy = (h * b ** 2) / 4;
+    const rx = h / Math.sqrt(12);
+    const ry = b / Math.sqrt(12);
+    const longSide = Math.max(h, b);
+    const shortSide = Math.min(h, b);
+    const ratio = shortSide / longSide;
+    const J = longSide * shortSide ** 3 * (1 / 3 - 0.21 * ratio * (1 - ratio ** 4 / 12));
+    const ro = Math.sqrt(rx ** 2 + ry ** 2);
+    Object.assign(p, {
+      A, wt: A * 3.403, Ix, Iy, Sx, SxTop: Sx, SxBot: Sx, Sy, Zx, Zy,
+      rx, ry, J, Cw: 0, rts: ry, ho: h, ybar: h / 2, xbar: b / 2, ro,
+      dTot: h, bTot: b, symType: 'doubly'
+    });
+  }
+  else if (family === '2L') {
+    const d = Math.max(0.5, +dims.d || 5);
+    const b = Math.max(0.5, +dims.b || 3.5);
+    const t = Math.min(Math.min(d, b) * 0.48, Math.max(0.06, +dims.t || 0.375));
+    const gap = Math.max(0, +dims.gap || 0.375);
+    const single = computeSectionProperties('L', { d, b, t });
+    const A = 2 * single.A;
+    const Ix = 2 * single.Ix;
+    const Iy = 2 * (single.Iy + single.A * (single.xbar + gap / 2) ** 2);
+    const SxTop = Ix / single.ybar;
+    const SxBot = Ix / single.yBot;
+    const Sx = Math.min(SxTop, SxBot);
+    const bTot = 2 * b + gap;
+    const Sy = Iy / (bTot / 2);
+    const Zx = 2 * single.Zx;
+    const Zy = 2 * single.A * (single.xbar + gap / 2);
+    const rx = Math.sqrt(Ix / A);
+    const ry = Math.sqrt(Iy / A);
+    const J = 2 * single.J;
+    const Cw = 2 * single.Cw;
+    const yo = single.yBot - t / 2; // shear center at heel
+    const ro = Math.sqrt(rx ** 2 + ry ** 2 + yo ** 2);
+    const H_ft = 1 - (yo ** 2) / (ro ** 2);
+    Object.assign(p, {
+      A, wt: A * 3.403, Ix, Iy, Sx, SxTop, SxBot, Sy, Zx, Zy,
+      rx, ry, J, Cw, rts: ry, ho: d, ybar: single.ybar, yBot: single.yBot, xbar: bTot / 2,
+      xo: 0, yo, ro, H_ft, dTot: d, bTot, symType: 'singly-y'
+    });
+  }
+  else if (family === 'PG') {
+    const hw = Math.max(2, +dims.hw || 30);
+    const tw = Math.max(0.125, +dims.tw || 0.375);
+    const bft = Math.max(1, +dims.bft || 12);
+    const tft = Math.max(0.125, +dims.tft || 1.0);
+    const bfb = Math.max(1, +dims.bfb || 12);
+    const tfb = Math.max(0.125, +dims.tfb || 1.0);
+    const d = hw + tft + tfb;
+    const Aft = bft * tft, Aw = hw * tw, Afb = bfb * tfb;
+    const A = Aft + Aw + Afb;
+    const ybar = (Aft * (tft / 2) + Aw * (tft + hw / 2) + Afb * (tft + hw + tfb / 2)) / A;
+    const Ix = (bft * tft ** 3) / 12 + Aft * (ybar - tft / 2) ** 2
+             + (tw * hw ** 3) / 12 + Aw * (tft + hw / 2 - ybar) ** 2
+             + (bfb * tfb ** 3) / 12 + Afb * (d - tfb / 2 - ybar) ** 2;
+    const Iyt = (tft * bft ** 3) / 12;
+    const Iyb = (tfb * bfb ** 3) / 12;
+    const Iy = Iyt + Iyb + (hw * tw ** 3) / 12;
+    const SxTop = Ix / ybar;
+    const SxBot = Ix / (d - ybar);
+    const Sx = Math.min(SxTop, SxBot);
+    const Sy = Iy / (Math.max(bft, bfb) / 2);
+    // Exact PNA from top
+    let yp, Zx;
+    if (Aft >= A / 2) {
+      yp = (A / 2) / bft;
+      Zx = bft * yp ** 2 / 2 + bft * (tft - yp) ** 2 / 2 + Aw * (tft + hw / 2 - yp) + Afb * (d - tfb / 2 - yp);
+    } else if (Aft + Aw >= A / 2) {
+      yp = tft + (A / 2 - Aft) / tw;
+      Zx = Aft * (yp - tft / 2) + tw * (yp - tft) ** 2 / 2 + tw * (tft + hw - yp) ** 2 / 2 + Afb * (d - tfb / 2 - yp);
+    } else {
+      yp = tft + hw + (A / 2 - Aft - Aw) / bfb;
+      Zx = Aft * (yp - tft / 2) + Aw * (yp - (tft + hw / 2)) + bfb * (yp - tft - hw) ** 2 / 2 + bfb * (d - yp) ** 2 / 2;
+    }
+    const Zy = 0.25 * tft * bft ** 2 + 0.25 * tfb * bfb ** 2 + 0.25 * hw * tw ** 2;
+    const rx = Math.sqrt(Ix / A);
+    const ry = Math.sqrt(Iy / A);
+    const J = (bft * tft ** 3 + bfb * tfb ** 3 + hw * tw ** 3) / 3;
+    const ho = hw + 0.5 * (tft + tfb);
+    const Cw = (Iyt * Iyb / (Iyt + Iyb)) * ho ** 2;
+    // Shear center distance from top flange centerline
+    const yscFromTop = tft / 2 + (Iyb / (Iyt + Iyb)) * ho;
+    const yo = ybar - yscFromTop;
+    const ro = Math.sqrt(rx ** 2 + ry ** 2 + yo ** 2);
+    const H_ft = Math.max(0.1, 1 - (yo ** 2) / (ro ** 2));
+    const isDoubly = Math.abs(bft - bfb) < 1e-4 && Math.abs(tft - tfb) < 1e-4;
+    // Compression flange rt per AISC F4-11
+    const hc = 2 * (ybar - tft);
+    const rt = bft / Math.sqrt(12 * (1 + (hc * tw) / (6 * bft * tft)));
+    Object.assign(p, {
+      A, wt: A * 3.403, Ix, Iy, Iyt, Iyb, Sx, SxTop, SxBot, Sy, Zx, Zy,
+      rx, ry, J, Cw, rts: rt, ho, ybar, xbar: Math.max(bft, bfb) / 2,
+      xo: 0, yo, ro, H_ft, dTot: d, bTot: Math.max(bft, bfb), hClear: hw, hc,
+      symType: isDoubly ? 'doubly' : 'singly-y'
+    });
+  }
+
+  return p;
+}
+
+// ============================================================================
+// 4. BEAM SPAN STRUCTURAL ANALYSIS (V(x), M(x), Deflection(x), Auto Cb)
+// ============================================================================
+function analyzeBeamSpan(support, Lft, wD, wL, PD, PL, E, Ix, method) {
+  const L = Lft * 12; // inches
+  // Governing load combination (LRFD: max(1.2D+1.6L, 1.4D); ASD: D+L)
+  let wReq, PReq, comboLabel;
+  if (method === 'LRFD') {
+    const c1w = 1.2 * wD + 1.6 * wL, c1P = 1.2 * PD + 1.6 * PL;
+    const c2w = 1.4 * wD, c2P = 1.4 * PD;
+    // Compare using combined mid/end moment proxy
+    const m1 = c1w * Lft ** 2 / 8 + c1P * Lft / 4;
+    const m2 = c2w * Lft ** 2 / 8 + c2P * Lft / 4;
+    if (m2 > m1) { wReq = c2w; PReq = c2P; comboLabel = '1.4D'; }
+    else { wReq = c1w; PReq = c1P; comboLabel = '1.2D + 1.6L'; }
+  } else {
+    wReq = wD + wL; PReq = PD + PL; comboLabel = 'D + L';
+  }
+
+  const wServL = wL / 12; // kip/in
+  const wServT = (wD + wL) / 12;
+  const wReqIn = wReq / 12;
+  const nPts = 80;
+  const pts = [];
+
+  // Closed-form exact V(x), M(x), delta(x) for uniform w and midspan/tip point load P
+  function evalCase(wIn, P, xIn) {
+    const x = xIn;
+    const xi = x / L;
+    let V = 0, M = 0, d = 0; // V in kip, M in kip-in, d in in (positive downward)
+    const EI = E * Ix;
+    if (support === 'simply') {
+      // Uniform w + midspan point load P
+      V = wIn * (L / 2 - x) + (x <= L / 2 ? P / 2 : -P / 2);
+      M = (wIn * x * (L - x)) / 2 + (x <= L / 2 ? (P * x) / 2 : (P * (L - x)) / 2);
+      const dw = (wIn * x * (L ** 3 - 2 * L * x ** 2 + x ** 3)) / (24 * EI);
+      const xa = x <= L / 2 ? x : L - x;
+      const dP = (P * xa * (3 * L ** 2 - 4 * xa ** 2)) / (48 * EI);
+      d = dw + dP;
+    } else if (support === 'cantilever') {
+      // Fixed at x=0, free at x=L; point load P at free tip x=L
+      V = wIn * (L - x) + P;
+      M = -(wIn * (L - x) ** 2) / 2 - P * (L - x);
+      const dw = (wIn * x ** 2 * (6 * L ** 2 - 4 * L * x + x ** 2)) / (24 * EI);
+      const dP = (P * x ** 2 * (3 * L - x)) / (6 * EI);
+      d = dw + dP;
+    } else if (support === 'fixed') {
+      // Fixed at x=0 and x=L; point load P at midspan
+      V = wIn * (L / 2 - x) + (x <= L / 2 ? P / 2 : -P / 2);
+      const Mw = (wIn / 12) * (6 * L * x - L ** 2 - 6 * x ** 2);
+      const xa = x <= L / 2 ? x : L - x;
+      const MP = P * (xa / 2 - L / 8);
+      M = Mw + MP;
+      const dw = (wIn * x ** 2 * (L - x) ** 2) / (24 * EI);
+      const dP = (P * xa ** 2 * (3 * L - 4 * xa)) / (48 * EI);
+      d = dw + dP;
+    } else if (support === 'propped') {
+      // Fixed at x=0, pinned at x=L; point load P at midspan
+      const Rw = (3 / 8) * wIn * L; // reaction at pin x=L
+      const RP = (5 / 16) * P;
+      const Vw = wIn * (L - x) - Rw;
+      const VP = (x <= L / 2 ? P - RP : -RP);
+      V = Vw + VP;
+      const Mw = Rw * (L - x) - (wIn * (L - x) ** 2) / 2;
+      const MP = x <= L / 2 ? RP * (L - x) - P * (L / 2 - x) : RP * (L - x);
+      M = Mw + MP;
+      // Deflection (positive downward)
+      const dw = (wIn * x ** 2 * (L - x) * (3 * L - 2 * x)) / (48 * EI);
+      const dP = x <= L / 2
+        ? (P * x ** 2 * (9 * L - 11 * x)) / (96 * EI)
+        : (P * (L - x) * (3 * L ** 2 - 5 * (L - x) ** 2)) / (96 * EI) - (P * (L - x) * (3 * L ** 2 - 5 * (L - x) ** 2)) * 0;
+      // Exact probed midspan deflection for x > L/2: integrate M/EI -> u(x) = P/(96EI) * (L-x) * (2*L^2 - (L-x)^2 * ...) -> check continuity at x=L/2:
+      // At x=L/2 from left: P*(L^2/4)*(9L-5.5L)/(96EI) = 3.5/384 * PL^3/EI = 7/768 * PL^3/EI
+      // Exact right side for pinned at x=L (let s=L-x, s in [0,L/2]): dP = P*s*(3L^2 - 5s^2)/(96*EI)? Wait at s=L/2: (L/2)*(3 - 1.25)*L^2/96 = 1.75/192 = 7/768! And slope at s=L/2: (3L^2 - 15s^2)/96 = -0.75/96 vs left: (18xL - 33x^2)/96 = (9-8.25)/96 = +0.75/96 (opposite sign because ds = -dx!). Exact!
+      d = dw + dP;
+    }
+    return { V, M, d };
+  }
+
+  let Vmax = 0, MmaxIn = 0, dLiveMax = 0, dTotMax = 0;
+  for (let i = 0; i <= nPts; i++) {
+    const xIn = (L * i) / nPts;
+    const req = evalCase(wReqIn, PReq, xIn);
+    const servL = evalCase(wServL, PL, xIn);
+    const servT = evalCase(wServT, PD + PL, xIn);
+    Vmax = Math.max(Vmax, Math.abs(req.V));
+    MmaxIn = Math.max(MmaxIn, Math.abs(req.M));
+    dLiveMax = Math.max(dLiveMax, Math.abs(servL.d));
+    dTotMax = Math.max(dTotMax, Math.abs(servT.d));
+    pts.push({
+      xFt: xIn / 12,
+      V: req.V,
+      Mft: req.M / 12,
+      dLive: servL.d,
+      dTot: servT.d
+    });
+  }
+
+  // Compute AISC Eq. F1-1 Cb over full span (or unbraced segment approximated on governing span)
+  const MA = Math.abs(evalCase(wReqIn, PReq, 0.25 * L).M);
+  const MB = Math.abs(evalCase(wReqIn, PReq, 0.50 * L).M);
+  const MC = Math.abs(evalCase(wReqIn, PReq, 0.75 * L).M);
+  let CbAuto = 1.0;
+  if (MmaxIn > 1e-6) {
+    CbAuto = (12.5 * MmaxIn) / (2.5 * MmaxIn + 3 * MA + 4 * MB + 3 * MC);
+    CbAuto = Math.min(3.0, Math.max(1.0, CbAuto));
+  }
+  if (support === 'cantilever') CbAuto = 1.0; // AISC F1 conservative for unbraced free-end cantilever
+
+  return {
+    comboLabel,
+    Vmax,
+    MmaxFt: MmaxIn / 12,
+    MmaxIn,
+    dLiveMax,
+    dTotMax,
+    CbAuto,
+    pts
+  };
+}
+
+// ============================================================================
+// 5. AISC 360-22 DESIGN CHECK ENGINE (Chapters B, D, E, F, G, H)
+// ============================================================================
+function runAISCDesign(params) {
+  const {
+    method, memberMode, shapeFamily, dims, preset, Fy, Fu, E,
+    stemCompression, hssUse093,
+    spanFt, LbFt, CbInput, autoCb,
+    LxFt, LyFt, LzFt, Kx, Ky, Kz,
+    LtFt, Ulag, nHoles, dHoleIn, tHoleIn,
+    loadInputMode, support, deflLimit, wD, wL, PD, PL, includeSelfWt,
+    MuxFt, MuyFt, Vuy, Vux, Pu, axialSense, useB1
+  } = params;
+
+  const G = E / (2 * (1 + 0.3)); // ~11,154 ksi (AISC uses 11,200 ksi for E=29000)
+  const G_aisc = Math.abs(E - 29000) < 1 ? 11200 : G;
+  const isLRFD = method === 'LRFD';
+  const factor = (phi, omega) => isLRFD ? phi : (1 / omega);
+
+  const sec = computeSectionProperties(shapeFamily, dims, preset, {
+    forceGeometric: params.customDims,
+    hssUse093
+  });
+
+  // 1. Determine Demands
+  let spanAnalysis = null;
+  let MrxFt = MuxFt, MryFt = MuyFt, Vry = Vuy, Vrx = Vux, Pr = Pu;
+  let Cb = Math.max(1.0, CbInput || 1.0);
+  let loadSummary = isLRFD ? 'Direct Factored (LRFD)' : 'Direct Service (ASD)';
+
+  const useSpanCalc = (memberMode === 'beam' || memberMode === 'beam-column') && loadInputMode === 'span';
+  if (useSpanCalc) {
+    const swKipFt = includeSelfWt ? (sec.wt / 1000) : 0;
+    spanAnalysis = analyzeBeamSpan(support, spanFt, wD + swKipFt, wL, PD, PL, E, sec.Ix, method);
+    MrxFt = spanAnalysis.MmaxFt;
+    Vry = spanAnalysis.Vmax;
+    if (autoCb) Cb = spanAnalysis.CbAuto;
+    loadSummary = `${spanAnalysis.comboLabel}${includeSelfWt ? ' (incl. self-wt)' : ''}`;
+  }
+  if (memberMode === 'beam') Pr = 0;
+  if (memberMode === 'column' || memberMode === 'tension') {
+    MrxFt = 0; MryFt = 0; Vry = 0; Vrx = 0;
+  }
+
+  const Mrx = MrxFt * 12; // kip-in
+  const Mry = MryFt * 12;
+
+  const steps = []; // Detailed calculation sheet rows
+  const slenderness = []; // Local buckling items
+
+  // 2. Local Buckling Classification (Table B4.1a Compression & Table B4.1b Flexure)
+  const rtEFy = Math.sqrt(E / Fy);
+  let flexFlangeClass = 'Compact', flexWebClass = 'Compact';
+  let compSlenderItems = []; // { name, lam, lamr, b, t, c1, c2, stiffened }
+
+  if (shapeFamily === 'W' || shapeFamily === 'S' || shapeFamily === 'PG') {
+    const bf = shapeFamily === 'PG' ? dims.bft : dims.bf;
+    const tf = shapeFamily === 'PG' ? dims.tft : dims.tf;
+    const tw = dims.tw;
+    const h = sec.hClear;
+    const isBuiltUp = shapeFamily === 'PG';
+    const kc = isBuiltUp ? Math.min(0.76, Math.max(0.35, 4 / Math.sqrt(h / tw))) : 1.0;
+
+    // Flange flexure (Table B4.1b Case 10 / 11)
+    const lamF = bf / (2 * tf);
+    const lamPf = 0.38 * rtEFy;
+    const lamRf = isBuiltUp ? 0.95 * Math.sqrt((kc * E) / (0.7 * Fy)) : 1.0 * rtEFy;
+    flexFlangeClass = lamF <= lamPf ? 'Compact' : (lamF <= lamRf ? 'Noncompact' : 'Slender');
+    slenderness.push({
+      element: 'Flange (Flexure)', ratio: lamF, limP: lamPf, limR: lamRf,
+      status: flexFlangeClass, ref: isBuiltUp ? 'B4.1b Case 11' : 'B4.1b Case 10'
+    });
+
+    // Flange compression (Table B4.1a Case 1 / 2)
+    const lamRfComp = isBuiltUp ? 0.64 * Math.sqrt((kc * E) / Fy) : 0.56 * rtEFy;
+    const flgCompStat = lamF <= lamRfComp ? 'Non-slender' : 'Slender';
+    slenderness.push({
+      element: 'Flange (Comp.)', ratio: lamF, limP: null, limR: lamRfComp,
+      status: flgCompStat, ref: isBuiltUp ? 'B4.1a Case 2' : 'B4.1a Case 1'
+    });
+    if (flgCompStat === 'Slender') {
+      compSlenderItems.push({ name: 'Flanges (4 half-flanges)', count: 4, b: bf / 2, t: tf, lam: lamF, lamr: lamRfComp, c1: 0.22, c2: 1.49 });
+    }
+
+    // Web flexure (Table B4.1b Case 15)
+    const lamW = h / tw;
+    const lamPw = 3.76 * rtEFy;
+    const lamRw = 5.70 * rtEFy;
+    flexWebClass = lamW <= lamPw ? 'Compact' : (lamW <= lamRw ? 'Noncompact' : 'Slender');
+    slenderness.push({
+      element: 'Web (Flexure)', ratio: lamW, limP: lamPw, limR: lamRw,
+      status: flexWebClass, ref: 'B4.1b Case 15'
+    });
+
+    // Web compression (Table B4.1a Case 5)
+    const lamRwComp = 1.49 * rtEFy;
+    const webCompStat = lamW <= lamRwComp ? 'Non-slender' : 'Slender';
+    if (webCompStat === 'Slender') {
+      compSlenderItems.push({ name: 'Web', count: 1, b: h, t: tw, lam: lamW, lamr: lamRwComp, c1: 0.18, c2: 1.31 });
+    }
+  }
+  else if (shapeFamily === 'C') {
+    const lamF = dims.bf / dims.tf;
+    const lamPf = 0.38 * rtEFy, lamRf = 1.0 * rtEFy, lamRfC = 0.56 * rtEFy;
+    flexFlangeClass = lamF <= lamPf ? 'Compact' : (lamF <= lamRf ? 'Noncompact' : 'Slender');
+    slenderness.push({ element: 'Flange (Flexure)', ratio: lamF, limP: lamPf, limR: lamRf, status: flexFlangeClass, ref: 'B4.1b Case 10' });
+    if (lamF > lamRfC) compSlenderItems.push({ name: 'Flanges', count: 2, b: dims.bf, t: dims.tf, lam: lamF, lamr: lamRfC, c1: 0.22, c2: 1.49 });
+
+    const lamW = sec.hClear / dims.tw;
+    const lamPw = 3.76 * rtEFy, lamRw = 5.70 * rtEFy, lamRwC = 1.49 * rtEFy;
+    flexWebClass = lamW <= lamPw ? 'Compact' : (lamW <= lamRw ? 'Noncompact' : 'Slender');
+    slenderness.push({ element: 'Web (Flexure)', ratio: lamW, limP: lamPw, limR: lamRw, status: flexWebClass, ref: 'B4.1b Case 15' });
+    if (lamW > lamRwC) compSlenderItems.push({ name: 'Web', count: 1, b: sec.hClear, t: dims.tw, lam: lamW, lamr: lamRwC, c1: 0.18, c2: 1.31 });
+  }
+  else if (shapeFamily === 'WT') {
+    const lamF = dims.bf / (2 * dims.tf);
+    const lamPf = 0.38 * rtEFy, lamRf = 1.0 * rtEFy, lamRfC = 0.56 * rtEFy;
+    flexFlangeClass = lamF <= lamPf ? 'Compact' : (lamF <= lamRf ? 'Noncompact' : 'Slender');
+    slenderness.push({ element: 'Flange (Flexure)', ratio: lamF, limP: lamPf, limR: lamRf, status: flexFlangeClass, ref: 'B4.1b Case 10' });
+    if (lamF > lamRfC) compSlenderItems.push({ name: 'Flange', count: 2, b: dims.bf / 2, t: dims.tf, lam: lamF, lamr: lamRfC, c1: 0.22, c2: 1.49 });
+
+    const lamS = dims.d / dims.tw;
+    const lamPs = 0.84 * rtEFy, lamRs = 1.52 * rtEFy, lamRsC = 0.75 * rtEFy;
+    flexWebClass = lamS <= lamPs ? 'Compact' : (lamS <= lamRs ? 'Noncompact' : 'Slender');
+    slenderness.push({ element: 'Tee Stem', ratio: lamS, limP: lamPs, limR: lamRs, status: flexWebClass, ref: 'B4.1b Case 14' });
+    if (lamS > lamRsC) compSlenderItems.push({ name: 'Stem', count: 1, b: dims.d, t: dims.tw, lam: lamS, lamr: lamRsC, c1: 0.22, c2: 1.49 });
+  }
+  else if (shapeFamily === 'L' || shapeFamily === '2L') {
+    const bMax = Math.max(dims.d, dims.b);
+    const lamL = bMax / dims.t;
+    const lamP = 0.54 * rtEFy, lamR = 0.91 * rtEFy, lamRC = 0.45 * rtEFy;
+    flexFlangeClass = lamL <= lamP ? 'Compact' : (lamL <= lamR ? 'Noncompact' : 'Slender');
+    flexWebClass = flexFlangeClass;
+    slenderness.push({ element: 'Angle Leg (Flexure)', ratio: lamL, limP: lamP, limR: lamR, status: flexFlangeClass, ref: 'B4.1b Case 12' });
+    slenderness.push({ element: 'Angle Leg (Comp.)', ratio: lamL, limP: null, limR: lamRC, status: lamL <= lamRC ? 'Non-slender' : 'Slender', ref: 'B4.1a Case 3' });
+    if (lamL > lamRC) {
+      const nLegs = shapeFamily === '2L' ? 2 : 1;
+      compSlenderItems.push({ name: 'Long Leg', count: nLegs, b: bMax, t: dims.t, lam: lamL, lamr: lamRC, c1: 0.22, c2: 1.49 });
+      const bMin = Math.min(dims.d, dims.b);
+      if (bMin / dims.t > lamRC) {
+        compSlenderItems.push({ name: 'Short Leg', count: nLegs, b: bMin, t: dims.t, lam: bMin / dims.t, lamr: lamRC, c1: 0.22, c2: 1.49 });
+      }
+    }
+  }
+  else if (shapeFamily === 'HSS_RECT') {
+    const t = sec.tDes;
+    const lamF = sec.flatB / t;
+    const lamW = sec.flatH / t;
+    const lamPf = 1.12 * rtEFy, lamRf = 1.40 * rtEFy;
+    const lamPw = 2.42 * rtEFy, lamRw = 5.70 * rtEFy;
+    flexFlangeClass = lamF <= lamPf ? 'Compact' : (lamF <= lamRf ? 'Noncompact' : 'Slender');
+    flexWebClass = lamW <= lamPw ? 'Compact' : (lamW <= lamRw ? 'Noncompact' : 'Slender');
+    slenderness.push({ element: 'HSS Flange (b/t)', ratio: lamF, limP: lamPf, limR: lamRf, status: flexFlangeClass, ref: 'B4.1b Case 17' });
+    slenderness.push({ element: 'HSS Web (h/t)', ratio: lamW, limP: lamPw, limR: lamRw, status: flexWebClass, ref: 'B4.1b Case 19' });
+    const lamRC = 1.40 * rtEFy;
+    if (lamF > lamRC) compSlenderItems.push({ name: 'Flange Walls', count: 2, b: sec.flatB, t, lam: lamF, lamr: lamRC, c1: 0.20, c2: 1.38 });
+    if (lamW > lamRC) compSlenderItems.push({ name: 'Web Walls', count: 2, b: sec.flatH, t, lam: lamW, lamr: lamRC, c1: 0.20, c2: 1.38 });
+  }
+  else if (shapeFamily === 'HSS_ROUND') {
+    const dt = dims.D / sec.tDes;
+    const lamP = 0.07 * (E / Fy);
+    const lamR = 0.31 * (E / Fy);
+    const lamRC = 0.11 * (E / Fy);
+    flexFlangeClass = dt <= lamP ? 'Compact' : (dt <= lamR ? 'Noncompact' : 'Slender');
+    flexWebClass = flexFlangeClass;
+    slenderness.push({ element: 'Round Wall (D/t) Flex', ratio: dt, limP: lamP, limR: lamR, status: flexFlangeClass, ref: 'B4.1b Case 20' });
+    slenderness.push({ element: 'Round Wall (D/t) Comp', ratio: dt, limP: null, limR: lamRC, status: dt <= lamRC ? 'Non-slender' : 'Slender', ref: 'B4.1a Case 9' });
+  }
+  else if (shapeFamily === 'PLATE') {
+    slenderness.push({ element: 'Solid Bar (h/b)', ratio: dims.h / dims.b, limP: null, limR: null, status: 'Compact', ref: 'AISC F11 / E3' });
+  }
+
+  // 3. AXIAL COMPRESSION CAPACITY (AISC Chapter E)
+  const KLx = Kx * LxFt * 12;
+  const KLy = Ky * LyFt * 12;
+  const KLz = Kz * LzFt * 12;
+
+  const slendX = KLx / sec.rx;
+  const slendY = KLy / sec.ry;
+  const slendZ = shapeFamily === 'L' ? (Math.max(KLx, KLy) / sec.rz) : 0;
+  const maxKLr = shapeFamily === 'L' ? Math.max(slendX, slendY, slendZ) : Math.max(slendX, slendY);
+
+  const Fex = (Math.PI ** 2 * E) / (slendX ** 2);
+  const Fey = (Math.PI ** 2 * E) / (slendY ** 2);
+  let Fez = Infinity, FeFT = Infinity, FeGov = Math.min(Fex, Fey), compMode = Fex <= Fey ? 'Flexural Buckling (X-X)' : 'Flexural Buckling (Y-Y)';
+
+  // Section E4 Torsional / Flexural-Torsional Buckling
+  if (shapeFamily !== 'HSS_ROUND' && shapeFamily !== 'HSS_RECT') {
+    if (sec.symType === 'doubly') {
+      Fez = ((Math.PI ** 2 * E * sec.Cw) / (KLz ** 2) + G_aisc * sec.J) / (sec.Ix + sec.Iy);
+      if (Fez < FeGov) { FeGov = Fez; compMode = 'Torsional Buckling (Z · E4)'; }
+    } else if (sec.symType === 'singly-y') {
+      // Y is axis of symmetry (WT, 2L, Unsym PG)
+      Fez = ((Math.PI ** 2 * E * sec.Cw) / (KLz ** 2) + G_aisc * sec.J) / (sec.A * sec.ro ** 2);
+      const disc = Math.max(0, 1 - (4 * Fey * Fez * sec.H_ft) / ((Fey + Fez) ** 2));
+      FeFT = ((Fey + Fez) / (2 * sec.H_ft)) * (1 - Math.sqrt(disc));
+      if (FeFT < FeGov) { FeGov = FeFT; compMode = 'Flexural-Torsional Buckling (E4-4)'; }
+    } else if (sec.symType === 'singly-x') {
+      // X is axis of symmetry (C-Channel)
+      Fez = ((Math.PI ** 2 * E * sec.Cw) / (KLz ** 2) + G_aisc * sec.J) / (sec.A * sec.ro ** 2);
+      const disc = Math.max(0, 1 - (4 * Fex * Fez * sec.H_ft) / ((Fex + Fez) ** 2));
+      FeFT = ((Fex + Fez) / (2 * sec.H_ft)) * (1 - Math.sqrt(disc));
+      if (FeFT < FeGov) { FeGov = FeFT; compMode = 'Flexural-Torsional Buckling (E4-4)'; }
+    } else if (shapeFamily === 'L') {
+      // Principal minor axis buckling governs for single angles
+      const FeMin = (Math.PI ** 2 * E) / (slendZ ** 2);
+      Fez = ((Math.PI ** 2 * E * sec.Cw) / (KLz ** 2) + G_aisc * sec.J) / (sec.A * sec.ro ** 2);
+      FeGov = Math.min(FeMin, Fez);
+      compMode = FeMin <= Fez ? 'Principal Minor-Axis Buckling (Z-Z · E3/E5)' : 'Torsional Buckling (E4)';
+    }
+  }
+
+  // Critical Stress Fcr (Eq. E3-2 / E3-3)
+  const Fcr = (Fy / FeGov <= 2.25)
+    ? Math.pow(0.658, Fy / FeGov) * Fy
+    : 0.877 * FeGov;
+
+  // Effective Area Ae (Section E7 for slender elements)
+  let Ae = sec.A;
+  let isCompSlender = false;
+  if (shapeFamily === 'HSS_ROUND') {
+    const dt = dims.D / sec.tDes;
+    if (dt > 0.11 * (E / Fy) && dt < 0.45 * (E / Fy)) {
+      isCompSlender = true;
+      Ae = Math.min(sec.A, ((0.038 * E) / (Fy * dt) + 2 / 3) * sec.A);
+    }
+  } else if (compSlenderItems.length > 0) {
+    let areaReduction = 0;
+    for (const item of compSlenderItems) {
+      if (item.lam > item.lamr * Math.sqrt(Fy / Fcr)) {
+        isCompSlender = true;
+        const Fel = ((item.c2 * item.lamr) / item.lam) ** 2 * Fy;
+        const ratio = Math.sqrt(Fel / Fcr);
+        const be = Math.min(item.b, item.b * (1 - item.c1 * ratio) * ratio);
+        areaReduction += item.count * (item.b - be) * item.t;
+      }
+    }
+    Ae = Math.max(0.2 * sec.A, sec.A - areaReduction);
+  }
+
+  const PnComp = Fcr * Ae;
+  const PcComp = PnComp * factor(0.90, 1.67);
+
+  // 4. AXIAL TENSION CAPACITY (AISC Chapter D)
+  const PnYieldT = Fy * sec.A;
+  const PcYieldT = PnYieldT * factor(0.90, 1.67);
+  const tHoleEff = tHoleIn > 0 ? tHoleIn : (dims.tf || dims.t || dims.tw || sec.tDes || dims.b || 0.5);
+  const holeArea = nHoles * (dHoleIn + 0.0625) * tHoleEff; // AISC B4.3b adds 1/16" for damage
+  const Anet = Math.max(0.1 * sec.A, sec.A - holeArea);
+  const AeTens = Math.min(sec.A, Ulag * Anet);
+  const PnRuptT = Fu * AeTens;
+  const PcRuptT = PnRuptT * factor(0.75, 2.00);
+  const PcTens = Math.min(PcYieldT, PcRuptT);
+  const tensGovMode = PcYieldT <= PcRuptT ? 'Gross Section Yielding (D2-1)' : 'Net Section Rupture (D2-2)';
+
+  // 5. FLEXURAL CAPACITY (AISC Chapter F)
+  const Lb = LbFt * 12; // inches
+  let Mnx = 0, MnxMode = '', MnxRef = '', Lp = 0, Lr = 0;
+  let Mny = 0, MnyMode = '', MnyRef = '';
+
+  if (shapeFamily === 'W' || shapeFamily === 'S' || shapeFamily === 'C' || shapeFamily === 'PG') {
+    const Mp = Fy * sec.Zx;
+    let M_yield = Mp;
+    let M_ltb = Mp;
+    let M_flb = Mp;
+
+    // LTB (F2 for compact web, F4/F5 for noncompact/slender web)
+    Lp = 1.76 * sec.ry * rtEFy;
+    const c_ltb = shapeFamily === 'C' ? (sec.ho / 2) * Math.sqrt(sec.Iy / Math.max(1e-6, sec.Cw)) : 1.0;
+    const Jterm = (sec.J * c_ltb) / (sec.Sx * sec.ho);
+    Lr = 1.95 * sec.rts * (E / (0.7 * Fy)) * Math.sqrt(Jterm + Math.sqrt(Jterm ** 2 + 6.76 * ((0.7 * Fy) / E) ** 2));
+
+    if (Lb <= Lp) {
+      M_ltb = Mp;
+    } else if (Lb <= Lr) {
+      M_ltb = Math.min(Mp, Cb * (Mp - (Mp - 0.7 * Fy * sec.Sx) * ((Lb - Lp) / (Lr - Lp))));
+    } else {
+      const FcrLTB = (Cb * Math.PI ** 2 * E) / ((Lb / sec.rts) ** 2) * Math.sqrt(1 + 0.078 * Jterm * (Lb / sec.rts) ** 2);
+      M_ltb = Math.min(Mp, FcrLTB * sec.Sx);
+    }
+
+    // FLB (F3)
+    const bf = shapeFamily === 'PG' ? dims.bft : dims.bf;
+    const tf = shapeFamily === 'PG' ? dims.tft : dims.tf;
+    const lamF = shapeFamily === 'C' ? (bf / tf) : (bf / (2 * tf));
+    const lamPf = 0.38 * rtEFy;
+    const kc = shapeFamily === 'PG' ? Math.min(0.76, Math.max(0.35, 4 / Math.sqrt(sec.hClear / dims.tw))) : 1.0;
+    const lamRf = shapeFamily === 'PG' ? 0.95 * Math.sqrt((kc * E) / (0.7 * Fy)) : 1.0 * rtEFy;
+    if (lamF > lamPf && lamF <= lamRf) {
+      M_flb = Mp - (Mp - 0.7 * Fy * sec.Sx) * ((lamF - lamPf) / (lamRf - lamPf));
+    } else if (lamF > lamRf) {
+      M_flb = (0.9 * E * kc * sec.Sx) / (lamF ** 2);
+    }
+
+    // Slender Web Rpg Reduction (F5) for Plate Girders
+    let Rpg = 1.0;
+    if (flexWebClass === 'Slender') {
+      const hc = sec.hc || sec.hClear;
+      const aw = Math.min(10, (hc * dims.tw) / (bf * tf));
+      Rpg = Math.min(1.0, 1 - (aw / (1200 + 300 * aw)) * (hc / dims.tw - 5.7 * rtEFy));
+      M_yield = Rpg * Fy * sec.Sx;
+      M_ltb = Math.min(M_ltb * Rpg, M_yield);
+      M_flb = Math.min(M_flb * Rpg, M_yield);
+    }
+
+    Mnx = Math.min(M_yield, M_ltb, M_flb);
+    if (Mnx === M_flb && M_flb < M_yield && M_flb < M_ltb) {
+      MnxMode = 'Flange Local Buckling (FLB)'; MnxRef = 'AISC F3';
+    } else if (Mnx === M_ltb && M_ltb < M_yield) {
+      MnxMode = Lb <= Lr ? 'Inelastic LTB (Zone 2)' : 'Elastic LTB (Zone 3)';
+      MnxRef = Lb <= Lr ? 'AISC F2-2' : 'AISC F2-3';
+    } else {
+      MnxMode = flexWebClass === 'Slender' ? `Compression Flange Yielding (Rpg=${Rpg.toFixed(3)})` : 'Full Plastic Yielding (Zone 1)';
+      MnxRef = flexWebClass === 'Slender' ? 'AISC F5-1' : 'AISC F2-1';
+    }
+
+    // Minor-axis Flexure (F6)
+    const Mpy = Math.min(Fy * sec.Zy, 1.6 * Fy * sec.Sy);
+    let M_flb_y = Mpy;
+    if (lamF > lamPf && lamF <= lamRf) {
+      M_flb_y = Mpy - (Mpy - 0.7 * Fy * sec.Sy) * ((lamF - lamPf) / (lamRf - lamPf));
+    } else if (lamF > lamRf) {
+      M_flb_y = (0.69 * E * sec.Sy) / (lamF ** 2);
+    }
+    Mny = Math.min(Mpy, M_flb_y);
+    MnyMode = Mny < Mpy ? 'Minor-Axis FLB' : 'Minor-Axis Yielding';
+    MnyRef = Mny < Mpy ? 'AISC F6-2' : 'AISC F6-1';
+  }
+  else if (shapeFamily === 'HSS_RECT') {
+    const t = sec.tDes;
+    const Mpx = Fy * sec.Zx;
+    const Mpy = Fy * sec.Zy;
+    const lamF = sec.flatB / t;
+    const lamW = sec.flatH / t;
+    const lamPf = 1.12 * rtEFy, lamRf = 1.40 * rtEFy;
+    const lamPw = 2.42 * rtEFy, lamRw = 5.70 * rtEFy;
+
+    let M_flb = Mpx;
+    if (lamF > lamPf && lamF <= lamRf) {
+      M_flb = Math.min(Mpx, Mpx - (Mpx - Fy * sec.Sx) * (3.57 * lamF * Math.sqrt(Fy / E) - 4.0));
+    } else if (lamF > lamRf) {
+      const be = Math.min(sec.flatB, 1.92 * t * rtEFy * (1 - (0.38 / lamF) * rtEFy));
+      const Se = sec.Sx * (be / sec.flatB);
+      M_flb = Fy * Se;
+    }
+    let M_wlb = Mpx;
+    if (lamW > lamPw && lamW <= lamRw) {
+      M_wlb = Math.min(Mpx, Mpx - (Mpx - Fy * sec.Sx) * (0.305 * lamW * Math.sqrt(Fy / E) - 0.738));
+    }
+    // LTB (AISC F7.4) for rectangular HSS bent about major axis
+    Lp = (0.13 * E * sec.ry * Math.sqrt(sec.J * sec.A)) / Mpx;
+    Lr = (2.0 * E * sec.ry * Math.sqrt(sec.J * sec.A)) / (0.7 * Fy * sec.Sx);
+    let M_ltb = Mpx;
+    if (dims.H > dims.B && Lb > Lp) {
+      if (Lb <= Lr) M_ltb = Math.min(Mpx, Cb * (Mpx - (Mpx - 0.7 * Fy * sec.Sx) * ((Lb - Lp) / (Lr - Lp))));
+      else M_ltb = Math.min(Mpx, (2 * E * Cb * Math.sqrt(sec.J * sec.A)) / (Lb / sec.ry));
+    }
+    Mnx = Math.min(Mpx, M_flb, M_wlb, M_ltb);
+    MnxMode = Mnx === M_flb && M_flb < Mpx ? 'HSS Flange Local Buckling' : (Mnx === M_ltb && M_ltb < Mpx ? 'HSS Lateral-Torsional Buckling' : 'Full Plastic Yielding');
+    MnxRef = Mnx === Mpx ? 'AISC F7-1' : (Mnx === M_ltb ? 'AISC F7-10' : 'AISC F7-2');
+    Mny = Mpy; MnyMode = 'Minor-Axis Plastic Yielding'; MnyRef = 'AISC F7-1';
+  }
+  else if (shapeFamily === 'HSS_ROUND') {
+    const dt = dims.D / sec.tDes;
+    const Mp = Fy * sec.Zx;
+    const lamP = 0.07 * (E / Fy), lamR = 0.31 * (E / Fy);
+    if (dt <= lamP) { Mnx = Mp; MnxMode = 'Full Plastic Yielding'; MnxRef = 'AISC F8-1'; }
+    else if (dt <= lamR) {
+      Mnx = Math.min(Mp, ((0.021 * E) / dt + Fy) * sec.Sx);
+      MnxMode = 'Inelastic Local Buckling'; MnxRef = 'AISC F8-2';
+    } else {
+      Mnx = ((0.33 * E) / dt) * sec.Sx;
+      MnxMode = 'Elastic Local Buckling'; MnxRef = 'AISC F8-3';
+    }
+    Mny = Mnx; MnyMode = MnxMode; MnyRef = MnxRef;
+  }
+  else if (shapeFamily === 'WT' || shapeFamily === '2L') {
+    // AISC F9 (Tees & Double Angles loaded in plane of symmetry)
+    const My = Fy * sec.Sx;
+    const MpCap = stemCompression ? 1.0 * My : 1.6 * My;
+    const Mp = Math.min(Fy * sec.Zx, MpCap);
+    // LTB (F9-10)
+    const Bsign = stemCompression ? -1 : 1;
+    const B = Bsign * 2.3 * (sec.dTot / Math.max(1, Lb)) * Math.sqrt(sec.Iy / Math.max(1e-6, sec.J));
+    const M_ltb = Math.min(Mp, ((1.95 * E) / Math.max(1, Lb)) * Math.sqrt(sec.Iy * sec.J) * (B + Math.sqrt(1 + B ** 2)));
+    // Stem local buckling (F9.4) when stem in compression
+    let M_slb = Mp;
+    if (stemCompression) {
+      const lamS = shapeFamily === 'WT' ? (dims.d / dims.tw) : (dims.d / dims.t);
+      const lamP = 0.84 * rtEFy, lamR = 1.52 * rtEFy;
+      let FcrS = Fy;
+      if (lamS > lamP && lamS <= lamR) FcrS = (1.43 - 0.515 * lamS * Math.sqrt(Fy / E)) * Fy;
+      else if (lamS > lamR) FcrS = (1.52 * E) / (lamS ** 2);
+      M_slb = FcrS * sec.Sx;
+    }
+    Mnx = Math.min(Mp, M_ltb, M_slb);
+    MnxMode = Mnx === M_slb && M_slb < Mp ? 'Stem Local Buckling' : (Mnx === M_ltb && M_ltb < Mp ? 'Lateral-Torsional Buckling (F9)' : (stemCompression ? 'Yielding (Stem in Comp.)' : 'Yielding (Flange in Comp.)'));
+    MnxRef = Mnx === M_slb && M_slb < Mp ? 'AISC F9-17' : (Mnx === M_ltb && M_ltb < Mp ? 'AISC F9-10' : 'AISC F9-1');
+    Mny = Math.min(Fy * sec.Zy, 1.6 * Fy * sec.Sy);
+    MnyMode = 'Minor-Axis Yielding'; MnyRef = 'AISC F9 / F6';
+  }
+  else if (shapeFamily === 'L') {
+    // AISC F10 (Single Angles)
+    const My = Fy * sec.Sx;
+    const M_yield = 1.5 * My;
+    // Leg Local Buckling (F10.3)
+    const lamL = Math.max(dims.d, dims.b) / dims.t;
+    const lamP = 0.54 * rtEFy, lamR = 0.91 * rtEFy;
+    let M_llb = M_yield;
+    if (lamL > lamP && lamL <= lamR) {
+      M_llb = Fy * sec.Sx * (2.43 - 1.72 * lamL * Math.sqrt(Fy / E));
+    } else if (lamL > lamR) {
+      M_llb = (0.71 * E * sec.Sx) / (lamL ** 2);
+    }
+    // Simplified geometric-axis LTB (F10-4a/b)
+    const Me = (0.66 * E * Math.pow(dims.b, 4) * dims.t * Cb) / Math.max(1, Lb ** 2) * (Math.sqrt(1 + 0.78 * (Lb * dims.t / (dims.b ** 2)) ** 2) - 1);
+    let M_ltb = M_yield;
+    if (Me > 0) {
+      M_ltb = Me <= My
+        ? (0.92 - (0.17 * Me) / My) * Me
+        : Math.min(1.5 * My, (1.92 - 1.17 * Math.sqrt(My / Me)) * My);
+    }
+    Mnx = Math.min(M_yield, M_llb, M_ltb);
+    MnxMode = Mnx === M_llb && M_llb < M_yield ? 'Leg Local Buckling' : (Mnx === M_ltb && M_ltb < M_yield ? 'Single-Angle LTB' : 'Yielding (1.5 My)');
+    MnxRef = Mnx === M_llb && M_llb < M_yield ? 'AISC F10-7' : (Mnx === M_ltb && M_ltb < M_yield ? 'AISC F10-2' : 'AISC F10-1');
+    Mny = Math.min(1.5 * Fy * sec.Sy, Mnx * (sec.Sy / sec.Sx));
+    MnyMode = 'Geometric Minor Axis'; MnyRef = 'AISC F10';
+  }
+  else if (shapeFamily === 'PLATE') {
+    // AISC F11 (Rectangular Bars)
+    const Mp = Math.min(Fy * sec.Zx, 1.6 * Fy * sec.Sx);
+    const LbdRatio = (Lb * dims.h) / (dims.b ** 2);
+    const lim1 = (0.08 * E) / Fy;
+    const lim2 = (1.9 * E) / Fy;
+    Lp = (lim1 * dims.b ** 2) / dims.h;
+    Lr = (lim2 * dims.b ** 2) / dims.h;
+    let M_ltb = Mp;
+    if (dims.h > dims.b && LbdRatio > lim1) {
+      if (LbdRatio <= lim2) M_ltb = Math.min(Mp, Cb * (1.52 - 0.274 * LbdRatio * (Fy / E)) * Fy * sec.Sx);
+      else M_ltb = Math.min(Mp, ((1.9 * E * Cb) / LbdRatio) * sec.Sx);
+    }
+    Mnx = Math.min(Mp, M_ltb);
+    MnxMode = Mnx < Mp ? 'Rectangular Bar LTB' : 'Full Plastic Yielding';
+    MnxRef = Mnx < Mp ? 'AISC F11-2' : 'AISC F11-1';
+    Mny = Math.min(Fy * sec.Zy, 1.6 * Fy * sec.Sy);
+    MnyMode = 'Minor-Axis Yielding'; MnyRef = 'AISC F11-1';
+  }
+
+  const Mcx = Mnx * factor(0.90, 1.67); // kip-in
+  const Mcy = Mny * factor(0.90, 1.67);
+  const McxFt = Mcx / 12;
+  const McyFt = Mcy / 12;
+
+  // 6. SHEAR CAPACITY (AISC Chapter G)
+  let Vny = 0, Vcy = 0, shearRef = 'AISC G2-1', phiV = 0.90, omegaV = 1.67;
+  let Vnx = 0, Vcx = 0;
+
+  function calcCv2(htw, kv) {
+    const lim1 = 1.10 * Math.sqrt((kv * E) / Fy);
+    const lim2 = 1.37 * Math.sqrt((kv * E) / Fy);
+    if (htw <= lim1) return 1.0;
+    if (htw <= lim2) return lim1 / htw;
+    return (1.51 * kv * E) / (htw ** 2 * Fy);
+  }
+
+  if (shapeFamily === 'W' || shapeFamily === 'S' || shapeFamily === 'C' || shapeFamily === 'PG') {
+    const Aw = sec.dTot * dims.tw;
+    const htw = sec.hClear / dims.tw;
+    const isRolledI = shapeFamily === 'W' || shapeFamily === 'S';
+    if (isRolledI && htw <= 2.24 * rtEFy) {
+      phiV = 1.00; omegaV = 1.50;
+      Vny = 0.6 * Fy * Aw * 1.0;
+      shearRef = 'AISC G2-1 (Cv1=1.0, φ=1.0)';
+    } else {
+      const kv = 5.34;
+      const Cv = calcCv2(htw, kv);
+      Vny = 0.6 * Fy * Aw * Cv;
+      shearRef = `AISC G2-1 (Cv=${Cv.toFixed(3)})`;
+    }
+    Vcy = Vny * factor(phiV, omegaV);
+    // Weak-axis shear (G6)
+    const bf = shapeFamily === 'PG' ? dims.bft : dims.bf;
+    const tf = shapeFamily === 'PG' ? dims.tft : dims.tf;
+    const AwWeak = shapeFamily === 'PG' ? (dims.bft * dims.tft + dims.bfb * dims.tfb) : (2 * bf * tf);
+    const CvW = calcCv2((bf / (2 * tf)), 1.2);
+    Vnx = 0.6 * Fy * AwWeak * CvW;
+    Vcx = Vnx * factor(0.90, 1.67);
+  }
+  else if (shapeFamily === 'WT' || shapeFamily === 'L' || shapeFamily === '2L') {
+    const tw = shapeFamily === 'WT' ? dims.tw : dims.t;
+    const nWebs = shapeFamily === '2L' ? 2 : 1;
+    const Aw = nWebs * dims.d * tw;
+    const Cv = calcCv2(dims.d / tw, 1.2);
+    Vny = 0.6 * Fy * Aw * Cv;
+    Vcy = Vny * factor(0.90, 1.67);
+    shearRef = `AISC G3-1 (Cv2=${Cv.toFixed(3)})`;
+    const AwWeak = shapeFamily === 'WT' ? (dims.bf * dims.tf) : (nWebs * dims.b * dims.t);
+    Vnx = 0.6 * Fy * AwWeak * calcCv2((shapeFamily === 'WT' ? dims.bf / (2 * dims.tf) : dims.b / dims.t), 1.2);
+    Vcx = Vnx * factor(0.90, 1.67);
+  }
+  else if (shapeFamily === 'HSS_RECT') {
+    const t = sec.tDes;
+    const Aw = 2 * sec.flatH * t;
+    const Cv = calcCv2(sec.flatH / t, 5.0);
+    Vny = 0.6 * Fy * Aw * Cv;
+    Vcy = Vny * factor(0.90, 1.67);
+    shearRef = `AISC G4-1 (Cv2=${Cv.toFixed(3)})`;
+    const AwX = 2 * sec.flatB * t;
+    Vnx = 0.6 * Fy * AwX * calcCv2(sec.flatB / t, 5.0);
+    Vcx = Vnx * factor(0.90, 1.67);
+  }
+  else if (shapeFamily === 'HSS_ROUND') {
+    const dt = dims.D / sec.tDes;
+    const Lv = Math.max(12, spanFt * 12 / 2);
+    const Fcr1 = (1.60 * E) / (Math.sqrt(Lv / dims.D) * Math.pow(dt, 1.25));
+    const Fcr2 = (0.78 * E) / Math.pow(dt, 1.5);
+    const FcrV = Math.min(0.6 * Fy, Math.max(Fcr1, Fcr2));
+    Vny = FcrV * sec.A / 2;
+    Vcy = Vny * factor(0.90, 1.67);
+    Vnx = Vny; Vcx = Vcy;
+    shearRef = 'AISC G5-1';
+  }
+  else if (shapeFamily === 'PLATE') {
+    Vny = 0.6 * Fy * sec.A;
+    Vcy = Vny * factor(0.90, 1.67);
+    Vnx = Vny; Vcx = Vcy;
+    shearRef = 'AISC G2 / Solid Bar';
+  }
+
+  // 7. SECOND-ORDER B1 AMPLIFICATION & INTERACTION (AISC Chapter H1)
+  let B1x = 1.0, B1y = 1.0;
+  let MrxEff = Mrx, MryEff = Mry;
+  if (memberMode === 'beam-column' && axialSense === 'compression' && useB1 && Pr > 0) {
+    const alpha = isLRFD ? 1.0 : 1.6;
+    const Pe1x = (Math.PI ** 2 * E * sec.Ix) / ((LxFt * 12) ** 2);
+    const Pe1y = (Math.PI ** 2 * E * sec.Iy) / ((LyFt * 12) ** 2);
+    B1x = (alpha * Pr < 0.99 * Pe1x) ? Math.max(1.0, 1.0 / (1 - (alpha * Pr) / Pe1x)) : 99.9;
+    B1y = (alpha * Pr < 0.99 * Pe1y) ? Math.max(1.0, 1.0 / (1 - (alpha * Pr) / Pe1y)) : 99.9;
+    MrxEff = Mrx * B1x;
+    MryEff = Mry * B1y;
+  }
+
+  const PcAxial = (memberMode === 'tension' || (memberMode === 'beam-column' && axialSense === 'tension')) ? PcTens : PcComp;
+  const prRatio = PcAxial > 0 ? Pr / PcAxial : 0;
+  const mxRatio = Mcx > 0 ? MrxEff / Mcx : 0;
+  const myRatio = Mcy > 0 ? MryEff / Mcy : 0;
+
+  let h1Eq = 'H1-1b', h1DCR = 0;
+  if (prRatio >= 0.2) {
+    h1Eq = 'H1-1a';
+    h1DCR = prRatio + (8 / 9) * (mxRatio + myRatio);
+  } else {
+    h1Eq = 'H1-1b';
+    h1DCR = (prRatio / 2) + (mxRatio + myRatio);
+  }
+
+  // 8. ASSEMBLE ACTIVE LIMIT STATE CHECKS
+  const checks = [];
+
+  if (memberMode === 'beam') {
+    checks.push({
+      id: 'flex-x', title: 'Major-Axis Flexure (X-X)', ref: MnxRef,
+      demand: MrxFt, capacity: McxFt, unitKind: 'momentFt',
+      dcr: McxFt > 0 ? MrxFt / McxFt : 0,
+      detail: `${MnxMode} · C_b=${Cb.toFixed(2)}`
+    });
+    if (MryFt > 0) {
+      checks.push({
+        id: 'flex-y', title: 'Minor-Axis Flexure (Y-Y)', ref: MnyRef,
+        demand: MryFt, capacity: McyFt, unitKind: 'momentFt',
+        dcr: McyFt > 0 ? MryFt / McyFt : 0,
+        detail: MnyMode
+      });
+      checks.push({
+        id: 'biaxial', title: 'Biaxial Bending Interaction', ref: 'AISC H1-1b',
+        demand: mxRatio + myRatio, capacity: 1.0, unitKind: 'ratio',
+        dcr: mxRatio + myRatio,
+        detail: 'Mrx/Mcx + Mry/Mcy ≤ 1.0'
+      });
+    }
+    checks.push({
+      id: 'shear-y', title: 'Major-Axis Shear (V_y)', ref: shearRef,
+      demand: Vry, capacity: Vcy, unitKind: 'force',
+      dcr: Vcy > 0 ? Vry / Vcy : 0,
+      detail: `φv=${phiV.toFixed(2)} / Ωv=${omegaV.toFixed(2)}`
+    });
+    if (Vrx > 0) {
+      checks.push({
+        id: 'shear-x', title: 'Minor-Axis Shear (V_x)', ref: 'AISC G6',
+        demand: Vrx, capacity: Vcx, unitKind: 'force',
+        dcr: Vcx > 0 ? Vrx / Vcx : 0,
+        detail: 'Flange shear check'
+      });
+    }
+    if (spanAnalysis && (wL > 0 || PL > 0)) {
+      const limIn = (spanFt * 12) / deflLimit;
+      checks.push({
+        id: 'defl-live', title: `Service Live Deflection (L/${deflLimit})`, ref: 'IBC / AISC Ch. L',
+        demand: spanAnalysis.dLiveMax, capacity: limIn, unitKind: 'lenSm',
+        dcr: limIn > 0 ? spanAnalysis.dLiveMax / limIn : 0,
+        detail: `Actual = L/${Math.round((spanFt * 12) / Math.max(1e-6, spanAnalysis.dLiveMax))}`
+      });
+    }
+    if (spanAnalysis && (wD > 0 || PD > 0 || includeSelfWt)) {
+      const limTot = (spanFt * 12) / 240;
+      checks.push({
+        id: 'defl-tot', title: 'Service Total Deflection (L/240)', ref: 'Serviceability',
+        demand: spanAnalysis.dTotMax, capacity: limTot, unitKind: 'lenSm',
+        dcr: limTot > 0 ? spanAnalysis.dTotMax / limTot : 0,
+        detail: `Actual = L/${Math.round((spanFt * 12) / Math.max(1e-6, spanAnalysis.dTotMax))}`
+      });
+    }
+  }
+  else if (memberMode === 'column') {
+    checks.push({
+      id: 'comp', title: 'Axial Compression', ref: isCompSlender ? 'AISC E7 / E3' : 'AISC E3 / E4',
+      demand: Pr, capacity: PcComp, unitKind: 'force',
+      dcr: PcComp > 0 ? Pr / PcComp : 0,
+      detail: `${compMode} · Fcr=${fmtDisp(Fcr, 'stress', 1)} ${uLabel('stress')}`
+    });
+    checks.push({
+      id: 'slend-col', title: 'Global Slenderness (KL/r ≤ 200)', ref: 'AISC E2 User Note',
+      demand: maxKLr, capacity: 200, unitKind: 'num',
+      dcr: maxKLr / 200,
+      detail: `KLx/rx=${slendX.toFixed(1)}, KLy/ry=${slendY.toFixed(1)}` + (shapeFamily === 'L' ? `, KLz/rz=${slendZ.toFixed(1)}` : ''),
+      advisory: true
+    });
+  }
+  else if (memberMode === 'beam-column') {
+    checks.push({
+      id: 'h1-int', title: `Combined P + M Interaction (${h1Eq})`, ref: `AISC ${h1Eq}`,
+      demand: h1DCR, capacity: 1.0, unitKind: 'ratio',
+      dcr: h1DCR,
+      detail: `Pr/Pc=${prRatio.toFixed(3)}, Mrx/Mcx=${mxRatio.toFixed(3)}, Mry/Mcy=${myRatio.toFixed(3)}`
+    });
+    checks.push({
+      id: 'bc-axial', title: axialSense === 'tension' ? 'Axial Tension' : 'Axial Compression',
+      ref: axialSense === 'tension' ? 'AISC D2' : 'AISC E3/E4',
+      demand: Pr, capacity: PcAxial, unitKind: 'force',
+      dcr: prRatio,
+      detail: axialSense === 'tension' ? tensGovMode : compMode
+    });
+    checks.push({
+      id: 'bc-mx', title: 'Major-Axis Flexure (Amplified)' , ref: MnxRef,
+      demand: MrxEff / 12, capacity: McxFt, unitKind: 'momentFt',
+      dcr: mxRatio,
+      detail: `${MnxMode} · B1x=${B1x.toFixed(2)}`
+    });
+    if (MryFt > 0) {
+      checks.push({
+        id: 'bc-my', title: 'Minor-Axis Flexure', ref: MnyRef,
+        demand: MryEff / 12, capacity: McyFt, unitKind: 'momentFt',
+        dcr: myRatio,
+        detail: `${MnyMode} · B1y=${B1y.toFixed(2)}`
+      });
+    }
+    if (Vry > 0) {
+      checks.push({
+        id: 'bc-vy', title: 'Major-Axis Shear', ref: shearRef,
+        demand: Vry, capacity: Vcy, unitKind: 'force',
+        dcr: Vcy > 0 ? Vry / Vcy : 0,
+        detail: `φv=${phiV.toFixed(2)} / Ωv=${omegaV.toFixed(2)}`
+      });
+    }
+  }
+  else if (memberMode === 'tension') {
+    checks.push({
+      id: 'tens-y', title: 'Gross Section Yielding', ref: 'AISC D2-1',
+      demand: Pr, capacity: PcYieldT, unitKind: 'force',
+      dcr: PcYieldT > 0 ? Pr / PcYieldT : 0,
+      detail: `Ag = ${fmtDisp(sec.A, 'area', 2)} ${uLabel('area')}`
+    });
+    checks.push({
+      id: 'tens-r', title: 'Net Section Tensile Rupture', ref: 'AISC D2-2',
+      demand: Pr, capacity: PcRuptT, unitKind: 'force',
+      dcr: PcRuptT > 0 ? Pr / PcRuptT : 0,
+      detail: `Ae = U·An = ${fmtDisp(AeTens, 'area', 2)} ${uLabel('area')} (U=${Ulag.toFixed(2)})`
+    });
+    const rMin = shapeFamily === 'L' ? sec.rz : Math.min(sec.rx, sec.ry);
+    const LrTens = (LtFt * 12) / rMin;
+    checks.push({
+      id: 'slend-tens', title: 'Tension Slenderness (L/r ≤ 300)', ref: 'AISC D1 User Note',
+      demand: LrTens, capacity: 300, unitKind: 'num',
+      dcr: LrTens / 300,
+      detail: `r_min = ${fmtDisp(rMin, 'lenSm', 2)} ${uLabel('lenSm')}`,
+      advisory: true
+    });
+  }
+
+  // Governing strength check (exclude advisory slenderness from fail unless it's the only thing, or flag clearly)
+  const strengthChecks = checks.filter(c => !c.advisory);
+  const govCheck = strengthChecks.reduce((best, c) => (c.dcr > best.dcr ? c : best), strengthChecks[0] || checks[0]);
+  const maxDCR = govCheck ? govCheck.dcr : 0;
+  const overallPass = strengthChecks.every(c => c.dcr <= 1.0);
+
+  // Build Detailed Calculation Sheet Steps
+  const sStress = uLabel('stress'), sForce = uLabel('force'), sMom = uLabel('momentFt'), sLen = uLabel('lenSm'), sArea = uLabel('area');
+  steps.push({ step: 'Design Basis', ref: 'AISC 360-22 B3', formula: `${method} · ${loadSummary} · Fy=${fmtDisp(Fy,'stress',1)} ${sStress}, Fu=${fmtDisp(Fu,'stress',1)} ${sStress}, E=${fmtDisp(E,'stress',0)} ${sStress}`, val: overallPass ? 'PASS' : 'FAIL' });
+  steps.push({ step: 'Section Properties', ref: 'Geometry', formula: `A=${fmtDisp(sec.A,'area',2)} ${sArea}, Ix=${fmtDisp(sec.Ix,'I',2)} ${uLabel('I')}, Sx=${fmtDisp(sec.Sx,'S',2)} ${uLabel('S')}, Zx=${fmtDisp(sec.Zx,'S',2)} ${uLabel('S')}, rx=${fmtDisp(sec.rx,'lenSm',2)} ${sLen}, ry=${fmtDisp(sec.ry,'lenSm',2)} ${sLen}`, val: `${fmtDisp(sec.wt,'wt',1)} ${uLabel('wt')}` });
+
+  if (memberMode === 'column' || memberMode === 'beam-column') {
+    steps.push({ step: 'Elastic Buckling Stress F_e', ref: 'AISC E3-4 / E4', formula: `Fex=${fmtDisp(Fex,'stress',1)}, Fey=${fmtDisp(Fey,'stress',1)}${Number.isFinite(Fez) ? `, Fez=${fmtDisp(Fez,'stress',1)}` : ''} ${sStress} → Gov: ${compMode}`, val: `${fmtDisp(FeGov,'stress',2)} ${sStress}` });
+    steps.push({ step: 'Critical Buckling Stress F_cr', ref: Fy / FeGov <= 2.25 ? 'AISC E3-2' : 'AISC E3-3', formula: `Fy/Fe = ${(Fy / FeGov).toFixed(3)} ${Fy / FeGov <= 2.25 ? '≤ 2.25 (Inelastic)' : '> 2.25 (Elastic)'}; Ae = ${fmtDisp(Ae,'area',2)} ${sArea}`, val: `${fmtDisp(Fcr,'stress',2)} ${sStress}` });
+    steps.push({ step: 'Axial Compression Capacity', ref: 'AISC E3-1', formula: `Pn = Fcr·Ae = ${fmtDisp(PnComp,'force',1)} ${sForce}; ${isLRFD ? 'φc=0.90' : 'Ωc=1.67'}`, val: `${fmtDisp(PcComp,'force',1)} ${sForce}` });
+  }
+  if (memberMode === 'beam' || memberMode === 'beam-column') {
+    steps.push({ step: 'Major-Axis Flexure (M_cx)', ref: MnxRef, formula: `${MnxMode}; Lp=${fmtDisp(Lp/12,'lenLg',2)} ${uLabel('lenLg')}, Lr=${fmtDisp(Lr/12,'lenLg',2)} ${uLabel('lenLg')}, Lb=${fmtDisp(LbFt,'lenLg',2)} ${uLabel('lenLg')}, Cb=${Cb.toFixed(2)}`, val: `${fmtDisp(McxFt,'momentFt',1)} ${sMom}` });
+    steps.push({ step: 'Minor-Axis Flexure (M_cy)', ref: MnyRef, formula: `${MnyMode}; Mn_y = ${fmtDisp(Mny/12,'momentFt',1)} ${sMom}`, val: `${fmtDisp(McyFt,'momentFt',1)} ${sMom}` });
+    steps.push({ step: 'Major-Axis Shear (V_cy)', ref: shearRef, formula: `Vn = ${fmtDisp(Vny,'force',1)} ${sForce}; ${isLRFD ? `φv=${phiV.toFixed(2)}` : `Ωv=${omegaV.toFixed(2)}`}`, val: `${fmtDisp(Vcy,'force',1)} ${sForce}` });
+  }
+  if (memberMode === 'beam-column') {
+    steps.push({ step: 'P-δ Amplification (B1)', ref: 'AISC App. 8', formula: useB1 && axialSense === 'compression' ? `B1x=${B1x.toFixed(3)}, B1y=${B1y.toFixed(3)}` : 'Not applied (Tension or disabled)', val: `Mrx*=${fmtDisp(MrxEff/12,'momentFt',1)} ${sMom}` });
+    steps.push({ step: 'Combined Interaction', ref: `AISC ${h1Eq}`, formula: `Pr/Pc=${prRatio.toFixed(3)}, Mrx/Mcx=${mxRatio.toFixed(3)}, Mry/Mcy=${myRatio.toFixed(3)}`, val: `DCR = ${h1DCR.toFixed(3)}` });
+  }
+  if (memberMode === 'tension') {
+    steps.push({ step: 'Gross Yielding (Tension)', ref: 'AISC D2-1', formula: `Pn = Fy·Ag = ${fmtDisp(PnYieldT,'force',1)} ${sForce}; ${isLRFD ? 'φt=0.90' : 'Ωt=1.67'}`, val: `${fmtDisp(PcYieldT,'force',1)} ${sForce}` });
+    steps.push({ step: 'Net Section Rupture', ref: 'AISC D2-2', formula: `An=${fmtDisp(Anet,'area',2)} ${sArea}, Ae=U·An=${fmtDisp(AeTens,'area',2)} ${sArea}, Pn=${fmtDisp(PnRuptT,'force',1)} ${sForce}`, val: `${fmtDisp(PcRuptT,'force',1)} ${sForce}` });
+  }
+
+  return {
+    sec, checks, govCheck, maxDCR, overallPass, slenderness, steps, spanAnalysis,
+    capacities: { PcComp, PcTens, PcAxial, McxFt, McyFt, Vcy, Vcx, PnComp, MnxFt: Mnx / 12, Fcr, FeGov, LpFt: Lp / 12, LrFt: Lr / 12 },
+    demands: { Pr, MrxFt, MryFt, MrxEffFt: MrxEff / 12, MryEffFt: MryEff / 12, Vry, Vrx, Cb, B1x, B1y, prRatio, mxRatio, myRatio, h1DCR, h1Eq, maxKLr },
+    classes: { flexFlangeClass, flexWebClass, isCompSlender },
+    loadSummary
+  };
+}
+
+// ============================================================================
+// 6. SVG GENERATORS (Cross-Section, V/M/Delta Diagrams, Buckling & P-M/LTB)
+// ============================================================================
+function miniShapeIcon(id) {
+  const s = 'fill="currentColor"';
+  switch (id) {
+    case 'W': return `<svg width="24" height="24" viewBox="0 0 24 24"><path d="M4 3H20V6H13.5V18H20V21H4V18H10.5V6H4V3Z" ${s}/></svg>`;
+    case 'WT': return `<svg width="24" height="24" viewBox="0 0 24 24"><path d="M3 4H21V7.5H13.8V20H10.2V7.5H3V4Z" ${s}/></svg>`;
+    case 'C': return `<svg width="24" height="24" viewBox="0 0 24 24"><path d="M6 3H18V6.2H9.5V17.8H18V21H6V3Z" ${s}/></svg>`;
+    case 'L': return `<svg width="24" height="24" viewBox="0 0 24 24"><path d="M5 3H8.5V17.5H19V21H5V3Z" ${s}/></svg>`;
+    case 'HSS_RECT': return `<svg width="24" height="24" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M5 3H19A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3ZM8 7V17H16V7H8Z" ${s}/></svg>`;
+    case 'HSS_ROUND': return `<svg width="24" height="24" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2.5A9.5 9.5 0 1 1 12 21.5A9.5 9.5 0 1 1 12 2.5ZM12 6A6 6 0 1 0 12 18A6 6 0 1 0 12 6Z" ${s}/></svg>`;
+    case 'PLATE': return `<svg width="24" height="24" viewBox="0 0 24 24"><rect x="8" y="3" width="8" height="18" rx="1" ${s}/></svg>`;
+    case 'S': return `<svg width="24" height="24" viewBox="0 0 24 24"><path d="M5 3H19V5.5L13.6 7V17L19 18.5V21H5V18.5L10.4 17V7L5 5.5V3Z" ${s}/></svg>`;
+    case '2L': return `<svg width="24" height="24" viewBox="0 0 24 24"><path d="M8 3H11V20H2V17H8V3ZM13 3H16V17H22V20H13V3Z" ${s}/></svg>`;
+    case 'PG': return `<svg width="24" height="24" viewBox="0 0 24 24"><path d="M3 2H21V5H13.2V19H19V22H5V19H10.8V5H3V2Z" ${s}/></svg>`;
+  }
+}
+
+function renderCrossSectionSVG(res) {
+  const sec = res.sec;
+  const f = sec.family;
+  const d = sec.dims;
+  const W = 320, H = 260;
+  const pad = 48;
+  const maxDim = Math.max(sec.dTot, sec.bTot, 0.1);
+  const scale = Math.min((W - 2 * pad) / Math.max(sec.bTot, 0.1), (H - 2 * pad) / Math.max(sec.dTot, 0.1));
+  const dw = sec.bTot * scale;
+  const dh = sec.dTot * scale;
+  const x0 = (W - dw) / 2;
+  const y0 = (H - dh) / 2;
+  const cx = x0 + sec.xbar * scale;
+  const cy = y0 + sec.ybar * scale;
+
+  let shapeEl = '';
+  const steelFill = 'color-mix(in srgb, var(--chart-1) 30%, var(--card))';
+  const steelStroke = 'var(--chart-1)';
+
+  if (f === 'W' || f === 'S') {
+    const bf = d.bf * scale, tf = Math.max(3, d.tf * scale), tw = Math.max(2.5, d.tw * scale);
+    const xm = x0 + bf / 2;
+    const pts = f === 'S'
+      ? `M ${x0} ${y0} H ${x0+bf} V ${y0+tf*0.75} L ${xm+tw/2} ${y0+tf*1.2} V ${y0+dh-tf*1.2} L ${x0+bf} ${y0+dh-tf*0.75} V ${y0+dh} H ${x0} V ${y0+dh-tf*0.75} L ${xm-tw/2} ${y0+dh-tf*1.2} V ${y0+tf*1.2} L ${x0} ${y0+tf*0.75} Z`
+      : `M ${x0} ${y0} H ${x0+bf} V ${y0+tf} H ${xm+tw/2} V ${y0+dh-tf} H ${x0+bf} V ${y0+dh} H ${x0} V ${y0+dh-tf} H ${xm-tw/2} V ${y0+tf} H ${x0} Z`;
+    shapeEl = `<path d="${pts}" fill="${steelFill}" stroke="${steelStroke}" stroke-width="2" />`;
+  } else if (f === 'PG') {
+    const bft = d.bft * scale, tft = Math.max(3, d.tft * scale), bfb = d.bfb * scale, tfb = Math.max(3, d.tfb * scale), tw = Math.max(2.5, d.tw * scale);
+    const xm = W / 2;
+    const pts = `M ${xm-bft/2} ${y0} H ${xm+bft/2} V ${y0+tft} H ${xm+tw/2} V ${y0+dh-tfb} H ${xm+bfb/2} V ${y0+dh} H ${xm-bfb/2} V ${y0+dh-tfb} H ${xm-tw/2} V ${y0+tft} H ${xm-bft/2} Z`;
+    shapeEl = `<path d="${pts}" fill="${steelFill}" stroke="${steelStroke}" stroke-width="2" />`;
+  } else if (f === 'WT') {
+    const bf = d.bf * scale, tf = Math.max(3, d.tf * scale), tw = Math.max(2.5, d.tw * scale);
+    const xm = x0 + bf / 2;
+    const pts = `M ${x0} ${y0} H ${x0+bf} V ${y0+tf} H ${xm+tw/2} V ${y0+dh} H ${xm-tw/2} V ${y0+tf} H ${x0} Z`;
+    shapeEl = `<path d="${pts}" fill="${steelFill}" stroke="${steelStroke}" stroke-width="2" />`;
+  } else if (f === 'C') {
+    const bf = d.bf * scale, tf = Math.max(3, d.tf * scale), tw = Math.max(2.5, d.tw * scale);
+    const pts = `M ${x0} ${y0} H ${x0+bf} V ${y0+tf} H ${x0+tw} V ${y0+dh-tf} H ${x0+bf} V ${y0+dh} H ${x0} Z`;
+    shapeEl = `<path d="${pts}" fill="${steelFill}" stroke="${steelStroke}" stroke-width="2" />`;
+  } else if (f === 'L') {
+    const b = d.b * scale, t = Math.max(3, d.t * scale);
+    const pts = `M ${x0} ${y0} H ${x0+t} V ${y0+dh-t} H ${x0+b} V ${y0+dh} H ${x0} Z`;
+    shapeEl = `<path d="${pts}" fill="${steelFill}" stroke="${steelStroke}" stroke-width="2" />`;
+  } else if (f === '2L') {
+    const b = d.b * scale, t = Math.max(3, d.t * scale), gap = Math.max(2, d.gap * scale);
+    const xm = W / 2;
+    const left = `M ${xm-gap/2} ${y0} H ${xm-gap/2-t} V ${y0+dh-t} H ${xm-gap/2-b} V ${y0+dh} H ${xm-gap/2} Z`;
+    const right = `M ${xm+gap/2} ${y0} H ${xm+gap/2+t} V ${y0+dh-t} H ${xm+gap/2+b} V ${y0+dh} H ${xm+gap/2} Z`;
+    shapeEl = `<path d="${left}" fill="${steelFill}" stroke="${steelStroke}" stroke-width="2" /><path d="${right}" fill="${steelFill}" stroke="${steelStroke}" stroke-width="2" />`;
+  } else if (f === 'HSS_RECT') {
+    const t = Math.max(3, sec.tDes * scale);
+    const ro = Math.min(t * 2, Math.min(dw, dh) / 4);
+    const ri = Math.max(1, ro - t);
+    const rRect = (x, y, w, h, r) =>
+      `M ${x+r},${y} H ${x+w-r} A ${r},${r} 0 0 1 ${x+w},${y+r} V ${y+h-r} A ${r},${r} 0 0 1 ${x+w-r},${y+h} H ${x+r} A ${r},${r} 0 0 1 ${x},${y+h-r} V ${y+r} A ${r},${r} 0 0 1 ${x+r},${y} Z`;
+    const outer = rRect(x0, y0, dw, dh, ro);
+    const inner = rRect(x0 + t, y0 + t, Math.max(2, dw - 2 * t), Math.max(2, dh - 2 * t), ri);
+    shapeEl = `<path d="${outer} ${inner}" fill="${steelFill}" fill-rule="evenodd" stroke="${steelStroke}" stroke-width="1.8" />`;
+  } else if (f === 'HSS_ROUND') {
+    const R = dw / 2, t = Math.max(3, sec.tDes * scale), ri = Math.max(2, R - t);
+    const mx = W / 2, my = H / 2;
+    const ring = `M ${mx-R},${my} A ${R},${R} 0 1 0 ${mx+R},${my} A ${R},${R} 0 1 0 ${mx-R},${my} Z ` +
+                 `M ${mx-ri},${my} A ${ri},${ri} 0 1 1 ${mx+ri},${my} A ${ri},${ri} 0 1 1 ${mx-ri},${my} Z`;
+    shapeEl = `<path d="${ring}" fill="${steelFill}" fill-rule="evenodd" stroke="${steelStroke}" stroke-width="1.8" />`;
+  } else if (f === 'PLATE') {
+    shapeEl = `<rect x="${x0}" y="${y0}" width="${Math.max(6, dw)}" height="${dh}" fill="${steelFill}" stroke="${steelStroke}" stroke-width="2" />`;
+  }
+
+  // Compression zone indicator strip on left side for beams/columns
+  let stressBar = '';
+  if (STATE.memberMode === 'column') {
+    stressBar = `<rect x="${x0 - 14}" y="${y0}" width="5" height="${dh}" rx="2" fill="var(--error)" opacity="0.65"/>`;
+  } else if (STATE.memberMode === 'tension') {
+    stressBar = `<rect x="${x0 - 14}" y="${y0}" width="5" height="${dh}" rx="2" fill="var(--success)" opacity="0.65"/>`;
+  } else {
+    // Bending: top compression (unless WT/2L stem in comp), bottom tension
+    const compTop = !( (f === 'WT' || f === '2L') && STATE.stemCompression );
+    const hTop = Math.max(2, cy - y0);
+    const hBot = Math.max(2, y0 + dh - cy);
+    stressBar = `<rect x="${x0 - 14}" y="${y0}" width="5" height="${hTop}" fill="${compTop ? 'var(--error)' : 'var(--success)'}" opacity="0.65"/>` +
+                `<rect x="${x0 - 14}" y="${cy}" width="5" height="${hBot}" fill="${compTop ? 'var(--success)' : 'var(--error)'}" opacity="0.65"/>`;
+  }
+
+  // Principal axes for L-shape
+  let principalAxes = '';
+  if (f === 'L') {
+    const ang = -sec.alphaRad;
+    const len = 70;
+    const dx = Math.cos(ang) * len, dy = Math.sin(ang) * len;
+    principalAxes = `<line x1="${cx-dx}" y1="${cy-dy}" x2="${cx+dx}" y2="${cy+dy}" stroke="var(--warning)" stroke-width="1.2" stroke-dasharray="4 3"/>` +
+                    `<line x1="${cx+dy}" y1="${cy-dx}" x2="${cx-dy}" y2="${cy+dx}" stroke="var(--warning)" stroke-width="1.2" stroke-dasharray="4 3"/>`;
+  }
+
+  const uS = uLabel('lenSm');
+  const dStr = `${fmtDisp(sec.dTot, 'lenSm', STATE.units === 'SI' ? 0 : 2)} ${uS}`;
+  const bStr = `${fmtDisp(sec.bTot, 'lenSm', STATE.units === 'SI' ? 0 : 2)} ${uS}`;
+
+  return `<svg viewBox="0 0 ${W} ${H}" class="w-full max-w-[340px] h-auto" role="img" aria-label="${f} cross-section drawing">
+    <!-- Centroidal Axes -->
+    <line x1="22" y1="${cy}" x2="${Math.min(W-12, x0+dw+10)}" y2="${cy}" stroke="var(--muted-foreground)" stroke-width="1" stroke-dasharray="5 4" opacity="0.6"/>
+    <line x1="${cx}" y1="${Math.max(12, y0-10)}" x2="${cx}" y2="${H-16}" stroke="var(--muted-foreground)" stroke-width="1" stroke-dasharray="5 4" opacity="0.6"/>
+    ${principalAxes}
+    <!-- Section Shape -->
+    ${shapeEl}
+    <!-- Stress Fiber Strip -->
+    ${stressBar}
+    <!-- Centroid Marker -->
+    <circle cx="${cx}" cy="${cy}" r="3.5" fill="var(--primary)" stroke="var(--background)" stroke-width="1.5"/>
+    <!-- Axis Labels (placed left & bottom to never collide with top/right dimensions) -->
+    <text x="10" y="${cy+4}" text-anchor="start" font-size="12" fill="var(--muted-foreground)" font-family="monospace">X</text>
+    <text x="${cx}" y="${H-3}" text-anchor="middle" font-size="12" fill="var(--muted-foreground)" font-family="monospace">Y</text>
+    <!-- Overall Depth Dimension (Right) -->
+    <line x1="${x0+dw+16}" y1="${y0}" x2="${x0+dw+16}" y2="${y0+dh}" stroke="var(--foreground)" stroke-width="1" opacity="0.7"/>
+    <line x1="${x0+dw+11}" y1="${y0}" x2="${x0+dw+21}" y2="${y0}" stroke="var(--foreground)" stroke-width="1" opacity="0.7"/>
+    <line x1="${x0+dw+11}" y1="${y0+dh}" x2="${x0+dw+21}" y2="${y0+dh}" stroke="var(--foreground)" stroke-width="1" opacity="0.7"/>
+    <text x="${x0+dw+22}" y="${y0+dh/2+4}" font-size="12" fill="var(--foreground)" font-family="monospace">${dStr}</text>
+    <!-- Overall Width Dimension (Top) -->
+    <line x1="${x0}" y1="${y0-16}" x2="${x0+dw}" y2="${y0-16}" stroke="var(--foreground)" stroke-width="1" opacity="0.7"/>
+    <line x1="${x0}" y1="${y0-21}" x2="${x0}" y2="${y0-11}" stroke="var(--foreground)" stroke-width="1" opacity="0.7"/>
+    <line x1="${x0+dw}" y1="${y0-21}" x2="${x0+dw}" y2="${y0-11}" stroke="var(--foreground)" stroke-width="1" opacity="0.7"/>
+    <text x="${x0+dw/2}" y="${y0-23}" text-anchor="middle" font-size="12" fill="var(--foreground)" font-family="monospace">${bStr}</text>
+  </svg>`;
+}
+
+function renderBeamDiagramsSVG(res) {
+  const wrap = document.getElementById('diagram-beam-wrap');
+  if (!res.spanAnalysis) {
+    wrap.classList.add('hidden');
+    return;
+  }
+  wrap.classList.remove('hidden');
+  const sa = res.spanAnalysis;
+  const pts = sa.pts;
+  const W = 740, H = 315;
+  const padL = 78, padR = 20;
+  const plotW = W - padL - padR;
+
+  function makeBand(yTop, bandH, values, color, label, unit, invertY = false) {
+    const maxV = Math.max(...values.map(v => Math.abs(v)), 1e-6);
+    const hasNeg = values.some(v => v < -1e-6);
+    const hasPos = values.some(v => v > 1e-6);
+    const zeroY = (hasNeg && hasPos) ? (yTop + bandH / 2) : (hasNeg && !invertY ? yTop + 12 : (invertY ? yTop + 12 : yTop + bandH - 12));
+    const amp = (hasNeg && hasPos) ? (bandH / 2 - 12) : (bandH - 24);
+
+    const coords = values.map((v, i) => {
+      const x = padL + (i / (values.length - 1)) * plotW;
+      const y = invertY ? (zeroY + (v / maxV) * amp) : (zeroY - (v / maxV) * amp);
+      return `${x.toFixed(1)},${y.toFixed(1)}`;
+    });
+    const areaPath = `M ${padL},${zeroY} L ${coords.join(' L ')} L ${padL + plotW},${zeroY} Z`;
+    const linePath = `M ${coords.join(' L ')}`;
+
+    return `
+      <rect x="${padL}" y="${yTop}" width="${plotW}" height="${bandH}" rx="4" fill="color-mix(in srgb, var(--card) 50%, transparent)" stroke="var(--border)" stroke-width="0.8"/>
+      <line x1="${padL}" y1="${zeroY}" x2="${padL+plotW}" y2="${zeroY}" stroke="var(--muted-foreground)" stroke-width="1" stroke-dasharray="3 3" opacity="0.6"/>
+      <path d="${areaPath}" fill="${color}" opacity="0.18"/>
+      <path d="${linePath}" fill="none" stroke="${color}" stroke-width="2.2"/>
+      <text x="6" y="${yTop + 18}" font-size="12" font-weight="600" fill="${color}">${label}</text>
+      <text x="6" y="${yTop + 34}" font-size="12" fill="var(--muted-foreground)" font-family="monospace">${unit}</text>
+      <text x="${padL + plotW - 6}" y="${yTop + 16}" text-anchor="end" font-size="12" fill="var(--foreground)" font-family="monospace">Max: ${fmt(maxV, unit === 'in' || unit === 'mm' ? 3 : 1)} ${unit}</text>
+    `;
+  }
+
+  const vVals = pts.map(p => p.V * uFactor('force'));
+  const mVals = pts.map(p => p.Mft * uFactor('momentFt'));
+  const dVals = pts.map(p => p.dTot * uFactor('lenSm'));
+
+  const svg = `<svg id="beam-diag-svg-el" viewBox="0 0 ${W} ${H}" class="w-full min-w-[520px] h-auto select-none" onmousemove="onBeamDiagramHover(event)" onmouseleave="onBeamDiagramLeave()">
+    ${makeBand(8, 92, vVals, 'var(--chart-1)', 'Shear V', uLabel('force'), false)}
+    ${makeBand(110, 92, mVals, 'var(--chart-2)', 'Moment M', uLabel('momentFt'), false)}
+    ${makeBand(212, 86, dVals, 'var(--chart-3)', 'Defl. Δ', uLabel('lenSm'), true)}
+    <line id="beam-hover-line" x1="-10" y1="8" x2="-10" y2="298" stroke="var(--primary)" stroke-width="1.2" stroke-dasharray="3 2" opacity="0"/>
+    <text x="${padL}" y="${H-2}" font-size="12" fill="var(--muted-foreground)" font-family="monospace">0</text>
+    <text x="${padL+plotW/2}" y="${H-2}" text-anchor="middle" font-size="12" fill="var(--muted-foreground)" font-family="monospace">L/2 = ${fmtDisp(STATE.spanFt/2,'lenLg',1)} ${uLabel('lenLg')}</text>
+    <text x="${padL+plotW}" y="${H-2}" text-anchor="end" font-size="12" fill="var(--muted-foreground)" font-family="monospace">L = ${fmtDisp(STATE.spanFt,'lenLg',1)} ${uLabel('lenLg')}</text>
+  </svg>`;
+  document.getElementById('beam-diagrams-svg').innerHTML = svg;
+}
+
+function onBeamDiagramHover(e) {
+  const res = STATE.lastResult;
+  if (!res || !res.spanAnalysis) return;
+  const svg = document.getElementById('beam-diag-svg-el');
+  const rect = svg.getBoundingClientRect();
+  const relX = ((e.clientX - rect.left) / rect.width) * 740;
+  const padL = 78, plotW = 740 - 78 - 20;
+  const t = Math.min(1, Math.max(0, (relX - padL) / plotW));
+  const pts = res.spanAnalysis.pts;
+  const idx = Math.round(t * (pts.length - 1));
+  const pt = pts[idx];
+  const line = document.getElementById('beam-hover-line');
+  if (line) {
+    line.setAttribute('x1', (padL + t * plotW).toFixed(1));
+    line.setAttribute('x2', (padL + t * plotW).toFixed(1));
+    line.setAttribute('opacity', '0.9');
+  }
+  document.getElementById('diagram-hover-readout').textContent =
+    `x=${fmtDisp(pt.xFt,'lenLg',2)} ${uLabel('lenLg')} · V=${fmtDisp(pt.V,'force',1)} ${uLabel('force')} · M=${fmtDisp(pt.Mft,'momentFt',1)} ${uLabel('momentFt')} · Δ=${fmtDisp(pt.dTot,'lenSm',3)} ${uLabel('lenSm')}`;
+}
+function onBeamDiagramLeave() {
+  const line = document.getElementById('beam-hover-line');
+  if (line) line.setAttribute('opacity', '0');
+}
+
+function renderBucklingCurveSVG(res) {
+  const W = 400, H = 225, padL = 52, padR = 16, padT = 16, padB = 34;
+  const pw = W - padL - padR, ph = H - padT - padB;
+  const Fy = STATE.Fy, E = STATE.E;
+  const maxKLr = 220;
+  const maxStress = Fy * 1.1;
+  const xS = v => padL + (Math.min(maxKLr, v) / maxKLr) * pw;
+  const yS = v => padT + ph - (Math.min(maxStress, v) / maxStress) * ph;
+
+  let path = '';
+  for (let klr = 2; klr <= maxKLr; klr += 4) {
+    const fe = (Math.PI ** 2 * E) / (klr ** 2);
+    const fcr = (Fy / fe <= 2.25) ? Math.pow(0.658, Fy / fe) * Fy : 0.877 * fe;
+    path += (klr === 2 ? 'M' : 'L') + ` ${xS(klr).toFixed(1)},${yS(fcr).toFixed(1)} `;
+  }
+  const transKLr = 4.71 * Math.sqrt(E / Fy);
+  const curKLr = res.demands.maxKLr;
+  const curFcr = res.capacities.Fcr;
+
+  document.getElementById('buckling-svg').innerHTML = `<svg viewBox="0 0 ${W} ${H}" class="w-full h-auto">
+    <line x1="${padL}" y1="${padT}" x2="${padL}" y2="${padT+ph}" stroke="var(--border)" stroke-width="1"/>
+    <line x1="${padL}" y1="${padT+ph}" x2="${padL+pw}" y2="${padT+ph}" stroke="var(--border)" stroke-width="1"/>
+    <!-- Transition line 4.71*sqrt(E/Fy) -->
+    <line x1="${xS(transKLr)}" y1="${padT}" x2="${xS(transKLr)}" y2="${padT+ph}" stroke="var(--muted-foreground)" stroke-dasharray="4 3" stroke-width="1"/>
+    <text x="${xS(transKLr)+4}" y="${padT+14}" font-size="12" fill="var(--muted-foreground)" font-family="monospace">4.71√(E/Fy)=${transKLr.toFixed(0)}</text>
+    <!-- Curve -->
+    <path d="${path}" fill="none" stroke="var(--chart-1)" stroke-width="2.5"/>
+    <!-- Current Point -->
+    <circle cx="${xS(curKLr)}" cy="${yS(curFcr)}" r="5.5" fill="var(--primary)" stroke="var(--background)" stroke-width="2"/>
+    <text x="${Math.min(W-110, xS(curKLr)+8)}" y="${Math.max(padT+28, yS(curFcr)-8)}" font-size="12" font-weight="600" fill="var(--foreground)" font-family="monospace">KL/r=${curKLr.toFixed(0)}, Fcr=${fmtDisp(curFcr,'stress',1)}</text>
+    <!-- Axes labels -->
+    <text x="${padL-6}" y="${yS(Fy)+4}" text-anchor="end" font-size="12" fill="var(--muted-foreground)" font-family="monospace">${fmtDisp(Fy,'stress',0)}</text>
+    <text x="${padL-6}" y="${padT+ph+4}" text-anchor="end" font-size="12" fill="var(--muted-foreground)" font-family="monospace">0</text>
+    <text x="${padL+pw/2}" y="${H-6}" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">Slenderness KL/r</text>
+    <text x="14" y="${padT+ph/2}" text-anchor="middle" font-size="12" fill="var(--muted-foreground)" transform="rotate(-90 14 ${padT+ph/2})">Fcr (${uLabel('stress')})</text>
+  </svg>`;
+}
+
+function renderSecondChartSVG(res) {
+  const W = 400, H = 225, padL = 52, padR = 16, padT = 16, padB = 34;
+  const pw = W - padL - padR, ph = H - padT - padB;
+
+  if (STATE.memberMode === 'beam-column') {
+    document.getElementById('second-chart-title').textContent = 'AISC H1-1 Interaction Envelope';
+    document.getElementById('second-chart-tag').textContent = 'Pr/Pc vs Mr/Mc';
+    const xS = v => padL + Math.min(1.25, v) / 1.25 * pw;
+    const yS = v => padT + ph - Math.min(1.25, v) / 1.25 * ph;
+    // Bilinear H1-1 envelope: (0,1) -> (0.9, 0.2) -> (1.0, 0)
+    const envPath = `M ${xS(0)},${yS(1.0)} L ${xS(0.9)},${yS(0.2)} L ${xS(1.0)},${yS(0)}`;
+    const fillPath = `${envPath} L ${xS(0)},${yS(0)} Z`;
+    const mTot = res.demands.mxRatio + res.demands.myRatio;
+    const pRat = res.demands.prRatio;
+    const ok = res.demands.h1DCR <= 1.0;
+
+    document.getElementById('second-chart-svg').innerHTML = `<svg viewBox="0 0 ${W} ${H}" class="w-full h-auto">
+      <line x1="${padL}" y1="${padT}" x2="${padL}" y2="${padT+ph}" stroke="var(--border)" stroke-width="1"/>
+      <line x1="${padL}" y1="${padT+ph}" x2="${padL+pw}" y2="${padT+ph}" stroke="var(--border)" stroke-width="1"/>
+      <path d="${fillPath}" fill="var(--success)" opacity="0.14"/>
+      <path d="${envPath}" fill="none" stroke="var(--success)" stroke-width="2.5"/>
+      <line x1="${padL}" y1="${yS(0.2)}" x2="${xS(0.9)}" y2="${yS(0.2)}" stroke="var(--muted-foreground)" stroke-dasharray="3 3" stroke-width="1"/>
+      <line x1="${xS(0)}" y1="${yS(0)}" x2="${xS(mTot)}" y2="${yS(pRat)}" stroke="${ok ? 'var(--primary)' : 'var(--error)'}" stroke-width="1.5" stroke-dasharray="3 2"/>
+      <circle cx="${xS(mTot)}" cy="${yS(pRat)}" r="6" fill="${ok ? 'var(--primary)' : 'var(--error)'}" stroke="var(--background)" stroke-width="2"/>
+      <text x="${Math.min(W-120, xS(mTot)+8)}" y="${Math.max(padT+16, yS(pRat)-8)}" font-size="12" font-weight="600" fill="${ok ? 'var(--foreground)' : 'var(--error)'}" font-family="monospace">DCR=${res.demands.h1DCR.toFixed(2)}</text>
+      <text x="${padL-6}" y="${yS(1.0)+4}" text-anchor="end" font-size="12" fill="var(--muted-foreground)" font-family="monospace">1.0</text>
+      <text x="${padL-6}" y="${yS(0.2)+4}" text-anchor="end" font-size="12" fill="var(--muted-foreground)" font-family="monospace">0.2</text>
+      <text x="${xS(1.0)}" y="${padT+ph+15}" text-anchor="middle" font-size="12" fill="var(--muted-foreground)" font-family="monospace">1.0</text>
+      <text x="${padL+pw/2}" y="${H-4}" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">Mrx/Mcx + Mry/Mcy</text>
+      <text x="14" y="${padT+ph/2}" text-anchor="middle" font-size="12" fill="var(--muted-foreground)" transform="rotate(-90 14 ${padT+ph/2})">Pr / Pc</text>
+    </svg>`;
+  } else {
+    // Flexural LTB Curve (Mcx vs Unbraced Length Lb)
+    document.getElementById('second-chart-title').textContent = 'Flexural Capacity M_cx vs. Unbraced Length L_b';
+    document.getElementById('second-chart-tag').textContent = `Cb = ${res.demands.Cb.toFixed(2)}`;
+    const maxLbFt = Math.max(STATE.LbFt * 1.5, (res.capacities.LrFt || 20) * 1.4, 15);
+    const pts = [];
+    let maxM = 1;
+    for (let i = 0; i <= 40; i++) {
+      const lb = (maxLbFt * i) / 40;
+      const r = runAISCDesign({ ...collectParams(), LbFt: lb, CbInput: res.demands.Cb, autoCb: false });
+      pts.push({ lb, mc: r.capacities.McxFt });
+      maxM = Math.max(maxM, r.capacities.McxFt);
+    }
+    const xS = v => padL + (Math.min(maxLbFt, v) / maxLbFt) * pw;
+    const yS = v => padT + ph - (v / (maxM * 1.12)) * ph;
+    const path = pts.map((pt, i) => `${i === 0 ? 'M' : 'L'} ${xS(pt.lb).toFixed(1)},${yS(pt.mc).toFixed(1)}`).join(' ');
+    const curLb = STATE.LbFt;
+    const curMc = res.capacities.McxFt;
+    const demM = res.demands.MrxFt;
+
+    let zoneLines = '';
+    if (res.capacities.LpFt > 0 && res.capacities.LpFt < maxLbFt) {
+      zoneLines += `<line x1="${xS(res.capacities.LpFt)}" y1="${padT}" x2="${xS(res.capacities.LpFt)}" y2="${padT+ph}" stroke="var(--muted-foreground)" stroke-dasharray="3 3" stroke-width="1"/>` +
+                   `<text x="${xS(res.capacities.LpFt)+3}" y="${padT+13}" font-size="12" fill="var(--muted-foreground)" font-family="monospace">Lp</text>`;
+    }
+    if (res.capacities.LrFt > 0 && res.capacities.LrFt < maxLbFt) {
+      zoneLines += `<line x1="${xS(res.capacities.LrFt)}" y1="${padT}" x2="${xS(res.capacities.LrFt)}" y2="${padT+ph}" stroke="var(--muted-foreground)" stroke-dasharray="3 3" stroke-width="1"/>` +
+                   `<text x="${xS(res.capacities.LrFt)+3}" y="${padT+13}" font-size="12" fill="var(--muted-foreground)" font-family="monospace">Lr</text>`;
+    }
+
+    document.getElementById('second-chart-svg').innerHTML = `<svg viewBox="0 0 ${W} ${H}" class="w-full h-auto">
+      <line x1="${padL}" y1="${padT}" x2="${padL}" y2="${padT+ph}" stroke="var(--border)" stroke-width="1"/>
+      <line x1="${padL}" y1="${padT+ph}" x2="${padL+pw}" y2="${padT+ph}" stroke="var(--border)" stroke-width="1"/>
+      ${zoneLines}
+      <path d="${path}" fill="none" stroke="var(--chart-2)" stroke-width="2.5"/>
+      ${demM > 0 && demM <= maxM * 1.12 ? `<line x1="${padL}" y1="${yS(demM)}" x2="${padL+pw}" y2="${yS(demM)}" stroke="var(--error)" stroke-dasharray="4 3" stroke-width="1.2"/>` : ''}
+      <circle cx="${xS(curLb)}" cy="${yS(curMc)}" r="5.5" fill="var(--primary)" stroke="var(--background)" stroke-width="2"/>
+      <text x="${Math.min(W-115, xS(curLb)+8)}" y="${Math.max(padT+26, yS(curMc)-6)}" font-size="12" font-weight="600" fill="var(--foreground)" font-family="monospace">Mc=${fmtDisp(curMc,'momentFt',0)}</text>
+      <text x="${padL-6}" y="${yS(maxM)+4}" text-anchor="end" font-size="12" fill="var(--muted-foreground)" font-family="monospace">${fmtDisp(maxM,'momentFt',0)}</text>
+      <text x="${padL-6}" y="${padT+ph+4}" text-anchor="end" font-size="12" fill="var(--muted-foreground)" font-family="monospace">0</text>
+      <text x="${padL+pw/2}" y="${H-5}" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">Unbraced Length Lb (${uLabel('lenLg')})</text>
+      <text x="14" y="${padT+ph/2}" text-anchor="middle" font-size="12" fill="var(--muted-foreground)" transform="rotate(-90 14 ${padT+ph/2})">Mcx (${uLabel('momentFt')})</text>
+    </svg>`;
+  }
+}
+
+// ============================================================================
+// 7. UI BINDINGS, STATE MANAGEMENT & RENDERING
+// ============================================================================
+function getCurrentPreset() {
+  const list = CATALOG[STATE.shapeFamily] || [];
+  return list[STATE.presetIndex] || list[0];
+}
+
+function initUI() {
+  // Build Shape Family Strip
+  const strip = document.getElementById('shape-strip');
+  strip.innerHTML = SHAPE_FAMILIES.map(f => `
+    <button class="shape-chip ${f.id === STATE.shapeFamily ? 'active' : ''}" data-shape="${f.id}" onclick="selectShapeFamily('${f.id}')">
+      <span class="opacity-90">${miniShapeIcon(f.id)}</span>
+      <span class="text-xs font-medium leading-tight">${f.label}</span>
+    </button>
+  `).join('');
+
+  // Build Steel Grades dropdown
+  const gradeSel = document.getElementById('sel-grade');
+  gradeSel.innerHTML = STEEL_GRADES.map(g => `<option value="${g.id}">${g.name}</option>`).join('');
+  gradeSel.value = STATE.gradeId;
+
+  loadSectionDropdown();
+  syncInputsFromState();
+  updateVisibilityForMode();
+  recalc();
+}
+
+function loadSectionDropdown() {
+  const list = CATALOG[STATE.shapeFamily] || [];
+  const sel = document.getElementById('sel-section');
+  sel.innerHTML = list.map((s, idx) => `<option value="${idx}">${s.name}</option>`).join('');
+  if (STATE.presetIndex >= list.length) STATE.presetIndex = 0;
+  sel.value = String(STATE.presetIndex);
+
+  const preset = list[STATE.presetIndex];
+  const famMeta = SHAPE_FAMILIES.find(f => f.id === STATE.shapeFamily);
+  document.getElementById('shape-family-subtitle').textContent = famMeta.full;
+
+  // Copy preset dims into STATE.dims
+  STATE.dims = {};
+  for (const dDef of famMeta.dims) {
+    STATE.dims[dDef.key] = preset[dDef.key];
+  }
+  renderDimInputs();
+}
+
+function renderDimInputs() {
+  const famMeta = SHAPE_FAMILIES.find(f => f.id === STATE.shapeFamily);
+  const grid = document.getElementById('dim-inputs-grid');
+  const f = uFactor('lenSm');
+  grid.innerHTML = famMeta.dims.map(dDef => {
+    const val = (STATE.dims[dDef.key] * f);
+    const dec = STATE.units === 'SI' ? 1 : 3;
+    return `<div>
+      <label for="dim-${dDef.key}" class="block text-xs text-[var(--muted-foreground)] mb-1">${dDef.label}</label>
+      <input id="dim-${dDef.key}" type="number" step="any" min="0.05"
+        value="${Number(val.toFixed(dec))}"
+        ${STATE.customDims ? '' : 'readonly'}
+        class="eng-input font-mono tabular-nums ${STATE.customDims ? '' : 'opacity-80'}"
+        oninput="onDimEdit('${dDef.key}', this.value)" />
+    </div>`;
+  }).join('');
+
+  document.getElementById('chk-custom-dim').checked = STATE.customDims;
+  const badge = document.getElementById('dim-mode-badge');
+  badge.textContent = STATE.customDims ? 'Custom Geometry' : 'AISC Catalog';
+  badge.className = `text-xs px-1.5 py-0.5 rounded ${STATE.customDims ? 'badge-warn' : 'badge-neutral'}`;
+
+  // Extra shape-specific options
+  const extra = document.getElementById('shape-extra-opts');
+  if (STATE.shapeFamily === 'WT' || STATE.shapeFamily === '2L') {
+    extra.classList.remove('hidden');
+    extra.innerHTML = `<label class="flex items-start gap-2 text-xs text-[var(--muted-foreground)] cursor-pointer select-none leading-snug">
+      <input type="checkbox" ${STATE.stemCompression ? 'checked' : ''} class="accent-[var(--primary)] mt-0.5 shrink-0" onchange="STATE.stemCompression=this.checked; recalc();" />
+      <span>Flexure with Stem / Vertical Leg in Compression (AISC F9)</span>
+    </label>`;
+  } else if (STATE.shapeFamily === 'HSS_RECT' || STATE.shapeFamily === 'HSS_ROUND') {
+    extra.classList.remove('hidden');
+    extra.innerHTML = `<label class="flex items-start gap-2 text-xs text-[var(--muted-foreground)] cursor-pointer select-none leading-snug">
+      <input type="checkbox" ${STATE.hssUse093 ? 'checked' : ''} class="accent-[var(--primary)] mt-0.5 shrink-0" onchange="STATE.hssUse093=this.checked; recalc();" />
+      <span>Use ERW design wall thickness t<sub>des</sub> = 0.93 t<sub>nom</sub> (AISC B4.2; uncheck for A1085)</span>
+    </label>`;
+  } else {
+    extra.classList.add('hidden');
+    extra.innerHTML = '';
+  }
+}
+
+function syncInputsFromState() {
+  const fS = uFactor('stress'), fL = uFactor('lenLg'), fSm = uFactor('lenSm'),
+        fF = uFactor('force'), fM = uFactor('momentFt'), fD = uFactor('dist');
+
+  const setVal = (id, v, dec = 2) => {
+    const el = document.getElementById(id);
+    if (el) el.value = Number(v.toFixed(dec));
+  };
+
+  setVal('inp-fy', STATE.Fy * fS, 1);
+  setVal('inp-fu', STATE.Fu * fS, 1);
+  setVal('inp-e', STATE.E * fS, 0);
+
+  setVal('inp-span', STATE.spanFt * fL, 2);
+  setVal('inp-lb', STATE.LbFt * fL, 2);
+  setVal('inp-cb', STATE.Cb, 2);
+  document.getElementById('chk-auto-cb').checked = STATE.autoCb;
+
+  setVal('inp-lx', STATE.LxFt * fL, 2);
+  setVal('inp-ly', STATE.LyFt * fL, 2);
+  setVal('inp-lz', STATE.LzFt * fL, 2);
+  setVal('inp-kx', STATE.Kx, 2);
+  setVal('inp-ky', STATE.Ky, 2);
+  setVal('inp-kz', STATE.Kz, 2);
+
+  setVal('inp-lt', STATE.LtFt * fL, 2);
+  setVal('inp-ulag', STATE.Ulag, 2);
+  setVal('inp-nholes', STATE.nHoles, 0);
+  setVal('inp-dhole', STATE.dHoleIn * fSm, STATE.units === 'SI' ? 1 : 3);
+  document.getElementById('inp-thole').value = STATE.tHoleIn > 0 ? Number((STATE.tHoleIn * fSm).toFixed(3)) : '';
+
+  document.getElementById('sel-support').value = STATE.support;
+  document.getElementById('sel-defl-limit').value = String(STATE.deflLimit);
+  setVal('inp-wd', STATE.wD * fD, 2);
+  setVal('inp-wl', STATE.wL * fD, 2);
+  setVal('inp-pd', STATE.PD * fF, 2);
+  setVal('inp-pl', STATE.PL * fF, 2);
+  document.getElementById('chk-selfwt').checked = STATE.includeSelfWt;
+
+  setVal('inp-mux', STATE.MuxFt * fM, 1);
+  setVal('inp-muy', STATE.MuyFt * fM, 1);
+  setVal('inp-muy-span', STATE.MuyFt * fM, 1);
+  setVal('inp-vuy', STATE.Vuy * fF, 1);
+  setVal('inp-vux', STATE.Vux * fF, 1);
+  setVal('inp-vux-span', STATE.Vux * fF, 1);
+  setVal('inp-pu', STATE.Pu * fF, 1);
+  document.getElementById('sel-axial-sense').value = STATE.axialSense;
+  document.getElementById('chk-b1').checked = STATE.useB1;
+
+  // Update all unit labels
+  document.querySelectorAll('.u-stress').forEach(el => el.textContent = uLabel('stress'));
+  document.querySelectorAll('.u-len-sm').forEach(el => el.textContent = uLabel('lenSm'));
+  document.querySelectorAll('.u-len-lg').forEach(el => el.textContent = uLabel('lenLg'));
+  document.querySelectorAll('.u-force').forEach(el => el.textContent = uLabel('force'));
+  document.querySelectorAll('.u-moment').forEach(el => el.textContent = uLabel('momentFt'));
+  document.querySelectorAll('.u-dist').forEach(el => el.textContent = uLabel('dist'));
+
+  const isL = STATE.method === 'LRFD';
+  document.getElementById('load-method-lbl').textContent = isL ? 'Factored LRFD' : 'Service ASD';
+  document.getElementById('phi-omega-note').innerHTML = isL ? 'LRFD (φR<sub>n</sub> ≥ R<sub>u</sub>)' : 'ASD (R<sub>n</sub>/Ω ≥ R<sub>a</sub>)';
+  document.querySelectorAll('.u-req-m').forEach(el => el.innerHTML = isL ? 'M<sub>ux</sub>' : 'M<sub>ax</sub>');
+  document.querySelectorAll('.u-req-my').forEach(el => el.innerHTML = isL ? 'M<sub>uy</sub>' : 'M<sub>ay</sub>');
+  document.querySelectorAll('.u-req-v').forEach(el => el.innerHTML = isL ? 'V<sub>uy</sub>' : 'V<sub>ay</sub>');
+  document.querySelectorAll('.u-req-vx').forEach(el => el.innerHTML = isL ? 'V<sub>ux</sub>' : 'V<sub>ax</sub>');
+  document.getElementById('lbl-axial-force').innerHTML = STATE.memberMode === 'tension'
+    ? (isL ? 'Tension T<sub>u</sub>' : 'Tension T<sub>a</sub>')
+    : (isL ? 'Axial P<sub>u</sub>' : 'Axial P<sub>a</sub>');
+}
+
+function readInputsIntoState() {
+  const fS = uFactor('stress'), fL = uFactor('lenLg'), fSm = uFactor('lenSm'),
+        fF = uFactor('force'), fM = uFactor('momentFt'), fD = uFactor('dist');
+  const getNum = (id, fallback) => {
+    const v = parseFloat(document.getElementById(id)?.value);
+    return Number.isFinite(v) ? v : fallback;
+  };
+  STATE.Fy = Math.max(10, getNum('inp-fy', 50 * fS) / fS);
+  STATE.Fu = Math.max(STATE.Fy, getNum('inp-fu', 65 * fS) / fS);
+  STATE.E = Math.max(1000, getNum('inp-e', 29000 * fS) / fS);
+
+  STATE.spanFt = Math.max(0.5, getNum('inp-span', 24 * fL) / fL);
+  STATE.LbFt = Math.max(0, getNum('inp-lb', 8 * fL) / fL);
+  STATE.Cb = Math.min(3.0, Math.max(1.0, getNum('inp-cb', 1.0)));
+  STATE.autoCb = document.getElementById('chk-auto-cb').checked;
+
+  STATE.LxFt = Math.max(0.5, getNum('inp-lx', 14 * fL) / fL);
+  STATE.LyFt = Math.max(0.5, getNum('inp-ly', 14 * fL) / fL);
+  STATE.LzFt = Math.max(0.5, getNum('inp-lz', 14 * fL) / fL);
+  STATE.Kx = Math.max(0.4, getNum('inp-kx', 1.0));
+  STATE.Ky = Math.max(0.4, getNum('inp-ky', 1.0));
+  STATE.Kz = Math.max(0.4, getNum('inp-kz', 1.0));
+
+  STATE.LtFt = Math.max(0.5, getNum('inp-lt', 16 * fL) / fL);
+  STATE.Ulag = Math.min(1.0, Math.max(0.3, getNum('inp-ulag', 0.85)));
+  STATE.nHoles = Math.max(0, Math.round(getNum('inp-nholes', 2)));
+  STATE.dHoleIn = Math.max(0, getNum('inp-dhole', 0.875 * fSm) / fSm);
+  const rawTh = parseFloat(document.getElementById('inp-thole').value);
+  STATE.tHoleIn = Number.isFinite(rawTh) && rawTh > 0 ? rawTh / fSm : 0;
+
+  STATE.support = document.getElementById('sel-support').value;
+  STATE.deflLimit = parseInt(document.getElementById('sel-defl-limit').value, 10) || 360;
+  STATE.wD = Math.max(0, getNum('inp-wd', 0.8 * fD) / fD);
+  STATE.wL = Math.max(0, getNum('inp-wl', 1.2 * fD) / fD);
+  STATE.PD = Math.max(0, getNum('inp-pd', 0) / fF);
+  STATE.PL = Math.max(0, getNum('inp-pl', 8 * fF) / fF);
+  STATE.includeSelfWt = document.getElementById('chk-selfwt').checked;
+
+  STATE.MuxFt = Math.max(0, getNum('inp-mux', 220 * fM) / fM);
+  const useSpan = (STATE.memberMode === 'beam' || STATE.memberMode === 'beam-column') && STATE.loadInputMode === 'span';
+  STATE.MuyFt = Math.max(0, getNum(useSpan ? 'inp-muy-span' : 'inp-muy', 0) / fM);
+  STATE.Vuy = Math.max(0, getNum('inp-vuy', 40 * fF) / fF);
+  STATE.Vux = Math.max(0, getNum(useSpan ? 'inp-vux-span' : 'inp-vux', 0) / fF);
+  STATE.Pu = Math.max(0, getNum('inp-pu', 180 * fF) / fF);
+  STATE.axialSense = document.getElementById('sel-axial-sense').value;
+  STATE.useB1 = document.getElementById('chk-b1').checked;
+}
+
+function collectParams() {
+  return {
+    method: STATE.method,
+    memberMode: STATE.memberMode,
+    shapeFamily: STATE.shapeFamily,
+    dims: STATE.dims,
+    preset: getCurrentPreset(),
+    customDims: STATE.customDims,
+    Fy: STATE.Fy, Fu: STATE.Fu, E: STATE.E,
+    stemCompression: STATE.stemCompression,
+    hssUse093: STATE.hssUse093,
+    spanFt: STATE.spanFt, LbFt: STATE.LbFt, CbInput: STATE.Cb, autoCb: STATE.autoCb,
+    LxFt: STATE.LxFt, LyFt: STATE.LyFt, LzFt: STATE.LzFt, Kx: STATE.Kx, Ky: STATE.Ky, Kz: STATE.Kz,
+    LtFt: STATE.LtFt, Ulag: STATE.Ulag, nHoles: STATE.nHoles, dHoleIn: STATE.dHoleIn, tHoleIn: STATE.tHoleIn,
+    loadInputMode: STATE.loadInputMode, support: STATE.support, deflLimit: STATE.deflLimit,
+    wD: STATE.wD, wL: STATE.wL, PD: STATE.PD, PL: STATE.PL, includeSelfWt: STATE.includeSelfWt,
+    MuxFt: STATE.MuxFt, MuyFt: STATE.MuyFt, Vuy: STATE.Vuy, Vux: STATE.Vux,
+    Pu: STATE.Pu, axialSense: STATE.axialSense, useB1: STATE.useB1
+  };
+}
+
+function updateVisibilityForMode() {
+  const m = STATE.memberMode;
+  const showBeam = m === 'beam' || m === 'beam-column';
+  const showCol = m === 'column' || m === 'beam-column';
+  const showTens = m === 'tension' || (m === 'beam-column' && STATE.axialSense === 'tension');
+
+  document.getElementById('bracing-beam-block').classList.toggle('hidden', !showBeam);
+  document.getElementById('bracing-col-block').classList.toggle('hidden', !showCol);
+  document.getElementById('bracing-tension-block').classList.toggle('hidden', m !== 'tension');
+
+  document.getElementById('beam-load-mode-toggle').classList.toggle('hidden', !showBeam);
+  document.getElementById('loads-span-block').classList.toggle('hidden', !(showBeam && STATE.loadInputMode === 'span'));
+  document.getElementById('loads-direct-block').classList.toggle('hidden', !(showBeam && STATE.loadInputMode === 'direct'));
+  document.getElementById('loads-axial-block').classList.toggle('hidden', m === 'beam');
+  document.getElementById('wrap-axial-sense').classList.toggle('hidden', m !== 'beam-column');
+  document.getElementById('wrap-b1-opt').classList.toggle('hidden', m !== 'beam-column');
+  document.getElementById('loads-minor-addon').classList.toggle('hidden', !(m === 'beam-column' && STATE.loadInputMode === 'span'));
+
+  const refMap = {
+    'beam': 'AISC Ch. F, G, L',
+    'column': 'AISC Ch. E, B4',
+    'beam-column': 'AISC Ch. H, E, F, G',
+    'tension': 'AISC Ch. D'
+  };
+  document.getElementById('code-ref-badge').textContent = refMap[m];
+  syncInputsFromState();
+}
+
+function recalc() {
+  readInputsIntoState();
+  const res = runAISCDesign(collectParams());
+  STATE.lastResult = res;
+
+  // Update auto Cb readout if active
+  if ((STATE.memberMode === 'beam' || STATE.memberMode === 'beam-column') && STATE.loadInputMode === 'span' && STATE.autoCb) {
+    document.getElementById('inp-cb').value = res.demands.Cb.toFixed(2);
+  }
+  if (STATE.memberMode === 'beam-column') {
+    document.getElementById('b1-readout').textContent = `B1x=${res.demands.B1x.toFixed(2)} · B1y=${res.demands.B1y.toFixed(2)}`;
+  }
+
+  renderResults(res);
+}
+
+function renderResults(res) {
+  const preset = getCurrentPreset();
+  const secName = STATE.customDims ? `Custom ${STATE.shapeFamily}` : preset.name;
+  document.getElementById('res-section-title').textContent = secName;
+  document.getElementById('res-grade-pill').textContent = `${STATE.gradeId} (Fy=${fmtDisp(STATE.Fy,'stress',0)} ${uLabel('stress')})`;
+
+  const compPill = document.getElementById('res-compact-pill');
+  const worstClass = (res.classes.flexFlangeClass === 'Slender' || res.classes.flexWebClass === 'Slender' || res.classes.isCompSlender)
+    ? 'Slender'
+    : ((res.classes.flexFlangeClass === 'Noncompact' || res.classes.flexWebClass === 'Noncompact') ? 'Noncompact' : 'Compact');
+  compPill.textContent = worstClass;
+  compPill.className = `text-xs px-2 py-0.5 rounded-md ${worstClass === 'Compact' ? 'badge-pass' : (worstClass === 'Noncompact' ? 'badge-warn' : 'badge-fail')}`;
+
+  document.getElementById('res-subtitle').textContent = res.govCheck
+    ? `Governing: ${res.govCheck.title} (${res.govCheck.ref}) · ${res.loadSummary}`
+    : res.loadSummary;
+
+  const dcrEl = document.getElementById('res-max-dcr');
+  dcrEl.textContent = res.maxDCR.toFixed(2);
+  dcrEl.style.color = res.overallPass ? (res.maxDCR > 0.85 ? 'var(--warning)' : 'var(--success)') : 'var(--error)';
+
+  const badge = document.getElementById('res-status-badge');
+  badge.textContent = res.overallPass ? 'PASS' : 'FAIL';
+  badge.className = `px-3.5 py-2 rounded-lg text-sm font-bold tracking-wide ${res.overallPass ? 'badge-pass' : 'badge-fail'}`;
+
+  // KPI Strip
+  const kpiEl = document.getElementById('kpi-grid');
+  const kpis = [];
+  if (STATE.memberMode === 'beam') {
+    kpis.push({ lbl: `Flexural Cap. (${STATE.method === 'LRFD' ? 'φMn' : 'Mn/Ω'})`, val: `${fmtDisp(res.capacities.McxFt,'momentFt',1)} ${uLabel('momentFt')}`, sub: `Demand: ${fmtDisp(res.demands.MrxFt,'momentFt',1)}` });
+    kpis.push({ lbl: `Shear Cap. (${STATE.method === 'LRFD' ? 'φVn' : 'Vn/Ω'})`, val: `${fmtDisp(res.capacities.Vcy,'force',1)} ${uLabel('force')}`, sub: `Demand: ${fmtDisp(res.demands.Vry,'force',1)}` });
+    kpis.push({ lbl: 'Max Deflection (Total)', val: res.spanAnalysis ? `${fmtDisp(res.spanAnalysis.dTotMax,'lenSm',3)} ${uLabel('lenSm')}` : 'Direct Mode', sub: res.spanAnalysis ? `Live: ${fmtDisp(res.spanAnalysis.dLiveMax,'lenSm',3)} ${uLabel('lenSm')}` : `Lb = ${fmtDisp(STATE.LbFt,'lenLg',1)} ${uLabel('lenLg')}` });
+    kpis.push({ lbl: 'Unit Weight', val: `${fmtDisp(res.sec.wt,'wt',1)} ${uLabel('wt')}`, sub: `Total: ${fmtDisp(res.sec.wt * STATE.spanFt / 1000,'force',2)} ${uLabel('force')}` });
+  } else if (STATE.memberMode === 'column') {
+    kpis.push({ lbl: `Axial Cap. (${STATE.method === 'LRFD' ? 'φPn' : 'Pn/Ω'})`, val: `${fmtDisp(res.capacities.PcComp,'force',1)} ${uLabel('force')}`, sub: `Demand: ${fmtDisp(res.demands.Pr,'force',1)}` });
+    kpis.push({ lbl: 'Critical Stress F_cr', val: `${fmtDisp(res.capacities.Fcr,'stress',1)} ${uLabel('stress')}`, sub: `Fe = ${fmtDisp(res.capacities.FeGov,'stress',1)} ${uLabel('stress')}` });
+    kpis.push({ lbl: 'Governing KL/r', val: `${res.demands.maxKLr.toFixed(1)}`, sub: res.demands.maxKLr <= 200 ? 'OK (≤ 200)' : 'Exceeds 200' });
+    kpis.push({ lbl: 'Unit Weight', val: `${fmtDisp(res.sec.wt,'wt',1)} ${uLabel('wt')}`, sub: `Area: ${fmtDisp(res.sec.A,'area',2)} ${uLabel('area')}` });
+  } else if (STATE.memberMode === 'beam-column') {
+    kpis.push({ lbl: `Interaction (${res.demands.h1Eq})`, val: res.demands.h1DCR.toFixed(3), sub: res.demands.h1DCR <= 1 ? 'OK (≤ 1.00)' : 'OVERSTRESSED' });
+    kpis.push({ lbl: 'Axial Capacity P_c', val: `${fmtDisp(res.capacities.PcAxial,'force',1)} ${uLabel('force')}`, sub: `Pr/Pc = ${res.demands.prRatio.toFixed(2)}` });
+    kpis.push({ lbl: 'Flexure Capacity M_cx', val: `${fmtDisp(res.capacities.McxFt,'momentFt',1)} ${uLabel('momentFt')}`, sub: `Mrx*/Mcx = ${res.demands.mxRatio.toFixed(2)}` });
+    kpis.push({ lbl: 'Unit Weight', val: `${fmtDisp(res.sec.wt,'wt',1)} ${uLabel('wt')}`, sub: `B1x = ${res.demands.B1x.toFixed(2)}` });
+  } else {
+    kpis.push({ lbl: 'Governing Tension Cap.', val: `${fmtDisp(res.capacities.PcTens,'force',1)} ${uLabel('force')}`, sub: `Demand: ${fmtDisp(res.demands.Pr,'force',1)}` });
+    kpis.push({ lbl: 'Gross Area A_g', val: `${fmtDisp(res.sec.A,'area',2)} ${uLabel('area')}`, sub: `Fy = ${fmtDisp(STATE.Fy,'stress',0)} ${uLabel('stress')}` });
+    kpis.push({ lbl: 'Shear Lag U', val: STATE.Ulag.toFixed(2), sub: `${STATE.nHoles} bolt holes` });
+    kpis.push({ lbl: 'Unit Weight', val: `${fmtDisp(res.sec.wt,'wt',1)} ${uLabel('wt')}`, sub: `Total: ${fmtDisp(res.sec.wt * STATE.LtFt / 1000,'force',2)} ${uLabel('force')}` });
+  }
+  kpiEl.innerHTML = kpis.map(k => `
+    <div class="rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 py-2">
+      <div class="text-xs text-[var(--muted-foreground)] truncate">${k.lbl}</div>
+      <div class="text-sm sm:text-base font-bold font-mono tabular-nums mt-0.5">${k.val}</div>
+      <div class="text-xs text-[var(--muted-foreground)] truncate">${k.sub}</div>
+    </div>
+  `).join('');
+
+  // Cross-Section SVG
+  document.getElementById('section-svg-container').innerHTML = renderCrossSectionSVG(res);
+  document.getElementById('svg-wt-label').textContent = `${fmtDisp(res.sec.wt,'wt',1)} ${uLabel('wt')}`;
+  document.getElementById('svg-axis-note').textContent = STATE.shapeFamily === 'L'
+    ? `Geometric X/Y · Principal W/Z (α=${(res.sec.alphaRad * 180 / Math.PI).toFixed(1)}°)`
+    : (STATE.shapeFamily === 'HSS_RECT' || STATE.shapeFamily === 'HSS_ROUND')
+      ? `t_des = ${fmtDisp(res.sec.tDes,'lenSm',STATE.units==='SI'?1:3)} ${uLabel('lenSm')}`
+      : 'X-X Major · Y-Y Minor';
+
+  // Limit State Checks Bars
+  const checksEl = document.getElementById('checks-list');
+  checksEl.innerHTML = res.checks.map(c => {
+    const pct = Math.min(100, Math.max(0, c.dcr * 100));
+    const pass = c.dcr <= 1.0;
+    const fillColor = !pass ? (c.advisory ? 'var(--warning)' : 'var(--error)') : (c.dcr > 0.85 ? 'var(--warning)' : 'var(--success)');
+    const fmtVal = (v) => {
+      if (c.unitKind === 'ratio') return v.toFixed(3);
+      if (c.unitKind === 'num') return v.toFixed(1);
+      return `${fmtDisp(v, c.unitKind, c.unitKind === 'lenSm' ? 3 : 1)} ${uLabel(c.unitKind)}`;
+    };
+    return `
+      <div class="rounded-lg border border-[var(--border)] bg-[var(--background)] p-2.5 space-y-1.5">
+        <div class="flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <span class="text-xs sm:text-sm font-semibold">${c.title}</span>
+            <span class="text-xs font-mono text-[var(--muted-foreground)] ml-1.5">${c.ref}</span>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <span class="text-xs font-mono tabular-nums font-semibold" style="color:${fillColor}">${(c.dcr * 100).toFixed(1)}%</span>
+            <span class="text-xs px-1.5 py-0.5 rounded font-semibold ${pass ? 'badge-pass' : (c.advisory ? 'badge-warn' : 'badge-fail')}">${pass ? 'OK' : (c.advisory ? 'WARN' : 'NG')}</span>
+          </div>
+        </div>
+        <div class="dcr-track"><div class="dcr-fill" style="width:${pct.toFixed(1)}%; background:${fillColor};"></div></div>
+        <div class="flex flex-wrap items-center justify-between gap-1 text-xs text-[var(--muted-foreground)]">
+          <span>${c.detail}</span>
+          <span class="font-mono tabular-nums">${fmtVal(c.demand)} / ${fmtVal(c.capacity)}</span>
+        </div>
+      </div>`;
+  }).join('');
+
+  // Slenderness Grid
+  document.getElementById('slenderness-overall-note').textContent =
+    worstClass === 'Compact' ? 'All elements compact & non-slender' : `Contains ${worstClass.toLowerCase()} element(s) — AISC reductions applied`;
+  document.getElementById('slenderness-grid').innerHTML = res.slenderness.map(s => {
+    const cls = (s.status === 'Compact' || s.status === 'Non-slender') ? 'badge-pass' : (s.status === 'Noncompact' ? 'badge-warn' : 'badge-fail');
+    const limTxt = s.limP !== null && s.limR !== null
+      ? `λp=${s.limP.toFixed(1)}, λr=${s.limR.toFixed(1)}`
+      : (s.limR !== null ? `λr=${s.limR.toFixed(1)}` : 'Solid section');
+    return `
+      <div class="rounded-md border border-[var(--border)] bg-[var(--card)] px-2.5 py-2 flex items-center justify-between gap-2">
+        <div class="min-w-0">
+          <div class="text-xs font-medium truncate">${s.element}</div>
+          <div class="text-xs font-mono text-[var(--muted-foreground)]">λ=${s.ratio.toFixed(1)} (${limTxt})</div>
+        </div>
+        <span class="text-xs px-1.5 py-0.5 rounded shrink-0 ${cls}">${s.status}</span>
+      </div>`;
+  }).join('');
+
+  // Render Diagrams
+  renderBeamDiagramsSVG(res);
+  renderBucklingCurveSVG(res);
+  renderSecondChartSVG(res);
+
+  // Render Properties Tab
+  const s = res.sec;
+  const props = [
+    ['Area A', fmtDisp(s.A, 'area', 2), uLabel('area')],
+    ['Unit Weight', fmtDisp(s.wt, 'wt', 1), uLabel('wt')],
+    ['Overall Depth', fmtDisp(s.dTot, 'lenSm', 2), uLabel('lenSm')],
+    ['Overall Width', fmtDisp(s.bTot, 'lenSm', 2), uLabel('lenSm')],
+    ['Ix (Major)', fmtDisp(s.Ix, 'I', 2), uLabel('I')],
+    ['Iy (Minor)', fmtDisp(s.Iy, 'I', 2), uLabel('I')],
+    ['Sx (Elastic)', fmtDisp(s.Sx, 'S', 2), uLabel('S')],
+    ['Sy (Elastic)', fmtDisp(s.Sy, 'S', 2), uLabel('S')],
+    ['Zx (Plastic)', fmtDisp(s.Zx, 'S', 2), uLabel('S')],
+    ['Zy (Plastic)', fmtDisp(s.Zy, 'S', 2), uLabel('S')],
+    ['rx (Gyration)', fmtDisp(s.rx, 'lenSm', 2), uLabel('lenSm')],
+    ['ry (Gyration)', fmtDisp(s.ry, 'lenSm', 2), uLabel('lenSm')],
+    ['Torsional J', fmtDisp(s.J, 'I', 3), uLabel('I')],
+    ['Warping Cw', fmtDisp(s.Cw, 'Cw', 2), uLabel('Cw')],
+    ['Effective r_ts', fmtDisp(s.rts, 'lenSm', 2), uLabel('lenSm')],
+    ['Centroid ȳ (top)', fmtDisp(s.ybar, 'lenSm', 2), uLabel('lenSm')]
+  ];
+  if (STATE.shapeFamily === 'L') {
+    props.push(['Principal rw', fmtDisp(s.rw, 'lenSm', 2), uLabel('lenSm')]);
+    props.push(['Principal rz', fmtDisp(s.rz, 'lenSm', 2), uLabel('lenSm')]);
+  }
+  document.getElementById('prop-source-note').textContent = s.isCatalogExact
+    ? 'Exact AISC 16th Ed. Manual properties (untouched catalog section)'
+    : 'Exact analytical properties computed directly from cross-section geometry';
+  document.getElementById('props-grid').innerHTML = props.map(([lbl, val, u]) => `
+    <div class="rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 py-2">
+      <div class="text-xs text-[var(--muted-foreground)]">${lbl}</div>
+      <div class="text-sm font-bold font-mono tabular-nums mt-0.5">${val} <span class="text-xs font-normal text-[var(--muted-foreground)]">${u}</span></div>
+    </div>
+  `).join('');
+
+  // Render Calculation Sheet Tab
+  document.getElementById('calc-sheet-body').innerHTML = res.steps.map(st => `
+    <tr>
+      <td class="font-medium">${st.step}</td>
+      <td class="font-mono text-xs text-[var(--muted-foreground)] whitespace-nowrap">${st.ref}</td>
+      <td class="font-mono text-xs">${st.formula}</td>
+      <td class="text-right font-mono font-semibold whitespace-nowrap">${st.val}</td>
+    </tr>
+  `).join('');
+}
+
+// ============================================================================
+// 8. INTERACTIVE EVENT HANDLERS & AUTO-SIZER
+// ============================================================================
+function setMethod(m) {
+  STATE.method = m;
+  document.getElementById('btn-lrfd').classList.toggle('active', m === 'LRFD');
+  document.getElementById('btn-asd').classList.toggle('active', m === 'ASD');
+  syncInputsFromState();
+  recalc();
+}
+
+function setUnits(u) {
+  if (STATE.units === u) return;
+  readInputsIntoState();
+  STATE.units = u;
+  document.getElementById('btn-us').classList.toggle('active', u === 'US');
+  document.getElementById('btn-si').classList.toggle('active', u === 'SI');
+  renderDimInputs();
+  syncInputsFromState();
+  recalc();
+}
+
+function setMemberMode(mode) {
+  STATE.memberMode = mode;
+  document.querySelectorAll('#member-mode-group button').forEach(b => {
+    b.classList.toggle('active', b.dataset.mode === mode);
+  });
+  updateVisibilityForMode();
+  recalc();
+}
+
+function setLoadInputMode(mode) {
+  STATE.loadInputMode = mode;
+  document.getElementById('btn-load-span').classList.toggle('active', mode === 'span');
+  document.getElementById('btn-load-direct').classList.toggle('active', mode === 'direct');
+  updateVisibilityForMode();
+  recalc();
+}
+
+function selectShapeFamily(famId) {
+  STATE.shapeFamily = famId;
+  STATE.presetIndex = 0;
+  STATE.customDims = false;
+  // Auto-select sensible default ASTM grade for the shape family
+  const meta = SHAPE_FAMILIES.find(f => f.id === famId);
+  if (meta && meta.defaultGrade) {
+    const g = STEEL_GRADES.find(x => x.id === meta.defaultGrade);
+    if (g) {
+      STATE.gradeId = g.id; STATE.Fy = g.Fy; STATE.Fu = g.Fu; STATE.E = g.E;
+      document.getElementById('sel-grade').value = g.id;
+    }
+  }
+  // Pick a practical mid-range default section for each family
+  const defIdx = { W: 16, WT: 4, C: 2, L: 3, HSS_RECT: 4, HSS_ROUND: 3, PLATE: 2, S: 3, '2L': 3, PG: 1 };
+  STATE.presetIndex = defIdx[famId] ?? 0;
+
+  document.querySelectorAll('#shape-strip button').forEach(b => {
+    b.classList.toggle('active', b.dataset.shape === famId);
+  });
+  loadSectionDropdown();
+  syncInputsFromState();
+  recalc();
+}
+
+function onSelectPreset(idxStr) {
+  STATE.presetIndex = parseInt(idxStr, 10) || 0;
+  STATE.customDims = false;
+  loadSectionDropdown();
+  recalc();
+}
+
+function toggleCustomDims(checked) {
+  STATE.customDims = checked;
+  renderDimInputs();
+  recalc();
+}
+
+function onDimEdit(key, valStr) {
+  const v = parseFloat(valStr);
+  if (Number.isFinite(v) && v > 0) {
+    STATE.dims[key] = v / uFactor('lenSm');
+    STATE.customDims = true;
+    document.getElementById('chk-custom-dim').checked = true;
+    recalc();
+  }
+}
+
+function onSelectGrade(gradeId) {
+  STATE.gradeId = gradeId;
+  const g = STEEL_GRADES.find(x => x.id === gradeId);
+  if (g && gradeId !== 'CUSTOM') {
+    STATE.Fy = g.Fy; STATE.Fu = g.Fu; STATE.E = g.E;
+    if (gradeId === 'A1085') STATE.hssUse093 = false;
+    else if (gradeId.startsWith('A500')) STATE.hssUse093 = true;
+    renderDimInputs();
+    syncInputsFromState();
+  }
+  recalc();
+}
+
+function onMaterialInput() {
+  STATE.gradeId = 'CUSTOM';
+  document.getElementById('sel-grade').value = 'CUSTOM';
+  recalc();
+}
+
+function onManualCb() {
+  STATE.autoCb = false;
+  document.getElementById('chk-auto-cb').checked = false;
+  recalc();
+}
+
+function applyKPreset(k) {
+  STATE.Kx = k; STATE.Ky = k; STATE.Kz = k;
+  document.getElementById('inp-kx').value = k;
+  document.getElementById('inp-ky').value = k;
+  document.getElementById('inp-kz').value = k;
+  recalc();
+}
+
+function setTab(tab) {
+  STATE.activeTab = tab;
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+  ['overview', 'diagrams', 'properties', 'report'].forEach(t => {
+    document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== tab);
+  });
+}
+
+// Auto-Size Optimizer
+function openOptimizer() {
+  const modal = document.getElementById('optimizer-modal');
+  modal.classList.remove('hidden');
+  modal.classList.add('flex');
+  renderOptimizer('current');
+}
+
+function closeOptimizer() {
+  const modal = document.getElementById('optimizer-modal');
+  modal.classList.add('hidden');
+  modal.classList.remove('flex');
+}
+
+function renderOptimizer(scope) {
+  document.getElementById('opt-scope-cur').classList.toggle('active', scope === 'current');
+  document.getElementById('opt-scope-all').classList.toggle('active', scope === 'all');
+
+  const baseParams = collectParams();
+  const families = scope === 'all' ? SHAPE_FAMILIES.map(f => f.id) : [STATE.shapeFamily];
+  const candidates = [];
+
+  for (const fam of families) {
+    const famMeta = SHAPE_FAMILIES.find(f => f.id === fam);
+    const list = CATALOG[fam] || [];
+    list.forEach((preset, idx) => {
+      const dims = {};
+      for (const dDef of famMeta.dims) dims[dDef.key] = preset[dDef.key];
+      const r = runAISCDesign({
+        ...baseParams,
+        shapeFamily: fam,
+        dims,
+        preset,
+        customDims: false
+      });
+      if (r.overallPass) {
+        candidates.push({
+          fam, idx, name: preset.name, wt: r.sec.wt,
+          dcr: r.maxDCR, gov: r.govCheck ? r.govCheck.title : 'OK'
+        });
+      }
+    });
+  }
+
+  candidates.sort((a, b) => a.wt - b.wt);
+  const tbody = document.getElementById('opt-table-body');
+  if (candidates.length === 0) {
+    tbody.innerHTML = `<tr><td colspan="6" class="text-center py-6 text-[var(--muted-foreground)]">No standard catalog section passes current demands. Try a larger Built-Up Plate Girder, higher steel grade, or shorter unbraced length.</td></tr>`;
+    return;
+  }
+
+  tbody.innerHTML = candidates.slice(0, 15).map((c, rank) => `
+    <tr>
+      <td class="font-mono font-semibold">${rank === 0 ? '★ ' : ''}${c.name}</td>
+      <td class="text-xs text-[var(--muted-foreground)]">${c.fam}</td>
+      <td class="text-right font-mono tabular-nums">${fmtDisp(c.wt, 'wt', 1)} ${uLabel('wt')}</td>
+      <td class="text-right font-mono tabular-nums font-semibold" style="color:${c.dcr > 0.85 ? 'var(--warning)' : 'var(--success)'}">${(c.dcr * 100).toFixed(1)}%</td>
+      <td class="text-xs text-[var(--muted-foreground)]">${c.gov}</td>
+      <td class="text-right">
+        <button class="pill-btn py-1 px-2.5" onclick="applyCandidate('${c.fam}', ${c.idx})">Apply</button>
+      </td>
+    </tr>
+  `).join('');
+}
+
+function applyCandidate(fam, idx) {
+  STATE.shapeFamily = fam;
+  STATE.presetIndex = idx;
+  STATE.customDims = false;
+  document.querySelectorAll('#shape-strip button').forEach(b => {
+    b.classList.toggle('active', b.dataset.shape === fam);
+  });
+  loadSectionDropdown();
+  recalc();
+  closeOptimizer();
+  showToast(`Applied ${getCurrentPreset().name}`);
+}
+
+function copyReport() {
+  const res = STATE.lastResult;
+  if (!res) return;
+  const preset = getCurrentPreset();
+  const title = STATE.customDims ? `Custom ${STATE.shapeFamily}` : preset.name;
+  const lines = [
+    `STEELCALC PRO — AISC 360-22 DESIGN SUMMARY (${STATE.method})`,
+    `============================================================`,
+    `Member Mode : ${STATE.memberMode.toUpperCase()}`,
+    `Section     : ${title} (${fmtDisp(res.sec.wt,'wt',1)} ${uLabel('wt')})`,
+    `Steel Grade : ${STATE.gradeId} (Fy=${fmtDisp(STATE.Fy,'stress',1)} ${uLabel('stress')}, Fu=${fmtDisp(STATE.Fu,'stress',1)} ${uLabel('stress')})`,
+    `Overall     : ${res.overallPass ? 'PASS' : 'FAIL'} (Max DCR = ${res.maxDCR.toFixed(3)})`,
+    ``,
+    `LIMIT STATE CHECKS:`,
+    ...res.checks.map(c => `  - ${c.title} [${c.ref}]: DCR = ${(c.dcr*100).toFixed(1)}% (${c.dcr<=1?'OK':'FAIL'}) | ${c.detail}`),
+    ``,
+    `CALCULATION STEPS:`,
+    ...res.steps.map(s => `  * ${s.step} [${s.ref}]: ${s.formula} => ${s.val}`)
+  ];
+  const text = lines.join('\n');
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(() => showToast('Calculation report copied to clipboard'));
+  } else {
+    showToast('Report ready (use Print / PDF to export)');
+  }
+}
+
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.remove('hidden');
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => el.classList.add('hidden'), 2400);
+}
+
+// Re-render SVG visuals on live theme switch
+window.addEventListener('themechange', () => {
+  if (STATE.lastResult) renderResults(STATE.lastResult);
+});
+
+// Close modal on backdrop click
+document.getElementById('optimizer-modal').addEventListener('click', (e) => {
+  if (e.target === e.currentTarget) closeOptimizer();
+});
+
+// Expose engine for automated verification if needed
+window.SteelCalcEngine = { computeSectionProperties, analyzeBeamSpan, runAISCDesign, CATALOG, SHAPE_FAMILIES, STEEL_GRADES };
+
+
+// Standalone Offline Theme Controller (Light / Dark)
+function initTheme() {
+  const saved = (function(){ try { return localStorage.getItem("steelcalc-theme"); } catch(e) { return null; } })();
+  const prefersLight = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches;
+  const theme = saved || (prefersLight ? "light" : "dark");
+  applyTheme(theme);
+}
+function applyTheme(theme) {
+  document.documentElement.setAttribute("data-theme", theme);
+  const btn = document.getElementById("btn-theme");
+  if (btn) btn.textContent = theme === "dark" ? "Light Mode" : "Dark Mode";
+  const meta = document.querySelector("meta[name=theme-color]");
+  if (meta) meta.setAttribute("content", theme === "dark" ? "#0b1120" : "#f8fafc");
+  try { localStorage.setItem("steelcalc-theme", theme); } catch(e) {}
+  if (STATE.lastResult) renderResults(STATE.lastResult);
+}
+function toggleTheme() {
+  const cur = document.documentElement.getAttribute("data-theme") || "dark";
+  applyTheme(cur === "dark" ? "light" : "dark");
+}
+initTheme();
+
+// Optional PWA Service Worker Registration (only active on HTTPS/localhost; safely skipped on file://)
+if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js").catch(() => {});
+  });
+}
+
+initUI();
+</script>
+</body>
+</html>
